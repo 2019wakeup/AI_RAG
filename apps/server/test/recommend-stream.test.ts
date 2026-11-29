@@ -85,10 +85,46 @@ function parseSse(text: string): Array<{ event: string; data: Record<string, unk
     });
 }
 
-function withoutSteps(report: RecommendationReport): Omit<RecommendationReport, 'steps'> {
-  const { steps: _s, ...rest } = report;
-  return rest;
+/**
+ * 剔除所有「按定义每次都可能不同」的计时/时间字段后再对比：
+ * - `steps`（六步耗时）
+ * - `evidenceRerankMs`（证据重排耗时）—— `recommend.test.ts` 曾在 #52 因漏剔它导致 CI 偶发红（0ms vs 1ms）；
+ *   本文件对比的是同一份 report 的 SSE 与 JSON 两个出口，必须同口径剔除。
+ * - 兜底：任何以 `Ms` / `At` 结尾的字段（未来新增计时或时间戳时不会再翻车）。
+ */
+function withoutVolatile(report: RecommendationReport): Record<string, unknown> {
+  const { steps: _s, evidenceRerankMs: _m, ...rest } = report as RecommendationReport & {
+    evidenceRerankMs?: number;
+  };
+  return Object.fromEntries(
+    Object.entries(rest as Record<string, unknown>).filter(([k]) => !/(?:Ms|At)$/.test(k)),
+  );
 }
+
+describe('withoutVolatile：计时字段不参与产物对比（回归锁定）', () => {
+  it('仅 steps / evidenceRerankMs / *Ms / *At 不同 → 对比结果相等', () => {
+    const base = { schemaVersion: '1', llmStatus: 'degraded', candidates: [{ id: 'cand-1' }] };
+    const a = {
+      ...base,
+      steps: [{ name: 'parse', ms: 1 }],
+      evidenceRerankMs: 0,
+      generatedAt: '2026-01-01T00:00:00.000Z',
+    } as unknown as RecommendationReport;
+    const b = {
+      ...base,
+      steps: [{ name: 'parse', ms: 9 }],
+      evidenceRerankMs: 7,
+      generatedAt: '2026-12-31T23:59:59.000Z',
+    } as unknown as RecommendationReport;
+    expect(withoutVolatile(a)).toEqual(withoutVolatile(b));
+  });
+
+  it('确定性字段仍然参与对比（不能把差异也吃掉）', () => {
+    const a = { schemaVersion: '1', llmStatus: 'ok' } as unknown as RecommendationReport;
+    const b = { schemaVersion: '1', llmStatus: 'degraded' } as unknown as RecommendationReport;
+    expect(withoutVolatile(a)).not.toEqual(withoutVolatile(b));
+  });
+});
 
 describe('POST /api/v1/recommend/stream（SSE 流式）', () => {
   let dir: string;
@@ -173,7 +209,7 @@ describe('POST /api/v1/recommend/stream（SSE 流式）', () => {
     expect(doneEvent).toBeDefined();
     const streamReport = doneEvent!.data as unknown as RecommendationReport;
     expect(streamReport.schemaVersion).toBe('1');
-    expect(withoutSteps(streamReport)).toEqual(withoutSteps(jsonReport));
+    expect(withoutVolatile(streamReport)).toEqual(withoutVolatile(jsonReport));
   });
 
   it('③ LLM_OFF=1：section 仍发出（模板降级）且 done 正常，llmStatus=degraded', async () => {
