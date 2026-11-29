@@ -51,7 +51,7 @@ describe('T08 问答端点（检索链路）', () => {
     }
   });
 
-  it('空库返回 200 且响应体符合 QaResponse 契约（citations 为空、status=degraded，不 5xx）', async () => {
+  it('空库返回 200 且响应体符合 QaResponse 契约（refused=no_hit、citations 为空、status=degraded，不 5xx）', async () => {
     const { app, cleanup } = makeApp();
     try {
       const res = await app.request('/api/v1/qa', {
@@ -66,7 +66,9 @@ describe('T08 问答端点（检索链路）', () => {
       if (parsed.success) {
         expect(parsed.data.status).toBe('degraded');
         expect(parsed.data.citations).toEqual([]);
-        expect(parsed.data.refused).toBe(false);
+        // T19：空库 = 明确拒答 no_hit（HTTP 仍 200，验收③）
+        expect(parsed.data.refused).toBe(true);
+        expect(parsed.data.refusalReason).toBe('no_hit');
         expect(parsed.data.answer).toBe('');
         expect(parsed.data.trace?.hitCount).toBe(0);
       }
