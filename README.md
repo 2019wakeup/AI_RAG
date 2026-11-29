@@ -9,7 +9,7 @@
 
 - 领域：**沥青路面养护材料**（规范条文 / 论文题录 / 论文全文 / 定量表格 / 材料知识条目 / 企业资料）
 - 技术栈：Vue 3 + Hono + SQLite FTS5 / LanceDB + transformers.js 本地嵌入 + 可选 LLM
-- 规模：语料 6 类、**8,890 块 / 365 文档**（T15 域外剔除后，tables 1,041→934、表格 docId 107→83）；检索金标准 38 条；单测 **534 passed / 3 skipped**
+- 规模：语料 6 类、**8,890 块 / 365 文档**（T15 域外剔除后，tables 1,041→934、表格 docId 107→83）；检索金标准 38 条；单测 **550 passed / 3 skipped**
 - 现状：检索、语料、证据结构与推荐下游应用**已具备**；**问答编排与可信拒答是本课程设计的核心待交付项**（见 [当前状态](#6-当前状态)）
 
 ---
@@ -153,6 +153,16 @@ pnpm -C apps/web run dev -- --port 5175 --strictPort
 
 **端口**：后端 3011、前端 5175（默认 3000 / 5173 常被其它进程占用）；三个变量必须指向同一后端端口：`PORT` = `API_PROXY_TARGET` 端口 = `E2E_BASE_URL` 端口。
 
+**演示前一键预检**（T05）：
+
+```bash
+pnpm exec tsx scripts/preflight.ts
+```
+
+四项探测：端口 → `/health`（含**空库**检测）→ LLM 探活（区分「未配置」与「**余额不足 402**」）→ 降级建议。
+退出码：后端不可达或空库 → 1；**LLM 402 不算失败**（打印「余额不足」并给 `LLM_OFF=1` 口径，exit 0）。
+现场演示流程与旁白见 **[docs/demo-script.md](docs/demo-script.md)**。
+
 **离线 / 降级**（依赖不可用时系统不崩，只是能力降级）：
 
 | 情况 | 行为 |
@@ -160,7 +170,7 @@ pnpm -C apps/web run dev -- --port 5175 --strictPort
 | 无 LLM（未配 key / `LLM_OFF=1` / 余额不足 402） | 文案降级为模板或抽取式答案，`llmStatus=degraded`；检索与确定性计算不受影响 |
 | 嵌入模型下载失败 | 检索降级为**纯 BM25**，服务继续可用 |
 | LanceDB 初始化失败 | 自动降级 SQLite 后端 |
-| 索引不存在 / 为空 | `/health` 显示 `ok=false`，先跑 `pnpm build:index` |
+| 索引不存在 / 为空 | `/health` 显示 `ok=false`，先跑 `pnpm build:index -- --rebuild --backend=lancedb --model=multilingual-e5-small` |
 
 ---
 
@@ -255,26 +265,27 @@ E2E_BASE_URL=http://127.0.0.1:3011 pnpm e2e
 - **问答前端**：`apps/web/src/api/qa.ts`（类型化客户端 + 六类错误归一）、`stores/qa.ts`（idle→loading→done|error、partial 保留）与 **问答页 `views/QaView.vue`**（空/加载/错误/答案四态 + 证据卡片 + `/qa` 路由与导航，T12/T13）已就绪。
 - **问答契约**：`QaRequest` / `QaResponse` / `QaCitation` / `QaRefusalReason` / `RefusalDecision` / `NeedInfoSlot` 已在 `packages/contracts` 定义（契约先行）。
 - **推荐下游应用**：5 案例端到端 + 确定性复跑 + 三档降级（LLM/A/C 适配器/LanceDB→SQLite）。
-- **工程质量**：`pnpm typecheck` + `pnpm test`（**534 passed / 3 skipped**）+ GitHub Actions CI。
+- **语料治理**：域外表格剔除（1,041→934，107 张）+ 6 篇域外论文全文剔除（−2,124 块）+ `<30` 字碎块过滤；规则可复跑（`data/corpus/cleaning-rules.json`），`validate-corpus` 断言零残留（T15/T16）。
+- **演示预检**：`scripts/preflight.ts` 四项探测（端口 / `/health` 含空库 / LLM 探活 / 降级建议），402 时打印「余额不足」且 exit 0（T05）。
+- **引用角标定位**：答案 `[n]` 角标 → 证据卡滚动定位 + 700ms 高亮，`useEvidenceAnchor` 由推荐视图与问答视图共用（T14）。
+- **工程质量**：`pnpm typecheck` + `pnpm test`（**550 passed / 3 skipped**）+ GitHub Actions CI。
 
 ### 🚧 待实现（课程设计核心，按 [任务拓扑](docs/plan/task-topology.md) 推进）
 
 | 待实现项 | 落点 | 负责人 |
 |---|---|---|
 | 追问 needInfo 与拒答接入编排（判据核心 T17/T18 已完成；remain T19 接入） | `apps/server/src/qa/{clarify,index}.ts` | C / B |
-| 角标定位原文 + 拒答/追问 UI（页面与证据卡片已完成，T14/T21 收口） | `apps/web/src/components/{CitationBadge,RefusalNotice,NeedInfoForm}.vue` | D |
+| 拒答/追问 UI（角标定位 T14 已完成；拒答/追问表单元件待 T19/T21） | `apps/web/src/components/{RefusalNotice,NeedInfoForm}.vue` | D |
 | QA 金标集（含负样本）与 `qa-eval` 评测 | `data/golden/qa.json`、`scripts/qa-eval.ts` | E / F |
 | 三方案对比的显式开关（`--vector` / `--rerank`）与结果落盘 | `scripts/golden-eval.ts`、`docs/experiments/` | F |
-| 语料治理：域外表格剔除、<30 字碎块过滤 | `data/corpus/`、`scripts/validate-corpus.ts` | E |
 | chunk 质量报告（块长分布 / 重复 hash / OCR 噪声抽样） | `scripts/chunk-quality-report.ts` | C |
-| 演示预检脚本（集中参数 `config/params.json` 已完成） | `scripts/preflight.ts` | A |
 | 项目报告 6 章（问题定义/架构/实验/失败案例/局限） | `docs/报告-完整版.md` | F |
 
 ---
 
 ## 7. 数据来源摘要
 
-语料真相源在 `data/corpus/`，索引由 `pnpm build:index` 重建（**8,890 块 / 365 文档**，`Xenova/multilingual-e5-small`，384 维）：
+语料真相源在 `data/corpus/`，索引由 `pnpm build:index -- --rebuild --backend=lancedb --model=multilingual-e5-small` 重建（**8,890 块 / 365 文档**，`Xenova/multilingual-e5-small`，384 维）：
 
 | 类别 | 规模 | 原文性 | 可追溯凭证 |
 |---|---|---|---|
@@ -318,6 +329,7 @@ E2E_BASE_URL=http://127.0.0.1:3011 pnpm e2e
 | [选题与项目边界](docs/选题与项目边界.md) | 题目逐条对位、in/out-of-scope、模块边界、术语表、已知局限 |
 | [数据来源与清洗说明](docs/data/数据来源与清洗说明.md) | 6 类语料来源/切分/清洗、数据划分声明、入库流程、已知问题 |
 | [复现指南](docs/复现指南.md) | 从零跑通的全量命令、端口策略、降级矩阵、FAQ、10 分钟核对清单 |
+| [演示脚本](docs/demo-script.md) | 现场演示 9 步流程与旁白（含演示前预检、问答角标演示） |
 | [任务拓扑](docs/plan/task-topology.md) | 里程碑与 T 编号任务、依赖、写域 |
 | [团队分工](docs/团队分工.md) | A–F 成员模块与验收 |
 | [团队手册](docs/团队手册.md) | **新人先读**：跑起来 / 你的任务 / 一个 PR 怎么走完 / 八条硬规矩 |
