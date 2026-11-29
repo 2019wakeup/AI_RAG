@@ -89,6 +89,9 @@ describe('validate-corpus', () => {
     // T15：域外表格已物理剔除（1041 → 934），清洗后 excludedDocs 零命中
     expect(r.stats.tables).toBe(934);
     expect(r.stats.excludedTables).toBe(0);
+    // T16：域外论文全文已剔除（40 → 34 篇），清洗后 excludedFullTexts 零命中
+    expect(r.stats.literatureFull).toBe(34);
+    expect(r.stats.excludedFullTexts).toBe(0);
   });
 
   it('真实语料条目 id 与 sourceRef 合法', () => {
@@ -346,5 +349,67 @@ describe('T15·<30 字碎块过滤', () => {
   it('无 cleaning-rules.json 时退回默认阈值 10（短块保留，向后兼容）', async () => {
     const dir = tmpCorpusRaw({ 'literature-full/litfull-001.md': LIT_MD });
     expect(await buildTotal(dir)).toBe(2);
+  });
+});
+
+describe('T16·域外论文全文剔除', () => {
+  const FULL_RULES = {
+    version: 2,
+    minChunkChars: 30,
+    excludedDocs: [
+      { sourcePath: 'ref/out-of-domain.pdf', category: 'xgboost', reason: '测试用表格规则' },
+    ],
+    excludedFullTexts: [
+      { docId: 'litfull-001', category: 'dpr', reason: '测试用域外全文' },
+    ],
+  };
+
+  function fullTextCorpus(files: string[], rules: unknown): string {
+    const map: Record<string, unknown> = {
+      'scene-tags.json': VALID_TAGS,
+      'knowledge/entries.json': [],
+      'cases/cases.json': [],
+      'cleaning-rules.json': rules,
+    };
+    for (const f of files) map[`literature-full/${f}.md`] = '# 标题\n\n正文内容。';
+    return tmpCorpusRaw(map);
+  }
+
+  it('域外全文文件仍存在 → 失败并指出 docId', () => {
+    const r = validateCorpus(fullTextCorpus(['litfull-001', 'litfull-002'], FULL_RULES));
+    expect(r.ok).toBe(false);
+    expect(r.stats.literatureFull).toBe(2);
+    expect(r.stats.excludedFullTexts).toBe(1);
+    const err = r.errors.find((e) => e.includes('域外全文未剔除'));
+    expect(err).toContain('litfull-001.md');
+    expect(err).toContain('dpr');
+  });
+
+  it('域外全文删除后该维度通过（excludedFullTexts=0）', () => {
+    const r = validateCorpus(fullTextCorpus(['litfull-002'], FULL_RULES));
+    expect(r.errors.filter((e) => e.includes('域外全文'))).toEqual([]);
+    expect(r.stats.literatureFull).toBe(1);
+    expect(r.stats.excludedFullTexts).toBe(0);
+  });
+
+  it('有 literature-full 语料但 excludedFullTexts 为空 → 失败', () => {
+    const rules = { ...FULL_RULES, excludedFullTexts: [] };
+    const r = validateCorpus(fullTextCorpus(['litfull-002'], rules));
+    expect(r.ok).toBe(false);
+    expect(r.errors.some((e) => e.includes('excludedFullTexts 为空'))).toBe(true);
+  });
+
+  it('version 既不是 1 也不是 2 → 失败', () => {
+    const rules = { ...FULL_RULES, version: 3 };
+    const r = validateCorpus(fullTextCorpus(['litfull-002'], rules));
+    expect(r.ok).toBe(false);
+    expect(r.errors.some((e) => e.includes('version 应为 1 或 2'))).toBe(true);
+  });
+
+  it('excludedFullTexts 条目缺 docId → 失败', () => {
+    const rules = { ...FULL_RULES, excludedFullTexts: [{ category: 'dpr', reason: '缺 docId' }] };
+    const r = validateCorpus(fullTextCorpus(['litfull-002'], rules));
+    expect(r.ok).toBe(false);
+    expect(r.errors.some((e) => e.includes('缺 docId'))).toBe(true);
   });
 });

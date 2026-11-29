@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1",
+  "name": "沥知问答 · 沥青路面养护材料领域语料",
+  "version": "1.0",
+  "maintainer": "E",
+  "language": ["zh", "en"],
+  "timeSpan": {
+    "from": 1996,
+    "to": 2026,
+    "coverage": { "withYear": 141, "total": 142 }
+  },
+  "domain": {
+    "name": "沥青路面养护材料",
+    "inScope": [
+      "沥青结合料（基质 / SBS / 橡胶 / 高黏度等改性沥青）的材料属性与指标",
+      "沥青混合料（AC / SMA / OGFC / 再生料等）的配合比、性能与试验",
+      "路面养护措施的材料选型、性能要求与施工工艺参数",
+      "支撑上述内容的标准规范条文（JTG 系列 / AASHTO 系列）"
+    ],
+    "outOfScope": [
+      "信息检索方法（DPR / ColBERT / RRF）",
+      "通用机器学习与优化（XGBoost / 贝叶斯优化 / NSGA-II / pymoo / GFlowNets）",
+      "知识图谱方法（KG 综述 / 桥梁事故 KG / MatKG）",
+      "LLM 智能体与推荐系统",
+      "桥梁 / 建筑结构等非路面结构对象",
+      "域外通用问答（天气 / 股票 / 时事），由拒答判据 out_of_domain 处理"
+    ],
+    "boundaryRule": "看研究对象是不是沥青/路面材料，不看有没有用机器学习；把 ML 用于沥青性能预测的论文保留，把 ML 当研究对象的论文剔除。"
+  },
+  "license": {
+    "code": "MIT",
+    "corpus": "仅供课程设计教学研究；不得再分发规范原文、论文 PDF 全文或企业原始数据",
+    "noticeFile": "NOTICE.md"
+  },
+  "size": {
+    "documents": 365,
+    "chunks": 6798,
+    "measuredBy": "buildIndex() 的 planned chunks（块数与嵌入模型无关）",
+    "byDocType": [
+      { "docType": "knowledge", "documents": 42, "chunks": 94, "original": false, "traceability": "C" },
+      { "docType": "standard", "documents": 8, "chunks": 57, "original": true, "traceability": "A" },
+      { "docType": "literature", "documents": 142, "chunks": 142, "original": false, "traceability": "A/B" },
+      { "docType": "literature-full", "documents": 34, "chunks": 5515, "original": true, "traceability": "A/B" },
+      { "docType": "table", "documents": 83, "chunks": 934, "original": true, "traceability": "B" },
+      { "docType": "enterprise", "documents": 56, "chunks": 56, "original": false, "traceability": "C" }
+    ],
+    "sourceClasses": {
+      "original": ["standard", "literature-full", "table"],
+      "derived": ["knowledge", "enterprise"],
+      "metadataOnly": ["literature"]
+    }
+  },
+  "cleaning": {
+    "rulesFile": "data/corpus/cleaning-rules.json",
+    "rulesVersion": 2,
+    "minChunkChars": 30,
+    "tables": { "before": 1041, "after": 934, "removed": 107, "removedPapers": 24, "ruleKey": "excludedDocs" },
+    "fullTexts": { "before": 40, "after": 34, "removed": 6, "removedChunks": 1536, "ruleKey": "excludedFullTexts" }
+  },
+  "domainPurity": {
+    "contentResiduals": { "tables": 0, "fullTexts": 0, "total": 0 },
+    "metadataResiduals": {
+      "docType": "literature",
+      "count": 23,
+      "note": "题录无正文，不构成原文证据，但可被检索命中；其中 5 条被检索金标准依赖，删除需先重标金标",
+      "goldenBlocked": ["lit-065", "lit-070", "lit-075", "lit-095", "lit-118"]
+    }
+  },
+  "splits": {
+    "retrieval": {
+      "file": "data/golden/golden.json",
+      "total": 38,
+      "dev": 28,
+      "heldOut": 10,
+      "status": "dev/held-out 划分待 T24 落地；当前 38 条全量参与回归",
+      "heldOutPolicy": "只报告、不调参"
+    },
+    "qa": {
+      "file": "data/golden/qa.json",
+      "total": 24,
+      "dev": 16,
+      "test": 8,
+      "positive": 16,
+      "negative": 8,
+      "status": "待 T23 标注（当前不存在该文件）"
+    },
+    "e2e": {
+      "file": "data/corpus/cases/cases.json",
+      "cases": 5,
+      "status": "已就绪"
+    },
+    "overlap": "三个评测集互不复用；QA 正样本只取 standard / literature-full / table"
+  },
+  "knownBiases": [
+    "不训练任何模型：无 train/val/test 划分",
+    "闭集评测：金标准期望文档全部在索引内，指标不能外推为开放域能力",
+    "题目分布偏向规范条文与论文，实验类/企业类覆盖弱",
+    "全文为 MinerU 节选，含 OCR 噪声，块间无 overlap",
+    "单表 Markdown 截断 1,200 字",
+    "企业资料不可外部核验",
+    "索引数字存在旧口径：index-fingerprint 11,143 / README 11,014 / 实测 6,798"
+  ],
+  "reproduction": {
+    "validate": "pnpm exec tsx scripts/validate-corpus.ts",
+    "rebuild": "HF_ENDPOINT=https://hf-mirror.com EMBEDDING_MODEL=multilingual-e5-small pnpm build:index -- --rebuild --backend=lancedb --model=multilingual-e5-small"
+  },
+  "docs": {
+    "sourceAndCleaning": "docs/data/数据来源与清洗说明.md",
+    "dataCard": "docs/data/数据卡.md",
+    "cleaningReport": "docs/data/语料清洗报告.md"
+  },
+  "updatedAt": "2026-11-29"
+}

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "minChunkChars": 30,
   "description": "域外语料剔除规则（T15）。excludedDocs 以 sourcePath 为唯一键：docTitle 可能是 PDF 文件名残留（如 sigir_main.dvi），不可作为判据。",
   "excludedDocs": [
@@ -170,6 +170,44 @@
       "category": "knowledge_graph",
       "reason": "知识图谱自动构建综述（Zhong 2024），非沥青材料",
       "tables": 7
+    }
+  ],
+  "excludedFullTexts": [
+    {
+      "docId": "litfull-059",
+      "sourcePath": "reference/推荐算法/Zhong 等 - 2024 - A Comprehensive Survey on Automatic Knowledge Graph Construction.pdf",
+      "category": "knowledge_graph",
+      "reason": "知识图谱自动构建综述（Zhong 2024），非沥青材料"
+    },
+    {
+      "docId": "litfull-068",
+      "sourcePath": "reference/推荐算法/Ji 等 - 2022 - A Survey on Knowledge Graphs Representation, Acquisition, and Applications.pdf",
+      "category": "knowledge_graph",
+      "reason": "知识图谱综述（Ji 2022），非沥青材料"
+    },
+    {
+      "docId": "litfull-070",
+      "sourcePath": "reference/推荐算法/Xu 等 - 2023 - Knowledge graph and CBR-based approach for automated analysis of bridge operational accidents Case.pdf",
+      "category": "knowledge_graph",
+      "reason": "桥梁运营事故知识图谱 + CBR 方法论文，非沥青材料"
+    },
+    {
+      "docId": "litfull-071",
+      "sourcePath": "reference/推荐算法/Karpukhin 等 - 2020 - Dense Passage Retrieval for Open-Domain Question Answering.pdf",
+      "category": "dpr",
+      "reason": "DPR 开放域问答检索论文（Karpukhin 2020），信息检索方法类"
+    },
+    {
+      "docId": "litfull-095",
+      "sourcePath": "City_Contest/ref/083 Parallel Bayesian Optimization of Multiple Noisy Objectives with Expected Hyperv.pdf",
+      "category": "generic_ml",
+      "reason": "多目标贝叶斯优化算法论文，通用优化方法"
+    },
+    {
+      "docId": "litfull-105",
+      "sourcePath": "reference/评估方法/Deb 等 - 2002 - A fast and elitist multiobjective genetic algorithm NSGA-II.pdf",
+      "category": "generic_ml",
+      "reason": "NSGA-II 多目标遗传算法论文（Deb 2002），通用优化方法"
     }
   ]
 }
