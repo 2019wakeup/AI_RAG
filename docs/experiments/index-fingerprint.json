@@ -1,21 +1,21 @@
 {
-  "count": 11143,
+  "count": 11014,
   "model": "Xenova/multilingual-e5-small",
   "modelVersion": "3.8.1",
   "dim": 384,
   "backend": "lancedb",
   "dbPath": "data/index/lancedb",
   "manifestPath": "data/index/manifest.json",
-  "manifestHash": "ac94fcb8975d667db0018caa552468f97caff502ea45cc079e015bf502ba9d15",
+  "manifestHash": "b7f416c1e6c5951d1a214c0b00ff2ff056b6637baaf836eb12c23f9fbd76250d",
   "pipelineRev": "unknown",
   "docTypes": {
     "knowledge": 94,
     "standard": 57,
     "literature": 142,
-    "literature-full": 9753,
-    "table": 1041,
+    "literature-full": 9731,
+    "table": 934,
     "enterprise": 56
   },
   "command": "pnpm exec tsx scripts/build-index.ts --check",
-  "generatedAt": "2026-11-25T12:14:16.935Z"
+  "generatedAt": "2026-11-29T08:36:44.363Z"
 }
