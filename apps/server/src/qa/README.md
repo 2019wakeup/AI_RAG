@@ -38,13 +38,15 @@
 - **追问优先于拒答**：`collectNeedInfo()` 返回非空 → 不跑拒答判据、`refused=false`（「该用什么沥青」追问而非硬拒）。此时 `trace` 不输出 `refusalConfidence`（不伪造未发生的判定）。
 - **生成前闸门**：域外 / 零命中 / 命中数不足 `qa.minHits` → 直接拒答且**不进入生成**；拒答时 `answer=""`、`citations` 保留、`status="degraded"`、`trace.refusalConfidence` 透出。
 - **生成后补裁**：LLM 返回 `insufficient:true` → 用同一判据重裁为 `insufficient_evidence`，答案作废。
-- **域外口径**：`isOutOfDomain()` = 不含领域词 **且** 检索零命中。只看词表会把「软化点」这类省略主语的领域问句误拒。
+- **域外口径**：`isOutOfDomain()` = 问句**不含任何领域信号词**（主词 + 属性词），**与检索命中数无关**——
+  `qa.topK=8` 且无最低分过滤，非空索引对任何问句都返满 8 条，「命中数=0」永不成立。
+  属性词（软化点 / 针入度 / 车辙 / 马歇尔 / 空隙率 / 油石比 / 冻融劈裂 …）是必需的，否则「软化点要求是多少」
+  这类省略主语的问句会被误拒（已由满载检索用例锁住）。词表与 `clarify.ts` 的 `DOMAIN_RE` 语义不同（那边判选型意图），是它的超集、不共用。
 
 ## 5. 已知接缝缺口（后续任务）
 
-- `rawScores`（原始相似度，非 RRF 分）：`SqliteVectorStore.search()` 内部 `rrf()` 后丢弃，编排拿不到 → `qa.minScore` / `low_relevance` 判据目前不生效。
-- `coverage`：全仓无计算方，`qa.minCoverage` 判据目前不生效。
-- 域外词表：`clarify.ts` 的 `DOMAIN_RE` 为模块私有，`index.ts` 暂按同语义复制一份（已在 Issue #19 申请导出后改为引用）。
+- `rawScores`（原始相似度，非 RRF 分）：`SqliteVectorStore.search()` 内部 `rrf()` 后丢弃 → **`qa.minScore` / `low_relevance` 目前不生效**；`coverage` 全仓无计算方 → **`qa.minCoverage` 不生效**。T20 拒答矩阵不要按这两个阈值设计用例。
+- `trace.refusalConfidence` 目前靠契约 `trace` 的 `.passthrough()` 透出、未声明类型；建议 T07 显式加 `refusalConfidence?: number`，便于 T21 前端消费。
 
 ## 6. 非目标（不要在本模块做）
 

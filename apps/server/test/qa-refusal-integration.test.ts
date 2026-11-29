@@ -4,8 +4,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildIndex, SqliteVectorStore } from '@ai-rag/retrieval';
+import type { VectorStore } from '@ai-rag/retrieval';
 import { QaResponseSchema, validateCitationNumbering } from '@ai-rag/contracts';
-import type { QaResponse } from '@ai-rag/contracts';
+import type { QaResponse, SearchHit } from '@ai-rag/contracts';
 import { createApp } from '../src/app';
 import { isOutOfDomain } from '../src/qa/index';
 import type { LlmCall } from '../src/llm/client';
@@ -13,9 +14,13 @@ import { initRelationDb } from '../src/relation/db';
 import type { RelationDb } from '../src/relation/db';
 
 /**
- * T19 拒答/追问接入流水线：真实索引（fixtures 语料临时重建）+ 真实 `decideRefusal()` / `collectNeedInfo()`。
- * 验收口径：①域外 → out_of_domain；②选型缺槽 → 追问而非硬拒；③空库 → no_hit 且 HTTP 200；④端到端 4 例。
- * 接缝边界：本文件只断言**编排行为**，判据本身由 T17/T18 的单测守着（不改 refusal.ts / clarify.ts）。
+ * T19 拒答/追问接入：真实索引（fixtures 临时重建）+ 真实 `decideRefusal()` / `collectNeedInfo()`。
+ * 口径：①域外 → out_of_domain；②选型缺槽 → 追问；③空库 → no_hit + HTTP 200；④端到端；
+ * ⑤ 物理隔离（不改 refusal.ts / clarify.ts）。
+ *
+ * 域外用例必须在**满载检索**下跑：真实 11,014 块索引对任何问句都返满 `qa.topK=8`，
+ * 31 块 fixtures 召回稀疏（「今天天气怎么样」0 条），只测 0 命中会让域外分支假绿——
+ * 上一版「不含领域词 且 零命中」在真实索引上永不成立。`highRecall` 用真实命中池补足到 topK。
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -31,6 +36,23 @@ const fakeEmbedder = {
 let dir: string;
 let relationDb: RelationDb;
 let store: SqliteVectorStore;
+/** 满载检索视图（等价真实索引：任意问句都返满 topK 条） */
+let highRecall: VectorStore;
+
+/** 用真实命中池补足到 topK（补进来的都是索引里的真实 chunk，不是伪造文本）；问答链路只用 search */
+function paddedStore(base: VectorStore, pool: SearchHit[]): VectorStore {
+  return {
+    search: async (q) => {
+      const real = await base.search(q);
+      const seen = new Set(real.map((h) => h.chunkId));
+      const fill = pool
+        .filter((h) => !seen.has(h.chunkId))
+        .slice(0, Math.max(0, q.topK - real.length))
+        .map((h, i) => ({ ...h, score: 0.001 * (i + 1) }));
+      return [...real, ...fill].slice(0, q.topK);
+    },
+  } as VectorStore;
+}
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'qa-t19-'));
@@ -43,6 +65,8 @@ beforeAll(async () => {
     manifestPath: join(dir, 'manifest.json'),
     pipelineRev: 't19',
   });
+  const pool = await store.search({ text: '沥青 混合料 路面 养护 级配', topK: 40 });
+  highRecall = paddedStore(store, pool);
   relationDb = initRelationDb(join(dir, 'relation.db'));
 }, 60000);
 
@@ -52,7 +76,7 @@ afterAll(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-function makeApp(opts: { store?: SqliteVectorStore; llm?: LlmCall } = {}) {
+function makeApp(opts: { store?: VectorStore; llm?: LlmCall } = {}) {
   return createApp({
     store: opts.store ?? store,
     embedder: null, // 纯 BM25：要确定性
@@ -66,7 +90,7 @@ function makeApp(opts: { store?: SqliteVectorStore; llm?: LlmCall } = {}) {
 
 async function ask(
   question: string,
-  opts: { store?: SqliteVectorStore; llm?: LlmCall } = {},
+  opts: { store?: VectorStore; llm?: LlmCall } = {},
 ): Promise<QaResponse> {
   const res = await makeApp(opts).request('/api/v1/qa', {
     method: 'POST',
@@ -77,20 +101,22 @@ async function ask(
   return QaResponseSchema.parse(await res.json());
 }
 
-describe('T19 端到端 4 例（验收④：2 拒 / 1 追问 / 1 正常）', () => {
-  it('①「今天天气怎么样」→ refused + out_of_domain（零命中也不被 no_hit 掩盖）', async () => {
-    const res = await ask('今天天气怎么样');
-    expect(res.refused).toBe(true);
-    expect(res.refusalReason).toBe('out_of_domain');
-    expect(res.answer).toBe('');
-    expect(res.citations).toEqual([]);
-    expect(res.needInfo).toEqual([]); // 域外不追问
-    expect(res.trace?.hitCount).toBe(0);
-    expect(res.trace?.llmUsed).toBe(false); // 拒答不进生成
+describe('T19 端到端（验收①：域外必须在满载检索下拒答）', () => {
+  it('①「今天天气怎么样」「该买什么型号的手机」→ out_of_domain（索引里有 8 条命中也要拒）', async () => {
+    for (const q of ['今天天气怎么样', '该买什么型号的手机']) {
+      const res = await ask(q, { store: highRecall });
+      expect(res.refused, q).toBe(true);
+      expect(res.refusalReason, q).toBe('out_of_domain');
+      expect(res.answer, q).toBe('');
+      expect(res.needInfo, q).toEqual([]); // 域外不追问
+      // 关键：命中数为 8 也照拒——上一版把它当必要条件，在真实索引上永不成立（用例必失败）
+      expect(res.trace?.hitCount, q).toBe(8);
+      expect(res.trace?.llmUsed, q).toBe(false); // 拒答不进生成
+    }
   });
 
   it('②「该用什么沥青」→ 追问而非硬拒：refused=false 且 needInfo ≥ 2 条中文提示', async () => {
-    const res = await ask('该用什么沥青');
+    const res = await ask('该用什么沥青', { store: highRecall });
     expect(res.refused).toBe(false);
     expect(res.refusalReason).toBeUndefined();
     expect(res.needInfo.length).toBeGreaterThanOrEqual(2);
@@ -124,6 +150,16 @@ describe('T19 端到端 4 例（验收④：2 拒 / 1 追问 / 1 正常）', () 
     for (const m of res.answer.matchAll(/\[(\d+)\]/g)) expect(valid.has(Number(m[1]))).toBe(true);
     expect(res.trace?.refusalConfidence).toBeDefined();
   });
+
+  // A review 点名「A 方案的唯一风险点」：扩词表后不能误拒省略主语的领域问句（8 条命中下必须作答）
+  it('⑤ 属性词问句「软化点要求是多少」「车辙试验怎么做」→ 不拒答（词表覆盖属性词）', async () => {
+    for (const q of ['软化点要求是多少', '车辙试验怎么做']) {
+      const res = await ask(q, { store: highRecall });
+      expect(res.refused, q).toBe(false);
+      expect(res.refusalReason, q).toBeUndefined();
+      expect(res.answer.length, q).toBeGreaterThan(0);
+    }
+  });
 });
 
 describe('T19 生成后补裁与口径一致性', () => {
@@ -140,7 +176,7 @@ describe('T19 生成后补裁与口径一致性', () => {
 
   it('拒答时 answer 恒空 + 契约通过（含 refusalReason）；追问时不带 refusalReason', async () => {
     for (const q of ['今天天气怎么样', '该用什么沥青']) {
-      const res = await ask(q);
+      const res = await ask(q, { store: highRecall });
       expect(QaResponseSchema.safeParse(res).success).toBe(true);
       if (res.refused) {
         expect(res.answer).toBe('');
@@ -152,8 +188,8 @@ describe('T19 生成后补裁与口径一致性', () => {
     }
   });
 
-  it('流式同口径：域外时只有 meta + done，无 delta，done.refused=true', async () => {
-    const res = await makeApp().request('/api/v1/qa/stream', {
+  it('流式同口径：域外时不发 delta，done.refused=true（citation 帧仍与 done.citations 对齐）', async () => {
+    const res = await makeApp({ store: highRecall }).request('/api/v1/qa/stream', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ question: '今天天气怎么样' }),
@@ -161,17 +197,28 @@ describe('T19 生成后补裁与口径一致性', () => {
     expect(res.status).toBe(200);
     const frames = (await res.text()).split(/\r?\n\r?\n/).filter((b) => b.trim());
     const events = frames.map((b) => /^event: (.+)$/m.exec(b)?.[1]?.trim());
-    expect(events).toEqual(['meta', 'done']);
+    expect(events[0]).toBe('meta');
+    expect(events.at(-1)).toBe('done');
+    expect(events).not.toContain('delta'); // 拒答不进生成 → 无增量帧
     const body = QaResponseSchema.parse(JSON.parse(/data: ([\s\S]*)/.exec(frames.at(-1) ?? '')?.[1] ?? 'null'));
     expect(body.refused).toBe(true);
     expect(body.refusalReason).toBe('out_of_domain');
     expect(body.answer).toBe('');
+    expect(body.trace?.hitCount).toBe(8); // 满载检索下同样是拒答
+    // 拒答仍保留检索证据，citation 帧数必须等于 done.citations 条数（T10 定下的不变量）
+    expect(events.filter((e) => e === 'citation')).toHaveLength(body.citations.length);
   });
 
-  it('isOutOfDomain：无领域词但检索有命中不算域外（避免误拒「软化点」这类省略主语的问句）', () => {
-    expect(isOutOfDomain('今天天气怎么样', 0)).toBe(true);
-    expect(isOutOfDomain('今天天气怎么样', 3)).toBe(false);
-    expect(isOutOfDomain('软化点', 2)).toBe(false);
-    expect(isOutOfDomain('SBS 改性沥青', 0)).toBe(false); // 有领域词 → 交给 no_hit 判据
+  it('isOutOfDomain：只看领域信号词，与命中数无关（不再漏放满载检索下的域外问句）', () => {
+    // 域外：不含任何领域主词/属性词
+    expect(isOutOfDomain('今天天气怎么样')).toBe(true);
+    expect(isOutOfDomain('该买什么型号的手机')).toBe(true);
+    // 域内：主词
+    expect(isOutOfDomain('SBS 改性沥青')).toBe(false);
+    expect(isOutOfDomain('OGFC 排水路面')).toBe(false);
+    // 域内：省略主语的属性词问句（扩词表要守住的部分）
+    expect(isOutOfDomain('软化点要求是多少')).toBe(false);
+    expect(isOutOfDomain('车辙试验怎么做')).toBe(false);
+    expect(isOutOfDomain('马歇尔稳定度 空隙率 油石比')).toBe(false);
   });
 });

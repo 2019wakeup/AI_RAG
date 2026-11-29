@@ -56,18 +56,20 @@ export async function prepareEvidence(deps: QaRetrieveDeps, req: QaRequest): Pro
 }
 
 /**
- * 域外问句识别（T19 接缝）：与 T18 `clarify.ts` 的 `DOMAIN_RE` **同源**——该常量是模块私有、
- * 未导出，故此处按同语义复制一份（已在 Issue #19 申请由 C 导出后改为引用，避免两份词表漂移）。
+ * 域外问句识别（T19）：判据 = 问句**不含任何领域信号词**，与检索命中数无关。
  *
- * 判定口径比「不含领域词」更保守：**不含领域词 且 检索零命中** 才算域外。
- * 理由：`软化点`、`车辙` 这类省略主语的领域问句并不含词表里的主词，若只看词表会被误拒；
- * 而检索有命中本身就证明语料里有相关内容，此时应交给命中数/相关度判据（T17 的 no_hit / low_relevance）。
+ * 上一版写成「不含领域词 **且** 检索零命中」，在真实索引上是死代码：`qa.topK=8` 且无最低分过滤，
+ * 非空索引对任何问句都返满 topK（A review 实测 11,014 块索引下「今天天气怎么样」仍返 8 条）→ 判据永不成立。
+ *
+ * 只靠词表就必须铺到「属性词」：`软化点要求是多少`、`车辙试验怎么做` 这类省略主语的问句不含主词，
+ * 只收主词会被误判域外（A 方案唯一风险点，已有满载检索用例锁住）。
+ * 与 T18 `clarify.ts` 的 `DOMAIN_RE` 语义不同（那边判「是否领域**选型**问句」），本表是其超集、不共用。
  */
-const DOMAIN_RE =
-  /沥青|混合料|路面|铺装|养护|改性剂|结合料|胶结料|级配|集料|面层|基层|sma|ogfc|ac-\d|sup-?\d|rap|sbs|sbr|\b(?:asphalt|bitumen|binder|pavement|mixture|mix|aggregate|overlay|maintenance)\b/i;
+const DOMAIN_SIGNAL_RE =
+  /沥青|混合料|路面|铺装|养护|改性剂|结合料|胶结料|级配|集料|面层|基层|路基|压实|sma|ogfc|ac-\d|sup-?\d|rap|sbs|sbr|软化点|针入度|延度|车辙|马歇尔|空隙率|矿料间隙率|油石比|沥青含量|稳定度|流值|冻融|劈裂|磨耗|粘附性|构造深度|抗滑值|弯沉|砂当量|针片状|压碎值|毛体积|最大理论密度|旋转压实|析漏|飞散|谢伦堡|配合比|拌和|摊铺|碾压|回弹模量|弯曲试验|\b(?:asphalt|bitumen|binder|pavement|mixture|mix|aggregate|overlay|maintenance|marshal{1,2}|softening|penetration|ductility|rutting|stability|voids?|vma|vfa)\b/i;
 
-export function isOutOfDomain(question: string, hitCount = 0): boolean {
-  return hitCount === 0 && !DOMAIN_RE.test(question);
+export function isOutOfDomain(question: string): boolean {
+  return !DOMAIN_SIGNAL_RE.test(question);
 }
 
 export interface QaVerdict {
@@ -83,7 +85,7 @@ export function gateRefusal(question: string, retrieved: RetrieveResult): Refusa
   // 缺省时 T17 按契约跳过 low_relevance / 覆盖率判据（见 qa/README.md §5）
   return decideRefusal({
     hits: retrieved.hits,
-    outOfDomain: isOutOfDomain(question, retrieved.hits.length),
+    outOfDomain: isOutOfDomain(question),
     thresholds: resolveRefusalThresholds(getNumber),
   });
 }
