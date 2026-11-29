@@ -51,7 +51,7 @@ onMounted(() => {
           class="app-logo-mark"
           aria-label="回到首页"
           @click="goHome"
-        >方</button>
+        >沥</button>
         <div v-if="!collapsed" class="app-brand-text">
           <div class="app-logo">沥知问答</div>
           <div class="app-subtitle">道路养护智能决策与材料推荐</div>

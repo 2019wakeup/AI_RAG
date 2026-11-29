@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
+import NeedInfoForm from '@/components/NeedInfoForm.vue'
 import QaAnswer from '@/components/QaAnswer.vue'
+import RefusalNotice from '@/components/RefusalNotice.vue'
 import { useEvidenceAnchor } from '@/composables/useEvidenceAnchor'
+import { ERROR_COPY, QA_EMPTY_GUIDE, QA_EXAMPLE_QUESTIONS, QA_LOADING_HINT } from '@/utils/copy'
 import { DOC_TYPE_LABELS } from '@/utils/labels'
 import { useQaStore } from '@/stores/qa'
-import type { QaCitation } from '@ai-rag/contracts'
+import type { QaCitation, QaRequest, RefusalConfidence } from '@ai-rag/contracts'
 
 /**
- * 问答视图（T13）：输入 → 流式提问（api/qa.askStream）→ 答案 + 证据卡片。
- * 拒答/追问的完整 UI 在 T21 收口；T14 接入 [n] 角标：点击 → 对应证据卡滚动定位 + 700ms 高亮。
+ * 问答视图（T13 主链路 + T14 角标定位 + T21 拒答/追问/空态收口）。
+ * 全部文案来自 utils/copy.ts；拒答卡片与后端 refusalReason 枚举一一对应。
  */
 const store = useQaStore()
 const question = ref('')
@@ -19,17 +22,25 @@ function onCite(citation: QaCitation): void {
   void anchorTo(citation.chunkId)
 }
 
-const EXAMPLES = [
-  'SBS 改性沥青软化点要求',
-  'OGFC 沥青混合料目标空隙率范围',
-  '重载交通路面抗车辙混合料设计要点',
-]
+const refusalConfidence = computed<RefusalConfidence | undefined>(
+  () => store.trace?.refusalConfidence as RefusalConfidence | undefined,
+)
+
+const errorTitle = computed(() =>
+  store.errorKind ? ERROR_COPY[store.errorKind] : '问答请求失败，请重试。',
+)
 
 function ask(q?: string): void {
   const text = (q ?? question.value).trim()
   if (!text || store.status === 'loading') return
   question.value = text
   void store.askStreaming({ question: text })
+}
+
+/** 追问表单提交：拼回槽位的完整问题 + 结构化 needInfoAnswers（passthrough 扩展字段） */
+function onSupplement(request: QaRequest): void {
+  question.value = request.question
+  void store.askStreaming(request)
 }
 </script>
 
@@ -61,10 +72,10 @@ function ask(q?: string): void {
 
     <!-- 空态：引导 + 示例问题 -->
     <div v-if="store.status === 'idle' && !store.hasResult" class="qa-empty" data-testid="qa-empty">
-      <p>问一个沥青养护材料问题</p>
+      <p>{{ QA_EMPTY_GUIDE }}</p>
       <div class="qa-examples">
         <el-button
-          v-for="example in EXAMPLES"
+          v-for="example in QA_EXAMPLE_QUESTIONS"
           :key="example"
           size="small"
           round
@@ -78,7 +89,7 @@ function ask(q?: string): void {
     <div v-else-if="store.status === 'loading'" class="qa-loading" data-testid="qa-loading">
       <el-skeleton :rows="3" animated />
       <p v-if="store.partialAnswer" class="qa-partial">{{ store.partialAnswer }}</p>
-      <p class="qa-loading-hint">正在检索领域语料并组织证据…</p>
+      <p class="qa-loading-hint">{{ QA_LOADING_HINT }}</p>
     </div>
 
     <!-- 错误态：归一文案 + 重试 -->
@@ -89,8 +100,9 @@ function ask(q?: string): void {
       :closable="false"
       show-icon
     >
-      <template #title>{{ store.errorMessage || '问答请求失败' }}</template>
+      <template #title>{{ errorTitle }}</template>
       <template #default>
+        <p v-if="store.errorMessage" class="qa-error-detail">{{ store.errorMessage }}</p>
         <el-button size="small" type="primary" plain data-testid="qa-retry" @click="store.retry()">重试</el-button>
         <span v-if="store.partialAnswer" class="qa-partial-hint">以下为失败前已生成部分：</span>
         <p v-if="store.partialAnswer" class="qa-partial">{{ store.partialAnswer }}</p>
@@ -101,13 +113,20 @@ function ask(q?: string): void {
     <template v-else-if="store.response">
       <el-card shadow="never" class="qa-answer" data-testid="qa-answer">
         <template #header>答案</template>
-        <p v-if="store.refused" class="qa-refused">
-          当前证据不足以回答该问题，系统未编造答案。
-          <span class="qa-refused-reason">（原因：{{ store.refusalReason }}）</span>
-        </p>
-        <ul v-else-if="store.needInfo.length" class="qa-needinfo" data-testid="qa-needinfo">
-          <li v-for="slot in store.needInfo" :key="slot">{{ slot }}</li>
-        </ul>
+        <RefusalNotice
+          v-if="store.refused"
+          data-testid="qa-refusal"
+          :reason="store.refusalReason ?? 'insufficient_evidence'"
+          :confidence="refusalConfidence"
+          @ask="ask"
+        />
+        <NeedInfoForm
+          v-else-if="store.needInfo.length"
+          data-testid="qa-needinfo"
+          :need-info="store.needInfo"
+          :question="store.response?.question ?? question"
+          @submit="onSupplement"
+        />
         <QaAnswer v-if="store.answer" :answer="store.answer" :citations="store.citations" @cite="onCite" />
         <p class="qa-trace" data-testid="qa-trace">
           命中 {{ store.trace?.hitCount ?? 0 }} 块 · 引用 {{ store.citations.length }} 条
@@ -150,9 +169,7 @@ function ask(q?: string): void {
 .qa-loading-hint { font-size: 12px; color: var(--el-text-color-placeholder); }
 .qa-partial { margin: 8px 0 0; white-space: pre-line; color: var(--el-text-color-regular); }
 .qa-partial-hint { display: block; margin-top: 6px; font-size: 12px; color: var(--el-text-color-secondary); }
-.qa-refused { font-weight: 600; }
-.qa-refused-reason { color: var(--el-text-color-secondary); font-weight: 400; }
-.qa-needinfo { margin: 0; padding-left: 20px; }
+.qa-error-detail { margin: 0 0 6px; font-size: 12px; }
 .qa-trace { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; color: var(--el-text-color-secondary); }
 .qa-citation { padding: 10px 0; border-top: 1px solid var(--app-border); border-left: 3px solid transparent; padding-left: 8px; transition: background 0.18s ease, border-color 0.18s ease; }
 .qa-citation.is-highlighted { border-left-color: var(--el-color-primary); }
