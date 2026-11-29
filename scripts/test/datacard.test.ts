@@ -93,7 +93,7 @@ describe('T16·数据卡结构', () => {
     expect(docs).toBe(card.size.documents);
     expect(chunks).toBe(card.size.chunks);
     expect(card.size.documents).toBe(365);
-    expect(card.size.chunks).toBe(6798);
+    expect(card.size.chunks).toBe(8890);
   });
 
   it('原文 / 二次加工 / 仅题录三类归属齐全且不重叠', () => {

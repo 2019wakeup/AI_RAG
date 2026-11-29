@@ -34,13 +34,13 @@
   },
   "size": {
     "documents": 365,
-    "chunks": 6798,
-    "measuredBy": "buildIndex() 的 planned chunks（块数与嵌入模型无关）",
+    "chunks": 8890,
+    "measuredBy": "data/index/manifest.json 的 chunks（build-index --rebuild 实测，A 于 2026-11-29 重建）",
     "byDocType": [
       { "docType": "knowledge", "documents": 42, "chunks": 94, "original": false, "traceability": "C" },
       { "docType": "standard", "documents": 8, "chunks": 57, "original": true, "traceability": "A" },
       { "docType": "literature", "documents": 142, "chunks": 142, "original": false, "traceability": "A/B" },
-      { "docType": "literature-full", "documents": 34, "chunks": 5515, "original": true, "traceability": "A/B" },
+      { "docType": "literature-full", "documents": 34, "chunks": 7607, "original": true, "traceability": "A/B" },
       { "docType": "table", "documents": 83, "chunks": 934, "original": true, "traceability": "B" },
       { "docType": "enterprise", "documents": 56, "chunks": 56, "original": false, "traceability": "C" }
     ],
@@ -55,7 +55,7 @@
     "rulesVersion": 2,
     "minChunkChars": 30,
     "tables": { "before": 1041, "after": 934, "removed": 107, "removedPapers": 24, "ruleKey": "excludedDocs" },
-    "fullTexts": { "before": 40, "after": 34, "removed": 6, "removedChunks": 1536, "ruleKey": "excludedFullTexts" }
+    "fullTexts": { "before": 40, "after": 34, "removed": 6, "removedChunks": 2124, "ruleKey": "excludedFullTexts" }
   },
   "domainPurity": {
     "contentResiduals": { "tables": 0, "fullTexts": 0, "total": 0 },
@@ -98,7 +98,7 @@
     "全文为 MinerU 节选，含 OCR 噪声，块间无 overlap",
     "单表 Markdown 截断 1,200 字",
     "企业资料不可外部核验",
-    "索引数字存在旧口径：index-fingerprint 11,143 / README 11,014 / 实测 6,798"
+    "索引数字已统一：manifest.chunks = 8,890（2026-11-29 A 重建；T15 后 11,014 → T16 剔除全文后 8,890）"
   ],
   "reproduction": {
     "validate": "pnpm exec tsx scripts/validate-corpus.ts",
