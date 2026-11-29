@@ -187,7 +187,7 @@ describe('T08·answerQuestion', () => {
     expect(res.trace?.vectorUsed).toBe(true);
   });
 
-  it('无 LLM：给抽取式答案（非空、每个主题段带 [n]）且不冒充拒答（拒答由 T19 接入）', async () => {
+  it('无 LLM：给抽取式答案（非空、每个主题段带 [n]），命中足够时不冒充拒答', async () => {
     const { store } = makeStore(mixedHits());
     const res = await answerQuestion({ store, embedder }, { question: '软化点' });
 
@@ -200,13 +200,16 @@ describe('T08·answerQuestion', () => {
     expect(res.needInfo).toEqual([]);
   });
 
-  it('空库 → citations 为空、status=degraded、不抛异常（验收③）', async () => {
+  it('空库 → citations 为空、status=degraded、refused=no_hit（T19 验收③）', async () => {
     const { store } = makeStore([]);
     const res = await answerQuestion({ store, embedder }, { question: 'SBS 改性沥青软化点要求' });
 
     expect(res.citations).toEqual([]);
     expect(res.status).toBe('degraded');
-    expect(res.refused).toBe(false);
+    // T19 起零命中不再「静默给空答案」，而是明确拒答 no_hit（答案必为空，契约要求）
+    expect(res.refused).toBe(true);
+    expect(res.refusalReason).toBe('no_hit');
+    expect(res.answer).toBe('');
     expect(res.trace?.hitCount).toBe(0);
     expect(QaResponseSchema.safeParse(res).success).toBe(true);
   });

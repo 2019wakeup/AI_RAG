@@ -1,6 +1,5 @@
 import type { QaCitation, QaRequest, QaResponse } from '@ai-rag/contracts';
-import { generateAnswer } from './generate';
-import { prepareEvidence, toResponse } from './index';
+import { generateWithVerdict, prepareEvidence, toResponse } from './index';
 import type { QaDeps } from './index';
 
 /**
@@ -42,7 +41,10 @@ export function splitAnswer(answer: string, maxChars = DELTA_CHARS): string[] {
   return out;
 }
 
-/** 帧生成器：meta 先于生成发出；无论 LLM 是否可用，最后一定发 done（不挂起） */
+/**
+ * 帧生成器：meta 先于生成发出；无论 LLM 是否可用，最后一定发 done（不挂起）。
+ * 拒答/追问裁决与非流式共用 `generateWithVerdict()`（T19）：拒答时无 delta 帧，done 里 `refused:true`。
+ */
 export async function* streamAnswer(deps: QaDeps, req: QaRequest): AsyncGenerator<QaStreamFrame> {
   const prepared = await prepareEvidence(deps, req);
   yield {
@@ -58,11 +60,8 @@ export async function* streamAnswer(deps: QaDeps, req: QaRequest): AsyncGenerato
     },
   };
 
-  const generated = await generateAnswer(
-    deps.llm ? { llm: deps.llm } : {},
-    { question: req.question, citations: prepared.citations },
-  );
+  const { generated, verdict } = await generateWithVerdict(deps, req, prepared);
   for (const delta of splitAnswer(generated.answer)) yield { event: 'delta', data: { delta } };
   for (const citation of prepared.citations) yield { event: 'citation', data: citation };
-  yield { event: 'done', data: toResponse(req, prepared, generated) };
+  yield { event: 'done', data: toResponse(req, prepared, generated, verdict) };
 }
