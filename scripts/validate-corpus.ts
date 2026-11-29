@@ -69,6 +69,10 @@ export interface CorpusReport {
     tables: number;
     /** 仍命中 excludedDocs 的表格行数（清洗后必须为 0） */
     excludedTables: number;
+    /** literature-full 的正文文件数 */
+    literatureFull: number;
+    /** 仍存在的域外全文文件数（清洗后必须为 0） */
+    excludedFullTexts: number;
   };
 }
 
@@ -89,6 +93,23 @@ export interface CleaningRule {
   reason: string;
 }
 
+/** 域外论文全文（T16 补齐 T15 只清表格的缺口）：以 literature-full 的文件名（docId）为键 */
+export interface ExcludedFullText {
+  docId: string;
+  sourcePath?: string;
+  category: string;
+  reason: string;
+}
+
+export interface CleaningRules {
+  /** sourcePath → 规则（tables 用） */
+  excludedDocs: Map<string, CleaningRule>;
+  /** docId → 规则（literature-full 用） */
+  excludedFullTexts: Map<string, ExcludedFullText>;
+}
+
+const EMPTY_RULES: CleaningRules = { excludedDocs: new Map(), excludedFullTexts: new Map() };
+
 function readJson(file: string): unknown {
   return JSON.parse(fs.readFileSync(file, 'utf-8'));
 }
@@ -102,17 +123,15 @@ function fmtIssues(issues: { path: (string | number)[]; message: string }[]): st
 }
 
 /**
- * 读取并校验 cleaning-rules.json（T15）。返回 `sourcePath → 规则` 的映射。
+ * 读取并校验 cleaning-rules.json。返回两张映射：`sourcePath → 表格规则` 与 `docId → 全文规则`。
  * 规则文件本身非法也记错误：宁可红，也不让剔除条件悄悄失效。
+ * version 1 = 仅表格规则（T15）；version 2 = 追加 excludedFullTexts（T16）。
  */
-export function loadCleaningRules(
-  corpusDir: string,
-  errors: string[],
-): Map<string, CleaningRule> {
-  const rules = new Map<string, CleaningRule>();
+export function loadCleaningRules(corpusDir: string, errors: string[]): CleaningRules {
+  const rules: CleaningRules = { excludedDocs: new Map(), excludedFullTexts: new Map() };
   const file = path.join(corpusDir, 'cleaning-rules.json');
   if (!fs.existsSync(file)) {
-    errors.push('cleaning-rules.json 不存在（含 tables 语料时必须提供剔除规则）');
+    errors.push('cleaning-rules.json 不存在（含 tables / literature-full 语料时必须提供剔除规则）');
     return rules;
   }
   const raw = readJson(file);
@@ -120,8 +139,8 @@ export function loadCleaningRules(
     errors.push('cleaning-rules.json 非法：顶层应为对象');
     return rules;
   }
-  if (raw.version !== 1) {
-    errors.push(`cleaning-rules.json 的 version 应为 1，实际 ${String(raw.version)}`);
+  if (raw.version !== 1 && raw.version !== 2) {
+    errors.push(`cleaning-rules.json 的 version 应为 1 或 2，实际 ${String(raw.version)}`);
   }
   const minChars = raw.minChunkChars;
   if (typeof minChars !== 'number' || !Number.isInteger(minChars) || minChars <= 0) {
@@ -144,13 +163,42 @@ export function loadCleaningRules(
     if (typeof doc.reason !== 'string' || doc.reason.trim() === '') {
       errors.push(`剔除规则 ${sourcePath} 缺 reason`);
     }
-    if (rules.has(sourcePath)) errors.push(`剔除规则 sourcePath 重复: ${sourcePath}`);
-    rules.set(sourcePath, {
+    if (rules.excludedDocs.has(sourcePath)) errors.push(`剔除规则 sourcePath 重复: ${sourcePath}`);
+    rules.excludedDocs.set(sourcePath, {
       sourcePath,
       ...(typeof doc.docTitle === 'string' ? { docTitle: doc.docTitle } : {}),
       category: String(doc.category),
       reason: String(doc.reason),
     });
+  }
+
+  // excludedFullTexts（可选；存在 literature-full 语料时由调用方要求非空）
+  const fulls = raw.excludedFullTexts;
+  if (fulls !== undefined) {
+    if (!Array.isArray(fulls)) {
+      errors.push('cleaning-rules.json 的 excludedFullTexts 应为数组');
+    } else {
+      for (const full of fulls) {
+        if (!isRecord(full) || typeof full.docId !== 'string' || full.docId.trim() === '') {
+          errors.push('excludedFullTexts 存在缺 docId 的条目');
+          continue;
+        }
+        const docId = full.docId;
+        if (!CLEANING_CATEGORIES.includes(full.category as (typeof CLEANING_CATEGORIES)[number])) {
+          errors.push(`全文剔除规则 ${docId} 的 category 非法: ${String(full.category)}`);
+        }
+        if (typeof full.reason !== 'string' || full.reason.trim() === '') {
+          errors.push(`全文剔除规则 ${docId} 缺 reason`);
+        }
+        if (rules.excludedFullTexts.has(docId)) errors.push(`全文剔除规则 docId 重复: ${docId}`);
+        rules.excludedFullTexts.set(docId, {
+          docId,
+          ...(typeof full.sourcePath === 'string' ? { sourcePath: full.sourcePath } : {}),
+          category: String(full.category),
+          reason: String(full.reason),
+        });
+      }
+    }
   }
   return rules;
 }
@@ -167,6 +215,8 @@ export function validateCorpus(corpusDir: string): CorpusReport {
     literature: 0,
     tables: 0,
     excludedTables: 0,
+    literatureFull: 0,
+    excludedFullTexts: 0,
   };
 
   // 1. 场景标签词典（contracts 无 schema，手工校验）
@@ -353,29 +403,50 @@ export function validateCorpus(corpusDir: string): CorpusReport {
     }
   }
 
-  // 6. 表格语料的领域纯度（T15）：excludedDocs 以 sourcePath 为键，清洗后必须零命中。
-  //    以 sourcePath 而非 docTitle 判定，因为 docTitle 可能是 PDF 文件名残留（如 sigir_main.dvi）。
+  // 6. 领域纯度（T15 表格 + T16 全文）：cleaning-rules.json 是唯一判据来源。
+  //    表格以 sourcePath 为键（docTitle 可能是 PDF 文件名残留，如 sigir_main.dvi）；
+  //    全文以 literature-full 的文件名 docId 为键（文件即文档，删了就不该再出现）。
   const tablesFile = path.join(corpusDir, 'tables/tables.json');
-  if (fs.existsSync(tablesFile)) {
+  const fullTextDir = path.join(corpusDir, 'literature-full');
+  const hasTables = fs.existsSync(tablesFile);
+  const hasFullText = fs.existsSync(fullTextDir);
+  if (hasTables || hasFullText) {
     const rules = loadCleaningRules(corpusDir, errors);
-    const tables = readJson(tablesFile);
-    if (!Array.isArray(tables)) {
-      errors.push('tables/tables.json 顶层应为数组');
-    } else {
-      stats.tables = tables.length;
-      const leaked = new Map<string, number>();
-      for (const row of tables) {
-        const sourcePath = isRecord(row) && typeof row.sourcePath === 'string' ? row.sourcePath : '';
-        if (sourcePath === '') {
-          errors.push('tables.json 存在缺 sourcePath 的行（无法判定领域归属）');
-          continue;
+
+    if (hasTables) {
+      const tables = readJson(tablesFile);
+      if (!Array.isArray(tables)) {
+        errors.push('tables/tables.json 顶层应为数组');
+      } else {
+        stats.tables = tables.length;
+        const leaked = new Map<string, number>();
+        for (const row of tables) {
+          const sourcePath = isRecord(row) && typeof row.sourcePath === 'string' ? row.sourcePath : '';
+          if (sourcePath === '') {
+            errors.push('tables.json 存在缺 sourcePath 的行（无法判定领域归属）');
+            continue;
+          }
+          if (rules.excludedDocs.has(sourcePath)) leaked.set(sourcePath, (leaked.get(sourcePath) ?? 0) + 1);
         }
-        if (rules.has(sourcePath)) leaked.set(sourcePath, (leaked.get(sourcePath) ?? 0) + 1);
+        for (const n of leaked.values()) stats.excludedTables += n;
+        for (const [sourcePath, n] of leaked) {
+          const rule = rules.excludedDocs.get(sourcePath) as CleaningRule;
+          errors.push(`域外表格未剔除：${n} 行来自 ${sourcePath}（${rule.category}：${rule.reason}）`);
+        }
       }
-      for (const n of leaked.values()) stats.excludedTables += n;
-      for (const [sourcePath, n] of leaked) {
-        const rule = rules.get(sourcePath) as CleaningRule;
-        errors.push(`域外表格未剔除：${n} 行来自 ${sourcePath}（${rule.category}：${rule.reason}）`);
+    }
+
+    if (hasFullText) {
+      const files = fs.readdirSync(fullTextDir).filter((f) => f.endsWith('.md')).sort();
+      stats.literatureFull = files.length;
+      if (rules.excludedFullTexts.size === 0) {
+        errors.push('cleaning-rules.json 的 excludedFullTexts 为空（存在 literature-full 语料时必须登记域外全文）');
+      }
+      const leaked = files.filter((f) => rules.excludedFullTexts.has(f.replace(/\.md$/, '')));
+      stats.excludedFullTexts = leaked.length;
+      for (const f of leaked) {
+        const rule = rules.excludedFullTexts.get(f.replace(/\.md$/, '')) as ExcludedFullText;
+        errors.push(`域外全文未剔除：${f}（${rule.category}：${rule.reason}）`);
       }
     }
   }
