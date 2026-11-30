@@ -1,0 +1,58 @@
+{
+  "gitCommit": "a8e8944528a2610f2315f3d83ae613968043c24b",
+  "indexManifestHash": "fe2ebfc668aca079594729d04816b61236ff1d64390a2856caa96077ae1a5985",
+  "env": {
+    "node": "v24.22.3",
+    "pnpm": "12.11.2",
+    "os": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i5-14500HX",
+    "logicalCpus": 20,
+    "retrievalBackend": "lancedb",
+    "indexChunks": 8890,
+    "embeddingModel": "Xenova/multilingual-e5-small",
+    "embeddingModelVersion": "3.8.1",
+    "embeddingDimension": 384,
+    "embeddingPrefixMode": "auto",
+    "hybridWeights": "1,1",
+    "llmOff": true
+  },
+  "commands": {
+    "snapshot": "pnpm exec tsx scripts/experiments/snapshot-baseline.ts",
+    "verify": "pnpm exec tsx scripts/experiments/snapshot-baseline.ts --check",
+    "listWorkspacePackages": "pnpm -r list --depth=-1 --json",
+    "testEachWorkspacePackage": "pnpm run test --reporter=json",
+    "testScripts": "pnpm exec vitest run --root scripts --reporter=json"
+  },
+  "metrics": {
+    "tests": {
+      "total": 564,
+      "passed": 561,
+      "failed": 0,
+      "skipped": 3,
+      "todo": 0
+    },
+    "retrieval": {
+      "topK": 5,
+      "bm25": {
+        "total": 38,
+        "passed": 35,
+        "failed": 3,
+        "meanRecallAt5": 0.8574,
+        "failedCases": [
+          "c01-literature",
+          "c08-standard",
+          "c10-standard"
+        ]
+      },
+      "hybrid": {
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "meanRecallAt5": 0.9187,
+        "failedCases": []
+      }
+    }
+  },
+  "generatedAt": "2026-11-30T10:46:28.517Z"
+}
