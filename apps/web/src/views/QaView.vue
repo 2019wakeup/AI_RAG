@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 
 import NeedInfoForm from '@/components/NeedInfoForm.vue'
 import QaAnswer from '@/components/QaAnswer.vue'
+import RichBlocks from '@/components/RichBlocks.vue'
 import RefusalNotice from '@/components/RefusalNotice.vue'
 import { useEvidenceAnchor } from '@/composables/useEvidenceAnchor'
 import { ERROR_COPY, QA_EMPTY_GUIDE, QA_EXAMPLE_QUESTIONS, QA_LOADING_HINT } from '@/utils/copy'
@@ -151,7 +152,7 @@ function onSupplement(request: QaRequest): void {
               <el-tag size="small" effect="plain">{{ DOC_TYPE_LABELS[citation.docType] ?? citation.docType }}</el-tag>
               <span class="qa-citation-source">{{ citation.title ?? citation.sourceDocId }}</span>
             </div>
-            <p class="qa-citation-snippet">{{ citation.snippet }}</p>
+            <RichBlocks class="qa-citation-snippet" :text="citation.snippet" />
           </div>
         </div>
       </el-card>
@@ -183,5 +184,5 @@ function onSupplement(request: QaRequest): void {
 .qa-citation-head { display: flex; align-items: center; gap: 8px; }
 .qa-cite-n { font-weight: 600; color: var(--el-color-primary); }
 .qa-citation-source { font-size: 12px; color: var(--el-text-color-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.qa-citation-snippet { margin: 6px 0 0; font-size: 13px; line-height: 1.6; white-space: pre-line; color: var(--el-text-color-regular); }
+.qa-citation-snippet { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: var(--el-text-color-regular); }
 </style>
