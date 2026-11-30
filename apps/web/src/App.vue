@@ -373,4 +373,11 @@ onMounted(() => {
   background: var(--app-page-bg);
   overflow: auto;
 }
+
+/* T21 review#2：窄屏（<768px）收起侧栏，保证内容列 ≥320px；完整移动端导航不在 T21 范围 */
+@media (max-width: 767px) {
+  .app-aside {
+    display: none;
+  }
+}
 </style>

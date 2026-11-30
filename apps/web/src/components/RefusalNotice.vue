@@ -37,11 +37,25 @@ const copy = computed(() => REFUSAL_COPY[props.reason])
 </template>
 
 <style scoped>
-.refusal-notice { padding: 12px 14px; border: 1px solid var(--el-color-warning-light-5); border-left: 3px solid var(--el-color-warning); border-radius: var(--app-radius-inner); background: var(--el-color-warning-light-9); }
-.refusal-title { margin: 0; font-weight: 600; }
-.refusal-detail { margin: 6px 0 0; font-size: 13px; color: var(--el-text-color-regular); line-height: 1.6; }
+/* 主题感知配色（T21 review#1）：EP 的 warning-light-* 不随 html.dark 翻转，
+   暗色下浅底+浅色文字对比度仅 1.14:1。这里按主题显式给底/字色，两主题对比度均 ≥4.5:1（WCAG AA）。 */
+.refusal-notice {
+  padding: 12px 14px;
+  border: 1px solid #f5dab1;
+  border-left: 3px solid var(--el-color-warning);
+  border-radius: var(--app-radius-inner);
+  background: #fdf6ec;
+}
+.refusal-title { margin: 0; font-weight: 600; color: #7c4a03; }
+.refusal-detail { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #5f4a1f; }
 .refusal-meta { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.refusal-confidence { font-size: 12px; color: var(--el-text-color-secondary); }
+.refusal-confidence { font-size: 12px; color: #6b5b3a; }
 .refusal-suggestions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.refusal-suggest-label { font-size: 12px; color: var(--el-text-color-secondary); }
+.refusal-suggest-label { font-size: 12px; color: #6b5b3a; }
+
+html.dark .refusal-notice { background: #2b2111; border-color: rgba(230, 162, 60, 0.35); }
+html.dark .refusal-title { color: #f0c674; }
+html.dark .refusal-detail { color: #d9c49a; }
+html.dark .refusal-confidence,
+html.dark .refusal-suggest-label { color: #b8a878; }
 </style>
