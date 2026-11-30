@@ -16,7 +16,7 @@
 |---|---|---|---|---|
 | **S0-迁移收口** | **D6.5** | 迁移后的仓库具备并行开发条件：CI 能拦、契约有真相源、配置集中、索引可复现、文档口径不打架 | `verify` job 全绿且已设为必需检查；`build-index --check` 通过；README 命令可原样复制；基线快照入库 | T01–T06 |
 | **S1-QA主链路** | **D8.5** | `/api/v1/qa` 打通「问题 → 检索 → 证据选择 → 生成 → `[n]` 引用绑定」，前端能问到答案并跳原文 | 一个问题能返回答案 + ≥3 条带原文的证据；点 `[n]` 能定位；语料已剔除域外、索引已重建 | T07–T16 |
-| **S2-可信拒答与质量** | **D12** | 拒答/追问落地并被评测；QA 金标集与 held-out 划分就位；chunk 质量可量化 | 「今天天气」被拒、「该用什么沥青」被追问、空库不崩；拒答矩阵有数字；24 条金标可用 | T17–T24 |
+| **S2-可信拒答与质量** | **D12** | 拒答/追问落地并被评测；QA 金标集与 held-out 划分就位；chunk 质量可量化 | 「今天天气」被拒、「该用什么沥青」被追问、空库不崩；拒答矩阵有数字；24 条金标可用 | T17–T24、T29 |
 | **S3-实验与提交** | **D17** | 三方案对比 + 消融 + 问答指标全部可复跑，报告与提交包收口 | 四条检索命令出四行结果；qa-eval 出「方案 × 指标」表；6 章报告 + 复现验证记录完成 | T25–T28 |
 
 > **里程碑是 Issue 分组标签，不是硬门禁**：S0 的后半段（T04/T05）与 S1 的前半段（T07/T08）在日历上重叠——A 一边发索引一边已经在写 QA 契约。真正卡顺序的是 §3.3 的四条冻结规则（索引冻结窗 / 语料冻结窗 / 契约冻结 / S0 串行窗），不是 milestone 本身。
@@ -30,7 +30,7 @@
 | **A** | 平台与集成 | `packages/contracts/src/`、`apps/server/src/{app,config}.ts`、`scripts/build-index.ts`、`scripts/preflight.ts`、`config/`、`.github/` | T01 T02 T03 T04 T05 T07 | **已交付 M0 基线（§0.5）**；后续只做平台类任务，同时是唯一合入人 |
 | **B** | 问答链路后端 | `apps/server/src/routes/qa.ts`、`apps/server/src/qa/{retrieve,select,generate,stream,index}.ts`、`prompts/qa.md` | T08 T09 T10 T11 T19 | 骨架已就位（`routes/qa.ts` 501 + `qa.test.ts` 契约守卫），检索与生成待实现 |
 | **C** | 可信拒答策略 | **只写** `apps/server/src/qa/{refusal,clarify}.ts`、`scripts/{refusal-eval,chunk-quality-report}.ts` + 自己的测试 | T17 T18 T20 T22 | 契约枚举 `QaRefusalReason` 已定义，判据实现为零 |
-| **D** | 前端问答体验 | `apps/web/src/views/QaView.vue`、`apps/web/src/components/{CitationBadge,QaAnswer,RefusalNotice,NeedInfoForm}.vue`、`apps/web/src/{api/qa,stores/qa}.ts` | T12 T13 T14 T21 | 无问答视图（推荐视图可复用证据卡） |
+| **D** | 前端问答体验 | `apps/web/src/views/QaView.vue`、`apps/web/src/components/{CitationBadge,QaAnswer,RefusalNotice,NeedInfoForm,RichContent}.vue`、`apps/web/src/{api/qa,stores/qa}.ts` | T12 T13 T14 T21 T29 | 无问答视图（推荐视图可复用证据卡） |
 | **E** | 数据与语料治理 | `data/corpus/**`、`data/golden/qa.json`、`scripts/validate-corpus.ts` | T15 T16 T23 T24 | 表格语料约 12% 域外；无 QA 金标 |
 | **F** | 评测与实验 | `scripts/{golden-eval,qa-eval,ablation-*}.ts`、`docs/experiments/`、`docs/报告-完整版.md` | T06 T25 T26 T27 T28 | 三方案少 `--vector`/`--rerank`；无 qa 指标与实验产物入库 |
 
@@ -106,7 +106,7 @@
 | **T15** | 语料域外剔除与碎块过滤 | E | S1-QA主链路 | T04 | `data/corpus/tables/tables.json`、`data/corpus/literature-full/`、`scripts/validate-corpus.ts`、`data/corpus/cleaning-rules.json`（新建）、`docs/data/语料清洗报告.md`（新建）、`NOTICE.md`（新建）、`data/corpus/enterprise/README.md`（新建） | 剔除约 12% 域外表格块（LLM agent / DPR / ColBERT / XGBoost / 知识图谱类）、过滤 < 30 字碎块、规则化可复跑、清洗前后对照、数据来源与版权口径 | ① 清洗后 `table` 类 docTitle 黑名单关键词零命中（脚本断言）；② `pnpm exec tsx scripts/validate-corpus.ts` exit 0，新规则各带单测；③ 清洗报告给出「1041 → N」逐类计数 + 10 条被剔除样例（docTitle + 首 100 字）；④ 语料变更后由 A 按 T04 流程重建索引，混合检索仍 ≥ 38/38（Issue 贴 manifest hash）；⑤ `NOTICE.md` 说明不可追溯企业数据的处理口径 | L |
 | **T16** | 数据来源与清洗说明、数据卡 | E | S1-QA主链路 | T15 | `docs/data/数据来源与清洗说明.md`（新建）、`docs/data/数据卡.md`（新建）、`data/corpus/datacard.json`（新建） | 6 类语料逐类写来源/规模/清洗规则/无效值处理；数据卡（领域范围、时间跨度、许可、已知偏差）；显式声明「不训练模型，无 train/val」 | ① 6 类语料每类一段，字段齐（来源 / 规模 / 清洗规则 / 无效值处理 / 可追溯性等级）；② 数据卡声明「明确领域」的边界并列出已知域外残留 ≤ 5 条；③ 显式写评测集划分：检索金标 38 = **dev 28 + held-out 10**、QA 金标 24（dev 16 / test 8）、端到端 5 案例，互不复用；held-out 只报告不调参；④ `datacard.json` 可被脚本解析（JSON 校验通过） | M |
 
-### 1.3 S2-可信拒答与质量（T17–T24）
+### 1.3 S2-可信拒答与质量（T17–T24、T29）
 
 | ID | 标题 | 负责人 | 里程碑 | 依赖 | 写域（文件/目录） | 交付物 | 验收标准（可验证） | 规模 |
 |---|---|---|---|---|---|---|---|---|
@@ -118,6 +118,7 @@
 | **T22** | chunk 质量报告 | C | S2-可信拒答与质量 | T15 | `scripts/chunk-quality-report.ts`（新建）、`docs/experiments/chunk-quality.json`（新建）、`docs/data/chunk质量报告.md`（新建） | 6 类语料块长分布、contentHash 重复率、OCR 噪声抽样、语料 × 金标覆盖矩阵 | ① 报告含 6 类 × (count / p50 / p95 / <30 字占比 / hash 重复数) 表；② `--out` 落盘且二次运行结果稳定（仅时间戳差异）；③ 识别 ≥ 3 条块质量问题并给修复建议；④ 报告结论被 T23 标注抽样引用（5 题来自质量最优的 chunk 区间） | M |
 | **T23** | QA 金标集 v1 标注 | E | S2-可信拒答与质量 | T15, T16 | `data/golden/qa.json`（新建）、`data/golden/schema/qa.schema.json`（新建）、`docs/data/qa金标标注规范.md`（新建） | 24 条 `{id, question, goldDocIds[], goldAnswerPoints[], shouldRefuse, needInfoSlots[], difficulty}`：正样本 16 + 负样本 8（域外 / 域内无覆盖 / 信息不足 三类） | ① 条数 ≥ 24，正负比 2:1，三类负样本各 ≥ 4 条；② 每条 `goldDocIds` ≥ 1 且全部存在于索引（脚本断言，未命中即失败）；③ 正样本只取自 `standard / literature-full / table`（禁止 `knowledge`/`enterprise` 二次加工语料，对应硬要求②）；④ JSON Schema 校验通过，标注规范写明「不得照抄 chunk 标题」+ 双人复核流程 | L |
 | **T24** | 金标评审与 dev/held-out 划分 | E | S2-可信拒答与质量 | T23 | `data/golden/splits.json`（新建）、`docs/data/评测集划分.md`（新建）、`docs/data/qa金标评审记录.md`（新建） | 检索金标 38 条拆 **dev 28 / held-out 10**；QA 金标 24 条拆 dev 16 / test 8；交叉复核记录（成员代号署名） | ① `splits.json` 四集合（golden-dev 28 / golden-heldout 10 / qa-dev 16 / qa-test 8）两两无交集（脚本断言）；② 评审记录列出被改写条目 ≥ 3 条 + 改前改后对照；③ 文档明确「不训练模型，无 train/val；held-out 不参与调参，报告按 dev 28/28 + held-out 10 单独列」；④ 划分口径与 T06 快照一致（同 topK=5、同去重规则） | M |
+| **T29** | 问答富文本渲染（Markdown / 表格 / 公式）与安全净化 | D | S2-可信拒答与质量 | T21 | **只写** `apps/web/src/components/RichContent.vue`（新建）、`apps/web/src/components/{QaAnswer,EvidencePanel}.vue`、`apps/web/src/views/QaView.vue`、`apps/web/test/rich-content.test.ts`（新建）；根 `package.json` 新增依赖需 A 放行 | 后端答案/证据片段原样带 Markdown 标题、HTML 表格与 LaTeX 公式（`## jtg-3410-T0719 …`、`<td>`、`$\mathbb{R}$`），前端目前按纯文本直出 | ① `## 标题`/粗体/列表渲染正常，不再出现字面 `##`；② Markdown 管道表与语料原生 HTML `<table>` 均渲染，窄屏表格自身横向滚动、页面不破版；③ `$…$`/`$$…$$` 渲染为 KaTeX，解析失败降级为原文且不抛错；④ 原始 HTML 经净化（`<script>`/事件属性/`javascript:` 被剥离，XSS 单测）；⑤ `[n]` 角标与 T14 定位行为不回归；⑥ 组件测试 ≥ 8 例 + `pnpm -C apps/web build` 通过并贴依赖体积；⑦ 暗/亮两主题实机截图存 `docs/reviews/qa/` | M |
 
 ### 1.4 S3-实验与提交（T25–T28）
 
@@ -165,6 +166,7 @@ graph LR
     T13["T13 QaView+路由<br/>M"]
     T14["T14 角标定位<br/>M"]
     T21["T21 拒答/追问 UI<br/>M"]
+    T29["T29 富文本渲染<br/>M"]
   end
 
   subgraph LE["泳道 E · 数据与语料治理"]
@@ -196,6 +198,7 @@ graph LR
   T09 --> T19
   T19 --> T21
   T14 --> T21
+  T21 --> T29
   T04 --> T15 --> T16
   T15 --> T22
   T15 --> T23
