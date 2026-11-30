@@ -164,6 +164,11 @@ function onSupplement(request: QaRequest): void {
 .qa-header h2 { margin: 0; font-size: 20px; }
 .qa-subtitle { margin: 4px 0 0; font-size: 13px; color: var(--el-text-color-secondary); }
 .qa-input-row { display: flex; gap: 8px; }
+/* T21 review#2：375px 下输入行换行，按钮不再越界裁切 */
+@media (max-width: 767px) {
+  .qa-input-row { flex-wrap: wrap; }
+  .qa-input-row .el-input { flex: 1 1 100%; }
+}
 .qa-empty { padding: 40px 16px; text-align: center; color: var(--el-text-color-secondary); border: 1px dashed var(--app-border); border-radius: var(--app-radius-inner); }
 .qa-examples { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .qa-loading-hint { font-size: 12px; color: var(--el-text-color-placeholder); }
