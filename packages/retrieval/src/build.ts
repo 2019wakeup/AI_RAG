@@ -296,7 +296,11 @@ function readMinChunkChars(corpusDir: string): number {
 }
 
 function chunkLiteratureFull(docId: string, content: string, minChars: number): PlannedChunk[] {
-  const cleaned = content
+  // 换行归一（T23 附带修复）：Windows 检出（core.autocrlf=true）的语料是 CRLF，
+  // 而 `packParagraphs` 用 /\n{2,}/ 分段——`\r\n\r\n` 不匹配，整篇会退化成单段落只能按 600 字硬切，
+  // 块数比 LF 少 30%~50%，同一份语料在不同平台切出的索引不一致（Windows 与 CI 各跑各的数）。
+  const normalized = content.replace(/\r\n?/g, '\n');
+  const cleaned = normalized
     .split('\n')
     .filter((line) => !/^\s*!\[[^\]]*\]\([^)]*\)\s*$/.test(line)) // 图片引用行不入块
     .join('\n');
