@@ -356,7 +356,7 @@
       "T15",
       "T16"
     ],
-    "body": "**背景**：没有 QA 金标，「问答正确率 / 引用正确率 / 拒答准确率」无从谈起，qa-eval 和 refusal-eval 都会空转。\n\n**范围**\n- `data/golden/qa.json`（新建）：24 条，正样本 16 + 负样本 8（域外 / 域内无覆盖 / 信息不足 三类）\n- `data/golden/schema/qa.schema.json`（新建）\n- `docs/data/qa金标标注规范.md`（新建）\n\n**验收标准**\n- [ ] 条数 ≥ 24，正负比 2:1，三类负样本各 ≥ 4 条\n- [ ] 每条 `goldDocIds` ≥ 1 且全部存在于索引（脚本断言，未命中即失败）\n- [ ] 正样本只取自 `standard / literature-full / table`，禁止 `knowledge` / `enterprise` 二次加工语料\n- [ ] JSON Schema 校验通过；标注规范写明「不得照抄 chunk 标题」+ 双人复核流程\n\n**依赖**：T15、T16（语料冻结后才标注，否则返工）\n\n**注意事项**：每条含 `{id, question, goldDocIds[], goldAnswerPoints[], shouldRefuse, needInfoSlots[], difficulty}`；先出 8 条样例对齐格式，再补满 24 条（两个 PR）。这是 E 的关键路径任务，不要拖到 S3。"
+    "body": "**背景**：没有 QA 金标，「问答正确率 / 引用正确率 / 拒答准确率」无从谈起，qa-eval 和 refusal-eval 都会空转。\n\n**范围**\n- `data/golden/qa.json`（新建）：24 条，正样本 16 + 负样本 8（域外 / 域内无覆盖 / 信息不足 三类）\n- `data/golden/schema/qa.schema.json`（新建）\n- `docs/data/qa金标标注规范.md`（新建）\n\n**验收标准**\n- [ ] 条数 ≥ 24，正负比 2:1（**定案 24 = 16 正 + 8 负**；原「三类各 ≥ 4」与 2:1 算术矛盾，更正为「三类均有覆盖且各 ≥ 2」）\n- [ ] 正样本每条 `goldDocIds` ≥ 1 且全部存在于语料 docId 全集（负样本为 `[]`；脚本断言，未命中即失败）\n- [ ] 正样本只取自 `standard / literature-full / table`，禁止 `knowledge` / `enterprise` 二次加工语料\n- [ ] JSON Schema 校验通过；标注规范写明「不得照抄 chunk 标题」+ 双人复核流程\n\n**依赖**：T15、T16（语料冻结后才标注，否则返工）\n\n**注意事项**：每条含 `{id, question, goldDocIds[], goldAnswerPoints[], shouldRefuse, needInfoSlots[], difficulty}`；先出 8 条样例对齐格式，再补满 24 条（两个 PR）。这是 E 的关键路径任务，不要拖到 S3。"
   },
   {
     "id": "T24",
