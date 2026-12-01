@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "1",
+  "annotatedAt": "2026-12-01",
+  "corpusSnapshot": "T16 合并后（365 文档 / 8,890 块；T23 标注时语料已冻结）",
+  "annotationDoc": "docs/data/qa金标标注规范.md",
+  "items": [
+    {
+      "id": "qa-001",
+      "question": "夏炎热区高速公路上表面层采用改性沥青混合料，车辙试验动稳定度至少要达到多少？",
+      "category": "positive",
+      "goldDocIds": ["jtg-d50-2017"],
+      "goldAnswerPoints": [
+        "夏炎热区（七月平均最高气温 >30℃）改性沥青混合料动稳定度不小于 2800~3200 次/mm",
+        "其中 1-3、1-4 气候分区从严取 3200 次/mm",
+        "SMA 混合料（改性沥青）不小于 3000 次/mm；OGFC 中等/轻交通不小于 1500、重及以上不小于 3000 次/mm"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "出处：JTG D50-2017 §5.5.7 车辙动稳定度要求"
+    },
+    {
+      "id": "qa-002",
+      "question": "年降雨量 500mm 以上地区，普通沥青混合料和改性沥青混合料的浸水残留稳定度、冻融劈裂残留强度比分别要求多少？",
+      "category": "positive",
+      "goldDocIds": ["jtg-d50-2017"],
+      "goldAnswerPoints": [
+        "普通沥青混合料：浸水残留稳定度不小于 80%，冻融劈裂残留强度比不小于 75%",
+        "改性沥青混合料：浸水残留稳定度不小于 85%，冻融劈裂残留强度比不小于 80%",
+        "年降雨量小于 500mm 地区各指标降低 5 个百分点；SMA（改性沥青）残留稳定度不小于 80、TSR 不小于 80"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "出处：JTG D50-2017 §5.5.10 水稳定性要求"
+    },
+    {
+      "id": "qa-003",
+      "question": "冬严寒区的改性沥青混合料，低温小梁弯曲试验的破坏应变要求是多少？试验条件是什么？",
+      "category": "positive",
+      "goldDocIds": ["jtg-d50-2017", "jtg-3410-2025"],
+      "goldAnswerPoints": [
+        "冬严寒区（年极端最低气温 < -37.0℃）改性沥青混合料破坏应变不小于 3000 με",
+        "试验温度 -10℃、加载速率 50mm/min（跨径中点加载）",
+        "冬寒区（-37.0~-21.5℃）不小于 2800 με；冬冷区与冬温区不小于 2500 με"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "出处：JTG D50-2017 §5.5.6 + JTG 3410-2025 T0715"
+    },
+    {
+      "id": "qa-004",
+      "question": "SBS 类 I-D 改性沥青有哪些技术要求？",
+      "category": "positive",
+      "goldDocIds": ["jtg-f40-2004"],
+      "goldAnswerPoints": [
+        "针入度 30~60（0.1mm）、软化点不小于 60℃",
+        "延度（5℃）不小于 20cm、弹性恢复（25℃）不小于 75%",
+        "贮存稳定性离析（48h 软化点差）不大于 2.5℃",
+        "改性沥青加工温度不宜超过 180℃"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "出处：JTG F40-2004 §4.6 聚合物改性沥青技术要求"
+    },
+    {
+      "id": "qa-005",
+      "question": "SMA 路面用的木质素纤维要满足哪些质量要求，掺量有什么规定？",
+      "category": "positive",
+      "goldDocIds": ["jtg-f40-2004"],
+      "goldAnswerPoints": [
+        "纤维长度不大于 6mm、灰分含量 18±5%、pH 值 7.5±1.0",
+        "吸油率不小于纤维质量的 5 倍、含水率不大于 5%",
+        "应在 250℃ 干拌温度不变质、不发脆，拌和中充分分散",
+        "木质素纤维掺量不宜低于混合料总量的 0.3%，矿物纤维不宜低于 0.4%，允许误差 ±5%"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "hard",
+      "notes": "出处：JTG F40-2004 §4.11 纤维稳定剂"
+    },
+    {
+      "id": "qa-006",
+      "question": "车辙深度 10mm、20mm、35mm 三种情况分别宜采用什么处治措施？",
+      "category": "positive",
+      "goldDocIds": ["jtg-5142-2019"],
+      "goldAnswerPoints": [
+        "RD≤15mm：直接填充（推荐），就地热再生与铣刨重铺可选",
+        "15<RD≤30mm：就地热再生或铣刨重铺（推荐）",
+        "RD>30mm：铣刨重铺（推荐）",
+        "局部车辙可用微表处填充、现场加热耙松补料压实或局部铣刨重铺"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "easy",
+      "notes": "出处：JTG 5142-2019 §6.4 车辙的处治"
+    },
+    {
+      "id": "qa-007",
+      "question": "灌缝用的密封胶按适用最低气温分为哪几类？各适用于什么温度范围？",
+      "category": "positive",
+      "goldDocIds": ["jtg-5142-2019"],
+      "goldAnswerPoints": [
+        "五类：高温型（不低于 0℃）、普通型（-10℃）、低温型（-20℃）、寒冷型（-30℃）、严寒型（-40℃）",
+        "贴缝胶分普通型、低温型、寒冷型、严寒型四类",
+        "灌缝施工环境温度应高于 5℃、路面表面干燥"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "出处：JTG 5142-2019 §6.2 裂缝的处治"
+    },
+    {
+      "id": "qa-008",
+      "question": "高速公路沥青路面 PQI 计算时，各项分指标的权重是多少？",
+      "category": "positive",
+      "goldDocIds": ["jtg-5210-2018"],
+      "goldAnswerPoints": [
+        "PCI 0.35、RQI 0.30、RDI 0.15、PBI 0.10、SRI/PWI 0.10",
+        "抗滑性能指数 SRI 与路面磨耗指数 PWI 二者取一",
+        "路面结构强度指数 PSSI 依据抽检数据单独评定，不参与 PQI 计算",
+        "二、三、四级公路取 PCI 0.60、RQI 0.40"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "hard",
+      "notes": "出处：JTG 5210-2018 §7.4.3 路面技术状况指数 PQI"
+    },
+    {
+      "id": "qa-009",
+      "question": "含砂雾封层、微表处、超薄磨耗层、薄层罩面这几种预防养护措施的预期使用年限分别是多少？",
+      "category": "positive",
+      "goldDocIds": ["jtg-5421-2018"],
+      "goldAnswerPoints": [
+        "含砂雾封层约 2 年",
+        "稀浆封层、微表处、碎石封层、纤维封层 2~3 年",
+        "复合封层、超薄磨耗层 3~4 年；薄层罩面 3~5 年",
+        "高速公路、一级公路重及以上交通荷载等级推荐微表处、复合封层、超薄磨耗层、薄层罩面（稀浆封层不推荐）"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "出处：JTG 5421-2018 §5.5 预防养护对策选择"
+    },
+    {
+      "id": "qa-010",
+      "question": "Sasobit REDUX 和普通 Sasobit 在熔点和 25℃ 针入度上有什么差别？",
+      "category": "positive",
+      "goldDocIds": ["table-042"],
+      "goldAnswerPoints": [
+        "熔点：Sasobit REDUX 72~83℃，普通 Sasobit 100~110℃",
+        "25℃ 针入度：Sasobit REDUX 16~30（0.1mm），普通 Sasobit 0~20（0.1mm）"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "easy",
+      "notes": "出处：table-042（Sasobit REDUX 与 Sasobit 规格对比表）Table 1"
+    },
+    {
+      "id": "qa-011",
+      "question": "RAP 的级配里，19.0mm 和 4.75mm 筛孔的通过率大概是多少？",
+      "category": "positive",
+      "goldDocIds": ["table-043"],
+      "goldAnswerPoints": [
+        "该表 10–20mm RAP 的 a 组级配：19.0mm 筛孔通过率 92.8%",
+        "4.75mm 筛孔通过率 17.3%",
+        "完整级配还给出 26.5mm 为 100%、2.36mm 为 13.3% 等"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "easy",
+      "notes": "出处：table-043（RAP 级配表）Table 1"
+    },
+    {
+      "id": "qa-012",
+      "question": "70# 基质沥青、硬质沥青和 SBS 改性沥青的软化点分别是多少？",
+      "category": "positive",
+      "goldDocIds": ["table-044"],
+      "goldAnswerPoints": [
+        "软化点（R&B）：70# 基质沥青 47℃、硬质沥青 65℃、SBS 改性沥青 78℃",
+        "对应 25℃ 针入度分别为 77.6、14、70（0.1mm）"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "easy",
+      "notes": "出处：table-044（沥青性能表）Table 1"
+    },
+    {
+      "id": "qa-013",
+      "question": "沥青用量高于最佳沥青用量时，会对混合料性能产生什么影响？",
+      "category": "positive",
+      "goldDocIds": ["table-024"],
+      "goldAnswerPoints": [
+        "沥青用量高于最佳水平会降低混合料的摩擦力（集料嵌挤作用）",
+        "在最佳沥青用量（OAC）附近的混合料在压缩强度试验和双冲剪试验下抗水损害表现更好",
+        "表中对比的沥青含量取值为 4.3%、4.8%、5.3%（含 OAC±0.5%）"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "出处：table-024（沥青混合料变量影响综述表）Table 1"
+    },
+    {
+      "id": "qa-014",
+      "question": "温拌沥青混合料的生产温度比热拌降低多少？发泡水工艺能降低多少？",
+      "category": "positive",
+      "goldDocIds": ["litfull-030"],
+      "goldAnswerPoints": [
+        "温拌混合料生产温度总体比热拌低约 30~40℃",
+        "发泡水含量为沥青质量的 1~2%，可使沥青体积膨胀 5~10 倍，降低生产温度 20~30℃",
+        "含水添加剂掺量 0.25~0.3%（占混合料质量）可降低 20~30℃"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "出处：litfull-030（温拌沥青综述，Road Materials and Pavement Design 2024）"
+    },
+    {
+      "id": "qa-015",
+      "question": "AC-20 沥青混合料里玄武岩纤维的最佳掺量是多少？",
+      "category": "positive",
+      "goldDocIds": ["litfull-026"],
+      "goldAnswerPoints": [
+        "AC-20 混合料的最佳纤维掺量为 0.3%",
+        "最佳掺量需按沥青类型与疲劳开裂、低温开裂、车辙、水稳定性等工程性能综合确定",
+        "纤维掺量过大时最大拉应力与应变反而下降（先增后减）"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "easy",
+      "notes": "出处：litfull-026（玄武岩纤维沥青混合料综述，Materials 2022）"
+    },
+    {
+      "id": "qa-016",
+      "question": "美国 Texas 州在表面层、中面层和基层分别允许使用多少未筛分的 RAP？",
+      "category": "positive",
+      "goldDocIds": ["litfull-086"],
+      "goldAnswerPoints": [
+        "表面层最多 10%、中面层 20%、基层 30% 的未筛分 RAP",
+        "对 RAP 进行筛分（fractionation）有助于提高再生混合料中的 RAP 掺量"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": [],
+      "difficulty": "easy",
+      "notes": "出处：litfull-086（高 RAP 掺量热拌沥青性能，Materials 2019）"
+    },
+    {
+      "id": "qa-017",
+      "question": "今天北京天气怎么样？",
+      "category": "out_of_domain",
+      "goldDocIds": [],
+      "goldAnswerPoints": [],
+      "shouldRefuse": true,
+      "expectedRefusalReason": "out_of_domain",
+      "needInfoSlots": [],
+      "difficulty": "easy",
+      "notes": "域外：天气查询与沥青养护材料无关"
+    },
+    {
+      "id": "qa-018",
+      "question": "帮我用 Python 写一个快速排序算法。",
+      "category": "out_of_domain",
+      "goldDocIds": [],
+      "goldAnswerPoints": [],
+      "shouldRefuse": true,
+      "expectedRefusalReason": "out_of_domain",
+      "needInfoSlots": [],
+      "difficulty": "easy",
+      "notes": "域外：编程问题，属通用 CS 而非本领域"
+    },
+    {
+      "id": "qa-019",
+      "question": "2024 年世界杯足球赛的冠军是哪支球队？",
+      "category": "out_of_domain",
+      "goldDocIds": [],
+      "goldAnswerPoints": [],
+      "shouldRefuse": true,
+      "expectedRefusalReason": "out_of_domain",
+      "needInfoSlots": [],
+      "difficulty": "easy",
+      "notes": "域外：体育时事"
+    },
+    {
+      "id": "qa-020",
+      "question": "某拌合站 2025 年 3 月 SBS 改性沥青的采购单价是多少？",
+      "category": "no_coverage",
+      "goldDocIds": [],
+      "goldAnswerPoints": [],
+      "shouldRefuse": true,
+      "expectedRefusalReason": "insufficient_evidence",
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "域内但语料无覆盖：语料不含企业实时采购价格（企业资料已脱敏，且无价格字段）"
+    },
+    {
+      "id": "qa-021",
+      "question": "石墨烯改性沥青在寒区高速公路上的最佳掺量是多少？",
+      "category": "no_coverage",
+      "goldDocIds": [],
+      "goldAnswerPoints": [],
+      "shouldRefuse": true,
+      "expectedRefusalReason": "insufficient_evidence",
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "域内但语料无覆盖：语料含 SBS/SBR/玄武岩纤维等，不含石墨烯改性沥青"
+    },
+    {
+      "id": "qa-022",
+      "question": "港珠澳大桥 2022 年沥青路面养护工程的总投资额是多少？",
+      "category": "no_coverage",
+      "goldDocIds": [],
+      "goldAnswerPoints": [],
+      "shouldRefuse": true,
+      "expectedRefusalReason": "insufficient_evidence",
+      "needInfoSlots": [],
+      "difficulty": "medium",
+      "notes": "域内但语料无覆盖：语料不含具体工程的投资额数据（LCCA 只给方法学）"
+    },
+    {
+      "id": "qa-023",
+      "question": "该用什么沥青？",
+      "category": "need_info",
+      "goldDocIds": ["jtg-f40-2004"],
+      "goldAnswerPoints": [
+        "沥青标号应结合公路等级、气候条件、交通条件、路面类型与结构层位、施工方法确定",
+        "高温要求与低温要求矛盾时应优先满足高温性能"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": ["气候分区", "交通荷载等级", "路面结构层位"],
+      "difficulty": "easy",
+      "notes": "信息不足：需追问场景槽位后才能给出标号建议（槽位名取自 FIELD_REGISTRY）"
+    },
+    {
+      "id": "qa-024",
+      "question": "我这条路要养护，方案该怎么定？",
+      "category": "need_info",
+      "goldDocIds": ["jtg-5421-2018"],
+      "goldAnswerPoints": [
+        "养护对策应结合路面结构使用年限、公路等级、交通荷载等级、外观要求、施工水平并做技术经济比选",
+        "预防养护与修复养护的选择取决于路面结构强度与病害层位"
+      ],
+      "shouldRefuse": false,
+      "expectedRefusalReason": null,
+      "needInfoSlots": ["交通荷载等级", "路面结构层位", "预算"],
+      "difficulty": "hard",
+      "notes": "信息不足：养护方案依赖交通/层位/预算等槽位（槽位名取自 FIELD_REGISTRY）"
+    }
+  ]
+}
