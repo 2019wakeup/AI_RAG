@@ -33,9 +33,17 @@ function renderMath(tex: string, displayMode: boolean): Item {
   }
 }
 
-const KATEX_ALLOWED_TAGS = new Set(['span', 'math', 'annotation', 'semantics', 'mrow', 'msup', 'msub', 'mfrac', 'msqrt', 'mi', 'mn', 'mo', 'mtext'])
+// KaTeX 0.19 输出含内联 SVG（\sqrt 伸缩根号）与 MathML 结构层，白名单必须覆盖，否则解包后符号丢失
+const KATEX_ALLOWED_TAGS = new Set([
+  'span', 'annotation', 'semantics',
+  // MathML 结构
+  'math', 'mrow', 'msup', 'msub', 'msubsup', 'mfrac', 'msqrt', 'mroot', 'mi', 'mn', 'mo', 'mtext',
+  'mtable', 'mtr', 'mtd', 'mstyle', 'mspace', 'munder', 'mover', 'munderover', 'menclose', 'mpadded', 'merror', 'mphantom',
+  // SVG（KaTeX size-1~6 等差符号用 <svg><path>）
+  'svg', 'path', 'g', 'use', 'defs', 'symbol', 'line', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'clippath',
+])
 
-/** KaTeX 输出白名单净化：非白名单标签解包、on* 属性与 javascript: 链接一律剥离。 */
+/** KaTeX 输出白名单净化：非白名单标签解包、on* 属性与 href/xlink:href 的 javascript: 一律剥离。 */
 function sanitizeKatex(html: string): string {
   const doc = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html')
   const walk = (node: Element): void => {
@@ -53,8 +61,8 @@ function sanitizeKatex(html: string): string {
       }
       for (const attr of Array.from(child.attributes)) {
         const name = attr.name.toLowerCase()
-        const dangerous = name.startsWith('on') ||
-          (name === 'href' && /^\s*javascript:/i.test(attr.value))
+        const linkAttr = name === 'href' || name === 'xlink:href'
+        const dangerous = name.startsWith('on') || (linkAttr && /^\s*javascript:/i.test(attr.value))
         if (dangerous) child.removeAttribute(attr.name)
       }
       walk(child)

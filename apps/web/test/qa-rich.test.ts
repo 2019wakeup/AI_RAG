@@ -107,6 +107,23 @@ describe('RichBlocks - KaTeX 公式（验收③）', () => {
     expect(wrapper.find('[data-testid="rb-math-fallback"]').text()).toContain('\\qqqnotacmd')
     expect(wrapper.text()).toContain('坏公式')
   })
+
+  it('\\sqrt{x} 净化后保留内联 SVG 根号（review 阻塞点1回归）', () => {
+    const wrapper = mount(RichBlocks, { props: { text: '强度 $\\sqrt{x}$ 计算' } })
+    const math = wrapper.find('[data-testid="rb-math"]')
+    expect(math.exists()).toBe(true)
+    expect(math.element.querySelector('.katex')).not.toBeNull()
+    expect(math.element.querySelector('svg')).not.toBeNull()
+    expect(math.element.querySelector('svg path')).not.toBeNull()
+  })
+
+  it('\\left\\{\\frac{a}{b}\\right\\} 伸缩括号正常渲染', () => {
+    const wrapper = mount(RichBlocks, { props: { text: '$\\left\\{\\frac{a}{b}\\right\\}$' } })
+    const math = wrapper.find('[data-testid="rb-math"]')
+    expect(math.exists()).toBe(true)
+    expect(math.element.querySelector('.katex')).not.toBeNull()
+    expect(wrapper.find('[data-testid="rb-math-fallback"]').exists()).toBe(false)
+  })
 })
 
 describe('RichBlocks - 安全净化（验收④）', () => {
