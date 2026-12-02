@@ -9,7 +9,7 @@
 
 - 领域：**沥青路面养护材料**（规范条文 / 论文题录 / 论文全文 / 定量表格 / 材料知识条目 / 企业资料）
 - 技术栈：Vue 3 + Hono + SQLite FTS5 / LanceDB + transformers.js 本地嵌入 + 可选 LLM
-- 规模：语料 6 类、**8,890 块 / 365 文档**（T15 域外剔除后，tables 1,041→934、表格 docId 107→83）；检索金标准 38 条；单测 **582 passed / 3 skipped**
+- 规模：语料 6 类、**8,890 块 / 365 文档**（T15 域外剔除后，tables 1,041→934、表格 docId 107→83）；检索金标准 38 条；单测 **601 passed / 3 skipped**
 - 现状：检索、语料、证据结构与推荐下游应用**已具备**；**问答编排与可信拒答是本课程设计的核心待交付项**（见 [当前状态](#6-当前状态)）
 
 ---
@@ -268,7 +268,7 @@ E2E_BASE_URL=http://127.0.0.1:3011 pnpm e2e
 - **语料治理**：域外表格剔除（1,041→934，107 张）+ 6 篇域外论文全文剔除（−2,124 块）+ `<30` 字碎块过滤；规则可复跑（`data/corpus/cleaning-rules.json`），`validate-corpus` 断言零残留（T15/T16）。
 - **演示预检**：`scripts/preflight.ts` 四项探测（端口 / `/health` 含空库 / LLM 探活 / 降级建议），402 时打印「余额不足」且 exit 0（T05）。
 - **引用角标定位**：答案 `[n]` 角标 → 证据卡滚动定位 + 700ms 高亮，`useEvidenceAnchor` 由推荐视图与问答视图共用（T14）。
-- **工程质量**：`pnpm typecheck` + `pnpm test`（**582 passed / 3 skipped**）+ GitHub Actions CI。
+- **工程质量**：`pnpm typecheck` + `pnpm test`（**601 passed / 3 skipped**）+ GitHub Actions CI。
 
 ### 🚧 待实现（课程设计核心，按 [任务拓扑](docs/plan/task-topology.md) 推进）
 
