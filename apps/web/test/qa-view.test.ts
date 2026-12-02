@@ -129,7 +129,8 @@ describe('QaView - 答案与证据态', () => {
     await wrapper.find('[data-testid="qa-submit"]').trigger('click')
     await flushPromises()
 
-    expect(wrapper.find('.qa-refused').text()).toContain('未编造答案')
+    // T21 起拒答文案由 RefusalNotice + copy.ts 接管（此处只验证视图分支接线）
+    expect(wrapper.find('[data-testid="qa-refusal"]').exists()).toBe(true)
     expect(wrapper.text()).toContain('out_of_domain')
     expect(wrapper.find('[data-testid="qa-degraded-tag"]').exists()).toBe(true)
   })
