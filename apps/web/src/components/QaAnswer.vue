@@ -2,10 +2,11 @@
 import { computed } from 'vue'
 
 import CitationBadge from '@/components/CitationBadge.vue'
+import RichBlocks from '@/components/RichBlocks.vue'
 import type { QaCitation } from '@ai-rag/contracts'
 
 /**
- * 答案渲染（T14）：把正文按 [n] 切分为文本段与角标段。
+ * 答案渲染（T14 切分 [n] + T29 富文本）：文本段交给 RichBlocks（Markdown/表格/公式/净化），
  * 越界编号（n 不在 citations 内）保持纯文本——前端不渲染指向不存在证据的角标。
  */
 const props = defineProps<{ answer: string; citations: QaCitation[] }>()
@@ -30,17 +31,16 @@ const segments = computed<Segment[]>(() => {
 </script>
 
 <template>
-  <p class="qa-answer-text" data-testid="qa-answer-text">
+  <div class="qa-answer-text" data-testid="qa-answer-text">
     <template v-for="(segment, i) in segments" :key="i">
       <CitationBadge v-if="segment.type === 'cite'" :citation="segment.citation" @select="emit('cite', $event)" />
-      <span v-else>{{ segment.text }}</span>
+      <RichBlocks v-else :text="segment.text" />
     </template>
-  </p>
+  </div>
 </template>
 
 <style scoped>
 .qa-answer-text {
-  white-space: pre-line;
   line-height: 1.7;
   margin: 0 0 10px;
 }

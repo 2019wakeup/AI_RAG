@@ -84,8 +84,8 @@ describe('QaAnswer - [n] 切分与越界保护', () => {
     })
     const badges = wrapper.findAllComponents(CitationBadge)
     expect(badges).toHaveLength(2)
-    expect(wrapper.text()).toContain('规范要求 84 ℃ ')
-    expect(wrapper.text()).toContain(' 佐证。')
+    expect(wrapper.text()).toContain('规范要求 84 ℃')
+    expect(wrapper.text()).toContain('佐证。')
   })
 
   it('越界编号 [9] 不渲染角标，保持纯文本（不指向不存在的证据）', () => {

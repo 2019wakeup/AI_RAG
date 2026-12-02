@@ -181,12 +181,6 @@ importers:
 
   apps/server:
     dependencies:
-      '@hono/node-server':
-        specifier: ^1.13.0
-        version: 1.19.17(hono@4.13.13)
-      '@hono/zod-openapi':
-        specifier: ^0.19.4
-        version: 0.19.10(hono@4.13.13)(zod@3.25.76)
       '@ai-rag/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -196,6 +190,12 @@ importers:
       '@ai-rag/retrieval':
         specifier: workspace:*
         version: link:../../packages/retrieval
+      '@hono/node-server':
+        specifier: ^1.13.0
+        version: 1.19.17(hono@4.13.13)
+      '@hono/zod-openapi':
+        specifier: ^0.19.4
+        version: 0.19.10(hono@4.13.13)(zod@3.25.76)
       hono:
         specifier: ^4.7.0
         version: 4.13.13
@@ -236,6 +236,9 @@ importers:
       element-plus:
         specifier: ^2.14.7
         version: 2.14.7(vue@3.5.44(typescript@5.9.3))
+      katex:
+        specifier: ^0.19.1
+        version: 0.19.1
       pinia:
         specifier: ^4.1.0
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
@@ -302,12 +305,12 @@ importers:
 
   packages/retrieval:
     dependencies:
-      '@lancedb/lancedb':
-        specifier: ^0.40.0
-        version: 0.40.0(@types/node@24.19.2)(apache-arrow@18.1.0)
       '@ai-rag/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@lancedb/lancedb':
+        specifier: ^0.40.0
+        version: 0.40.0(@types/node@24.19.2)(apache-arrow@18.1.0)
     devDependencies:
       '@types/node':
         specifier: ^24.0.0
@@ -1411,6 +1414,10 @@ packages:
     resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
     engines: {node: '>=20'}
 
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
+    engines: {node: '>=22.12.0'}
+
   config-chain@1.1.13:
     resolution: {integrity: sha512-qj+f8APARXHrM0hraqXYb2/bOVSV4PvJQlNZ/DVj0QrmNM2q2euizkeuVckQ57J+W0mRH6Hvi+k50M4Jul2VRQ==}
 
@@ -1666,6 +1673,10 @@ packages:
 
   json-stringify-safe@5.0.1:
     resolution: {integrity: sha512-ZClg6AaYvamvYEE82d3Iyd3vSSIjQ+odgjaTzRuO3s7toCdFKczob2i0zCh7JE8kWn17yvAWhUVxvqGwUalsRA==}
+
+  katex@0.19.1:
+    resolution: {integrity: sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA==}
+    hasBin: true
 
   lodash-es@4.18.1:
     resolution: {integrity: sha512-J8xewKD/Gk22OZbhpOVSwcs60zhd95ESDwezOFuA3/099925PdHJ7OFHNTGtajL3AlZkykD32HykiMo+BIBI8A==}
@@ -3108,6 +3119,8 @@ snapshots:
 
   commander@14.0.3: {}
 
+  commander@15.1.0: {}
+
   config-chain@1.1.13:
     dependencies:
       ini: 1.3.8
@@ -3411,6 +3424,10 @@ snapshots:
   json-bignum@0.0.3: {}
 
   json-stringify-safe@5.0.1: {}
+
+  katex@0.19.1:
+    dependencies:
+      commander: 15.1.0
 
   lodash-es@4.18.1: {}
 
