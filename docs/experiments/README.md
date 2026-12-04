@@ -44,3 +44,16 @@ pnpm exec tsx scripts/golden-eval.ts lancedb --compare --output=docs/experiments
 | 混合 + 重排 | — | — | — | — | — | — |
 
 全量两档的均值与 T06 一致。held-out 的混合与 BM25 召回均值相同，混合的 nDCG@10 为 0.9575，BM25 为 0.9368。重排未配置，记为 `rerank: null`。时延含查询嵌入、检索和可用的重排，排除一次性的索引和模型初始化，仅用于比较本次环境内的方案。
+
+## 消融实验（T27）
+
+[ablation-f56f6ad.json](ablation-f56f6ad.json) 保存逐题或逐场景结果、对照差值和索引哈希。按[复现指南](../复现指南.md#73-消融实验t27)依次执行三个入口，指向同一份输出文件。
+
+| 干预 | 关键观测 | 结论 |
+| --- | --- | --- |
+| 中文 bigram | 达标 35/38 → 35/38，平均 Recall@5 为 0.857 → 0.863 | 小幅均值改善，达标数持平 |
+| 同义词扩展 | 达标 35/38 → 19/38，平均 Recall@5 为 0.857 → 0.529 | 召回退化，保留原始查询 |
+| MMR 开启，λ = 0.7，候选池 6 | 证据槽 75 → 75，按场景去重后合计 67 → 37 个块、57 → 35 篇文档，含文献或规范的候选 25 → 24 | 当前五个案例保留默认关闭 |
+| e5-small → e5-base | 达标 38/38 → 37/38，平均 Recall@5 为 0.9187 → 0.9047，held-out 达标 10/10 → 9/10 | `c01-knowledge` 退化，保留 384 维 |
+
+两份嵌入索引的逐块内容哈希一致。在线查询均值在本轮接近，376.8 ms 与 376.4 ms，耗时差不足以支撑速度结论。本次变体索引预先在独立工作区用 `pnpm exec tsx scripts/build-index.ts --rebuild --backend=lancedb --model=multilingual-e5-base` 构建，输出 `added=8890 skipped=0 total=8890`，耗时 2,546,733 ms。比较 JSON 的 `buildMs` 留空。若由消融脚本首次构建，该字段会记录建库耗时。
