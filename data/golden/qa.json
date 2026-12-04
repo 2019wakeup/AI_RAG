@@ -44,13 +44,14 @@
       "goldAnswerPoints": [
         "冬严寒区（年极端最低气温 < -37.0℃）改性沥青混合料破坏应变不小于 3000 με",
         "试验温度 -10℃、加载速率 50mm/min（跨径中点加载）",
-        "冬寒区（-37.0~-21.5℃）不小于 2800 με；冬冷区与冬温区不小于 2500 με"
+        "冬寒区（-37.0~-21.5℃）不小于 2800 με；冬冷区与冬温区不小于 2500 με",
+        "试验方法按 T 0715 执行（JTG 3410-2025）"
       ],
       "shouldRefuse": false,
       "expectedRefusalReason": null,
       "needInfoSlots": [],
       "difficulty": "medium",
-      "notes": "出处：JTG D50-2017 §5.5.6 + JTG 3410-2025 T0715"
+      "notes": "出处：JTG D50-2017 §5.5.6 + JTG 3410-2025 T0715；复核时补第 4 条试验方法编号，便于逐条回原文核对"
     },
     {
       "id": "qa-004",
@@ -127,14 +128,13 @@
       "goldAnswerPoints": [
         "PCI 0.35、RQI 0.30、RDI 0.15、PBI 0.10、SRI/PWI 0.10",
         "抗滑性能指数 SRI 与路面磨耗指数 PWI 二者取一",
-        "路面结构强度指数 PSSI 依据抽检数据单独评定，不参与 PQI 计算",
-        "二、三、四级公路取 PCI 0.60、RQI 0.40"
+        "路面结构强度指数 PSSI 依据抽检数据单独评定，不参与 PQI 计算"
       ],
       "shouldRefuse": false,
       "expectedRefusalReason": null,
       "needInfoSlots": [],
       "difficulty": "hard",
-      "notes": "出处：JTG 5210-2018 §7.4.3 路面技术状况指数 PQI"
+      "notes": "出处：JTG 5210-2018 §7.4.3 路面技术状况指数 PQI；复核时删除原第 4 条『二、三、四级公路权重』——问题问的是高速公路"
     },
     {
       "id": "qa-009",
@@ -170,13 +170,13 @@
     },
     {
       "id": "qa-011",
-      "question": "RAP 的级配里，19.0mm 和 4.75mm 筛孔的通过率大概是多少？",
+      "question": "这张 RAP 级配表里，10–20mm RAP（a 组）在 19.0mm 和 4.75mm 筛孔的通过率分别是多少？",
       "category": "positive",
       "goldDocIds": ["table-043"],
       "goldAnswerPoints": [
-        "该表 10–20mm RAP 的 a 组级配：19.0mm 筛孔通过率 92.8%",
-        "4.75mm 筛孔通过率 17.3%",
-        "完整级配还给出 26.5mm 为 100%、2.36mm 为 13.3% 等"
+        "10–20mm RAP（a 组）19.0mm 筛孔通过率 92.8%",
+        "同组 4.75mm 筛孔通过率 17.3%",
+        "表内 b 组 4.75mm 仅 0.2%，两组 RAP 的细料含量差异明显"
       ],
       "shouldRefuse": false,
       "expectedRefusalReason": null,
@@ -206,14 +206,13 @@
       "goldDocIds": ["table-024"],
       "goldAnswerPoints": [
         "沥青用量高于最佳水平会降低混合料的摩擦力（集料嵌挤作用）",
-        "在最佳沥青用量（OAC）附近的混合料在压缩强度试验和双冲剪试验下抗水损害表现更好",
-        "表中对比的沥青含量取值为 4.3%、4.8%、5.3%（含 OAC±0.5%）"
+        "在最佳沥青用量（OAC）附近的混合料在压缩强度试验和双冲剪试验下抗水损害表现更好"
       ],
       "shouldRefuse": false,
       "expectedRefusalReason": null,
       "needInfoSlots": [],
       "difficulty": "medium",
-      "notes": "出处：table-024（沥青混合料变量影响综述表）Table 1"
+      "notes": "出处：table-024（沥青混合料变量影响综述表）Table 1；复核时删除原第 3 条『沥青含量取值为 4.3%/4.8%/5.3%』——那是实验设置，不是「影响」"
     },
     {
       "id": "qa-014",

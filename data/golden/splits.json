@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1",
+  "createdAt": "2026-12-04",
+  "rule": "分层等比抽样：按「检索金标的 docTypes[0] / QA 金标的 category」分层，组内按 id 升序，取 floor(i*n/k) 位置均匀铺开；id 列表全量落盘，可逐条核对",
+  "stratification": {
+    "golden": {
+      "knowledge": 13,
+      "standard": 10,
+      "literature": 15
+    },
+    "qa": {
+      "positive": 16,
+      "out_of_domain": 3,
+      "no_coverage": 3,
+      "need_info": 2
+    }
+  },
+  "counts": {
+    "golden-dev": 28,
+    "golden-heldout": 10,
+    "qa-dev": 16,
+    "qa-test": 8
+  },
+  "sets": {
+    "golden-dev": [
+      "c01-literature",
+      "c02-enterprise",
+      "c02-knowledge",
+      "c02-standard",
+      "c03-enterprise",
+      "c03-knowledge",
+      "c03-literature",
+      "c03-standard",
+      "c04-enterprise",
+      "c04-knowledge",
+      "c05-enterprise",
+      "c05-literature",
+      "c05-standard",
+      "c06-knowledge",
+      "c06-literature",
+      "c06-standard",
+      "c07-knowledge",
+      "c08-knowledge",
+      "c08-literature",
+      "c08-standard",
+      "c09-literature",
+      "c09-standard",
+      "c10-knowledge",
+      "c10-literature",
+      "c10-standard",
+      "c11-knowledge",
+      "c12-knowledge",
+      "c13-knowledge"
+    ],
+    "golden-heldout": [
+      "c01-enterprise",
+      "c01-knowledge",
+      "c01-standard",
+      "c02-literature",
+      "c04-literature",
+      "c04-standard",
+      "c05-knowledge",
+      "c07-literature",
+      "c07-standard",
+      "c09-knowledge"
+    ],
+    "qa-dev": [
+      "qa-002",
+      "qa-003",
+      "qa-005",
+      "qa-006",
+      "qa-008",
+      "qa-009",
+      "qa-011",
+      "qa-012",
+      "qa-014",
+      "qa-015",
+      "qa-016",
+      "qa-018",
+      "qa-019",
+      "qa-021",
+      "qa-022",
+      "qa-024"
+    ],
+    "qa-test": [
+      "qa-001",
+      "qa-004",
+      "qa-007",
+      "qa-010",
+      "qa-013",
+      "qa-017",
+      "qa-020",
+      "qa-023"
+    ]
+  },
+  "protocol": {
+    "topK": 5,
+    "dedupBy": "sourceDocId",
+    "heldOutPolicy": "只报告、不调参；T25/T26 默认在 dev 上跑，held-out 只跑一次出报告",
+    "forbidden": [
+      "38/38 = 100%",
+      "把达标条数当召回率"
+    ]
+  }
+}
