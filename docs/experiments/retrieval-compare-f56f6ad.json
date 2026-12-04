@@ -1,0 +1,2442 @@
+{
+  "gitCommit": "f56f6ad1bdde7a0773f4382e58d112e8b88057fa",
+  "generatedAt": "2026-12-04T06:53:15.817Z",
+  "command": "pnpm exec tsx scripts/golden-eval.ts lancedb --compare --output=docs/experiments/retrieval-compare-f56f6ad.json",
+  "indexManifestHash": "e90b6cf8a3de817db537b4ec517d216b73d42fd2f0bffd9e5b4f0b47673b2ce0",
+  "index": {
+    "backend": "lancedb",
+    "count": 8890,
+    "model": "Xenova/multilingual-e5-small",
+    "dim": 384
+  },
+  "env": {
+    "node": "v24.23.0",
+    "platform": "win32",
+    "hybridWeights": "1,1",
+    "embeddingPrefixMode": "auto"
+  },
+  "goldenHash": "9760f4a00389ad2a9109faa6d8f3ecc20e7272dad79b03e585c2a41b0f2693fb",
+  "splitsHash": "4c4ac9d312457e2bb1af0281a280219c1dd7084b81aa84f1d8135ac2f92bda81",
+  "bm25": {
+    "overall": {
+      "total": 38,
+      "passed": 35,
+      "meanRecallAt5": 0.8574,
+      "mrrAt10": 0.9123,
+      "ndcgAt10": 0.8595,
+      "meanRetrievalMs": 526.5935
+    },
+    "dev": {
+      "total": 28,
+      "passed": 25,
+      "meanRecallAt5": 0.8432,
+      "mrrAt10": 0.881,
+      "ndcgAt10": 0.8319,
+      "meanRetrievalMs": 522.7492
+    },
+    "heldOut": {
+      "total": 10,
+      "passed": 10,
+      "meanRecallAt5": 0.897,
+      "mrrAt10": 1,
+      "ndcgAt10": 0.9368,
+      "meanRetrievalMs": 537.3575
+    },
+    "cases": [
+      {
+        "id": "c01-knowledge",
+        "query": "高温 重载 抗车辙 高模量 模量 改性沥青",
+        "expectedDocIds": [
+          "k-binder-002",
+          "k-modifier-002",
+          "k-mixture-003",
+          "k-modifier-003",
+          "k-gradation-004"
+        ],
+        "hitDocIds": [
+          "k-modifier-002",
+          "k-mixture-003",
+          "k-binder-002",
+          "k-gradation-004",
+          "k-binder-005"
+        ],
+        "recallAt5": 0.8,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9896062251871525,
+        "retrievalMs": 555.5743000000002
+      },
+      {
+        "id": "c01-standard",
+        "query": "车辙试验 动稳定度 技术要求",
+        "expectedDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "jtg-3410-2025",
+          "jtg-d50-2017",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 749.6381000000001
+      },
+      {
+        "id": "c01-literature",
+        "query": "高模量 沥青混合料 抗车辙 中面层 动态模量",
+        "expectedDocIds": [
+          "lit-089",
+          "lit-005"
+        ],
+        "hitDocIds": [
+          "lit-089",
+          "lit-126",
+          "lit-123"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 1,
+        "passed": false,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 529.4724999999999
+      },
+      {
+        "id": "c01-enterprise",
+        "query": "道路养护决策 沥青材料 智能推荐 系统 技术路线",
+        "expectedDocIds": [
+          "lit-052",
+          "lit-032"
+        ],
+        "hitDocIds": [
+          "lit-052",
+          "lit-046",
+          "lit-132",
+          "lit-044",
+          "lit-050"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 410.16240000000016
+      },
+      {
+        "id": "c02-knowledge",
+        "query": "寒冷 低温 横向裂缝 抗裂 改性沥青 纤维",
+        "expectedDocIds": [
+          "k-binder-003",
+          "k-binder-004",
+          "k-additive-005",
+          "k-additive-007",
+          "k-binder-002"
+        ],
+        "hitDocIds": [
+          "k-binder-002",
+          "k-binder-003",
+          "k-binder-004",
+          "k-additive-007",
+          "k-binder-008"
+        ],
+        "recallAt5": 0.8,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9896062251871525,
+        "retrievalMs": 495.8685999999998
+      },
+      {
+        "id": "c02-standard",
+        "query": "低温弯曲试验 破坏应变 气候分区",
+        "expectedDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "jtg-3410-2025",
+          "jtg-d50-2017",
+          "jtg-f40-2004"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 430.78600000000006
+      },
+      {
+        "id": "c02-literature",
+        "query": "橡胶改性沥青 PG76-28 弹性恢复 疲劳",
+        "expectedDocIds": [
+          "lit-087"
+        ],
+        "hitDocIds": [
+          "lit-087"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 452.3882999999996
+      },
+      {
+        "id": "c02-enterprise",
+        "query": "机器学习 气候分区 沥青选型 养护措施 推荐",
+        "expectedDocIds": [
+          "lit-018",
+          "lit-032"
+        ],
+        "hitDocIds": [
+          "lit-018",
+          "lit-032",
+          "lit-134",
+          "lit-058",
+          "lit-014"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 467.52070000000003
+      },
+      {
+        "id": "c03-knowledge",
+        "query": "水损害 抗剥落剂 消石灰 纳米材料 TSR",
+        "expectedDocIds": [
+          "k-additive-001",
+          "k-additive-002",
+          "k-additive-003",
+          "k-additive-004",
+          "k-binder-005"
+        ],
+        "hitDocIds": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-additive-002",
+          "k-additive-003",
+          "k-binder-005"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 525.7258999999995
+      },
+      {
+        "id": "c03-standard",
+        "query": "浸水马歇尔 残留稳定度 冻融劈裂 水稳定性",
+        "expectedDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 583.6775999999991
+      },
+      {
+        "id": "c03-literature",
+        "query": "消石灰 抗剥落剂 水稳定性 纳米 TSR",
+        "expectedDocIds": [
+          "lit-004",
+          "lit-013"
+        ],
+        "hitDocIds": [
+          "lit-004",
+          "lit-013",
+          "lit-099",
+          "lit-109",
+          "lit-086"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 493.6746999999996
+      },
+      {
+        "id": "c03-enterprise",
+        "query": "道路运维文本 知识图谱 案例推理 检索",
+        "expectedDocIds": [
+          "lit-063",
+          "lit-070"
+        ],
+        "hitDocIds": [
+          "lit-063",
+          "lit-070",
+          "lit-062",
+          "lit-059",
+          "lit-065"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 573.3837999999996
+      },
+      {
+        "id": "c04-knowledge",
+        "query": "高RAP 再生 温拌剂 再生剂 成本 碳排",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-gradation-006",
+          "k-additive-009",
+          "k-additive-010",
+          "k-mixture-001"
+        ],
+        "hitDocIds": [
+          "k-additive-010",
+          "k-additive-009",
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-additive-011"
+        ],
+        "recallAt5": 0.8,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9896062251871525,
+        "retrievalMs": 558.8447999999989
+      },
+      {
+        "id": "c04-standard",
+        "query": "再生利用 温拌 冷再生 绿色养护 破损基层 修复",
+        "expectedDocIds": [
+          "jtg-5142-2019",
+          "jtg-5421-2018"
+        ],
+        "hitDocIds": [
+          "jtg-5142-2019",
+          "jtg-5421-2018"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 585.0445999999993
+      },
+      {
+        "id": "c04-literature",
+        "query": "温拌剂 降低生产温度 再生混合料 RAP",
+        "expectedDocIds": [
+          "lit-085",
+          "lit-086"
+        ],
+        "hitDocIds": [
+          "lit-085",
+          "lit-086",
+          "lit-080"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 527.6566999999995
+      },
+      {
+        "id": "c04-enterprise",
+        "query": "路网级 养护方案 多目标优化 碳排放 资金",
+        "expectedDocIds": [
+          "lit-003"
+        ],
+        "hitDocIds": [
+          "lit-003",
+          "lit-110",
+          "lit-116",
+          "lit-097",
+          "lit-135"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 526.5231000000003
+      },
+      {
+        "id": "c05-knowledge",
+        "query": "低噪 排水 多孔沥青 降噪 抗滑 高粘",
+        "expectedDocIds": [
+          "k-binder-005",
+          "k-gradation-003",
+          "k-gradation-007",
+          "k-mixture-005",
+          "k-mixture-011"
+        ],
+        "hitDocIds": [
+          "k-gradation-007",
+          "k-mixture-005",
+          "k-binder-005",
+          "k-gradation-003",
+          "k-mixture-011"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 564.9116999999987
+      },
+      {
+        "id": "c05-standard",
+        "query": "降噪沥青路面 排水沥青面层 开级配",
+        "expectedDocIds": [
+          "jtg-5142-2019",
+          "jtg-d50-2017",
+          "jtg-5421-2018",
+          "jtg-f40-2004"
+        ],
+        "hitDocIds": [
+          "jtg-5142-2019",
+          "jtg-d50-2017",
+          "jtg-f40-2004",
+          "jtg-5421-2018"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.75,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 502.97119999999995
+      },
+      {
+        "id": "c05-literature",
+        "query": "排水 多孔沥青 降噪 配合比 OGFC SBS",
+        "expectedDocIds": [
+          "lit-079",
+          "lit-077"
+        ],
+        "hitDocIds": [
+          "lit-077",
+          "lit-079"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 581.4125999999997
+      },
+      {
+        "id": "c05-enterprise",
+        "query": "数据驱动 沥青混合料 材料组成 反向匹配",
+        "expectedDocIds": [
+          "lit-123"
+        ],
+        "hitDocIds": [
+          "lit-123",
+          "lit-120",
+          "lit-110"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 572.2875999999997
+      },
+      {
+        "id": "c06-knowledge",
+        "query": "低温开裂 抗裂 低温延度 PG 低温等级",
+        "expectedDocIds": [
+          "k-binder-004",
+          "k-binder-002",
+          "k-additive-009"
+        ],
+        "hitDocIds": [
+          "k-binder-009",
+          "k-binder-002",
+          "k-binder-008",
+          "k-binder-003",
+          "k-binder-004"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 0.5,
+        "ndcgAt10": 0.4776237035032179,
+        "retrievalMs": 608.950499999999
+      },
+      {
+        "id": "c07-knowledge",
+        "query": "水损害 抗剥落 消石灰 TSR 浸水",
+        "expectedDocIds": [
+          "k-additive-001",
+          "k-additive-002",
+          "k-additive-003"
+        ],
+        "hitDocIds": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-additive-003",
+          "k-additive-002",
+          "k-binder-005"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.6,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9060254355346823,
+        "retrievalMs": 512.7383000000009
+      },
+      {
+        "id": "c08-knowledge",
+        "query": "疲劳寿命 四点弯曲 应变 疲劳裂缝",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-binder-004",
+          "k-binder-002"
+        ],
+        "hitDocIds": [
+          "k-modifier-001",
+          "k-gradation-002",
+          "k-binder-002",
+          "k-gradation-005",
+          "k-mixture-001"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 0.3333333333333333,
+        "ndcgAt10": 0.5931729515195112,
+        "retrievalMs": 523.3094000000001
+      },
+      {
+        "id": "c09-knowledge",
+        "query": "开级配 排水 降噪 OGFC 空隙率 高粘",
+        "expectedDocIds": [
+          "k-gradation-003",
+          "k-binder-005",
+          "k-gradation-007"
+        ],
+        "hitDocIds": [
+          "k-gradation-003",
+          "k-binder-005",
+          "k-modifier-001",
+          "k-additive-006",
+          "k-gradation-001"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.6,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.7653606369886217,
+        "retrievalMs": 562.4745999999996
+      },
+      {
+        "id": "c10-knowledge",
+        "query": "RAP 再生 再生剂 掺量 老化 温拌",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-additive-010",
+          "k-mixture-001"
+        ],
+        "hitDocIds": [
+          "k-additive-010",
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-modifier-001",
+          "k-binder-005"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.6,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 596.4405000000006
+      },
+      {
+        "id": "c11-knowledge",
+        "query": "SMA 玛蹄脂 骨架嵌挤 木质素纤维 抗滑",
+        "expectedDocIds": [
+          "k-gradation-002",
+          "k-additive-002"
+        ],
+        "hitDocIds": [
+          "k-gradation-002",
+          "k-additive-006",
+          "k-additive-008"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 556.7438000000002
+      },
+      {
+        "id": "c12-knowledge",
+        "query": "动态模量 E* 主曲线 频率 温度",
+        "expectedDocIds": [
+          "k-mixture-003",
+          "k-modifier-002",
+          "k-binder-008"
+        ],
+        "hitDocIds": [
+          "k-mixture-006",
+          "k-modifier-003",
+          "k-mixture-003",
+          "k-binder-004",
+          "k-binder-008"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 0.3333333333333333,
+        "ndcgAt10": 0.41618115554873086,
+        "retrievalMs": 504.6122000000032
+      },
+      {
+        "id": "c13-knowledge",
+        "query": "碳排放 全生命周期 成本 低碳",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-binder-001"
+        ],
+        "hitDocIds": [
+          "k-additive-009",
+          "k-gradation-005",
+          "k-gradation-006",
+          "k-mixture-002",
+          "k-binder-001"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 0.5,
+        "ndcgAt10": 0.6240505200038379,
+        "retrievalMs": 466.3061999999991
+      },
+      {
+        "id": "c06-standard",
+        "query": "低温弯曲破坏应变 冬寒区 要求",
+        "expectedDocIds": [
+          "jtg-d50-2017"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "jtg-f40-2004",
+          "aashto-hm40-g3"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 435.9267
+      },
+      {
+        "id": "c07-standard",
+        "query": "密级配 沥青混合料 级配范围 油石比",
+        "expectedDocIds": [
+          "jtg-f40-2004"
+        ],
+        "hitDocIds": [
+          "jtg-f40-2004",
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 417.196899999999
+      },
+      {
+        "id": "c08-standard",
+        "query": "沥青结合料 车辙因子 弹性恢复 试验",
+        "expectedDocIds": [
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "aashto-hm40-g3",
+          "jtg-5142-2019",
+          "jtg-5421-2018",
+          "jtg-f40-2004"
+        ],
+        "recallAt5": 0,
+        "minRecallAt5": 1,
+        "passed": false,
+        "reciprocalRankAt10": 0,
+        "ndcgAt10": 0,
+        "retrievalMs": 465.41240000000107
+      },
+      {
+        "id": "c09-standard",
+        "query": "路面技术状况 PCI RDI SRI 评定",
+        "expectedDocIds": [
+          "jtg-5210-2018"
+        ],
+        "hitDocIds": [
+          "jtg-5210-2018"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 517.8786
+      },
+      {
+        "id": "c10-standard",
+        "query": "预防性养护 微表处 碎石封层 雾封层",
+        "expectedDocIds": [
+          "jtg-5421-2018",
+          "jtg-5142-2019"
+        ],
+        "hitDocIds": [
+          "jtg-5421-2018"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 1,
+        "passed": false,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 482.8762999999999
+      },
+      {
+        "id": "c06-literature",
+        "query": "迁移学习 小样本 沥青混合料 性能预测",
+        "expectedDocIds": [
+          "lit-098",
+          "lit-058"
+        ],
+        "hitDocIds": [
+          "lit-098"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 489.3303999999989
+      },
+      {
+        "id": "c07-literature",
+        "query": "XGBoost SHAP 可解释 车辙预测",
+        "expectedDocIds": [
+          "lit-102"
+        ],
+        "hitDocIds": [
+          "lit-102",
+          "lit-141"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 548.5273000000016
+      },
+      {
+        "id": "c08-literature",
+        "query": "多目标贝叶斯优化 qEHVI 批量",
+        "expectedDocIds": [
+          "lit-118",
+          "lit-095"
+        ],
+        "hitDocIds": [
+          "lit-118",
+          "lit-093",
+          "lit-094",
+          "lit-095",
+          "lit-116"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.8772153153380493,
+        "retrievalMs": 602.7263999999996
+      },
+      {
+        "id": "c09-literature",
+        "query": "知识图谱 RAG 检索增强 材料",
+        "expectedDocIds": [
+          "lit-063",
+          "lit-065",
+          "lit-075"
+        ],
+        "hitDocIds": [
+          "lit-063",
+          "lit-065",
+          "lit-070",
+          "lit-075",
+          "lit-062"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9674679834891693,
+        "retrievalMs": 533.2168999999994
+      },
+      {
+        "id": "c10-literature",
+        "query": "LTPP 路面性能 长期 数据库",
+        "expectedDocIds": [
+          "lit-125"
+        ],
+        "hitDocIds": [
+          "lit-125",
+          "lit-017",
+          "lit-034",
+          "lit-041",
+          "lit-045"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 498.3613000000005
+      }
+    ]
+  },
+  "vector": {
+    "overall": {
+      "total": 38,
+      "passed": 34,
+      "meanRecallAt5": 0.8424,
+      "mrrAt10": 0.9211,
+      "ndcgAt10": 0.8583,
+      "meanRetrievalMs": 128.2732
+    },
+    "dev": {
+      "total": 28,
+      "passed": 27,
+      "meanRecallAt5": 0.8907,
+      "mrrAt10": 0.9464,
+      "ndcgAt10": 0.878,
+      "meanRetrievalMs": 123.0618
+    },
+    "heldOut": {
+      "total": 10,
+      "passed": 7,
+      "meanRecallAt5": 0.707,
+      "mrrAt10": 0.85,
+      "ndcgAt10": 0.8029,
+      "meanRetrievalMs": 142.8651
+    },
+    "cases": [
+      {
+        "id": "c01-knowledge",
+        "query": "高温 重载 抗车辙 高模量 模量 改性沥青",
+        "expectedDocIds": [
+          "k-binder-002",
+          "k-modifier-002",
+          "k-mixture-003",
+          "k-modifier-003",
+          "k-gradation-004"
+        ],
+        "hitDocIds": [
+          "k-modifier-002",
+          "k-binder-005",
+          "k-gradation-004",
+          "k-modifier-003",
+          "k-binder-007"
+        ],
+        "recallAt5": 0.6,
+        "minRecallAt5": 0.8,
+        "passed": false,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.8886733622104969,
+        "retrievalMs": 287.19680000000153
+      },
+      {
+        "id": "c01-standard",
+        "query": "车辙试验 动稳定度 技术要求",
+        "expectedDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "aashto-hm40-g3"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 187.88420000000042
+      },
+      {
+        "id": "c01-literature",
+        "query": "高模量 沥青混合料 抗车辙 中面层 动态模量",
+        "expectedDocIds": [
+          "lit-089",
+          "lit-005"
+        ],
+        "hitDocIds": [
+          "lit-089",
+          "lit-005",
+          "lit-008",
+          "lit-078"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 116.0405000000028
+      },
+      {
+        "id": "c01-enterprise",
+        "query": "道路养护决策 沥青材料 智能推荐 系统 技术路线",
+        "expectedDocIds": [
+          "lit-052",
+          "lit-032"
+        ],
+        "hitDocIds": [
+          "lit-052",
+          "lit-018",
+          "lit-064",
+          "lit-049",
+          "lit-003"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.8315546295836225,
+        "retrievalMs": 117.40669999999955
+      },
+      {
+        "id": "c02-knowledge",
+        "query": "寒冷 低温 横向裂缝 抗裂 改性沥青 纤维",
+        "expectedDocIds": [
+          "k-binder-003",
+          "k-binder-004",
+          "k-additive-005",
+          "k-additive-007",
+          "k-binder-002"
+        ],
+        "hitDocIds": [
+          "k-binder-004",
+          "k-binder-002",
+          "k-binder-003",
+          "k-additive-005",
+          "k-binder-008"
+        ],
+        "recallAt5": 0.8,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.975788054854922,
+        "retrievalMs": 159.36160000000018
+      },
+      {
+        "id": "c02-standard",
+        "query": "低温弯曲试验 破坏应变 气候分区",
+        "expectedDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "aashto-hm40-g3"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 136.28589999999895
+      },
+      {
+        "id": "c02-literature",
+        "query": "橡胶改性沥青 PG76-28 弹性恢复 疲劳",
+        "expectedDocIds": [
+          "lit-087"
+        ],
+        "hitDocIds": [
+          "lit-087",
+          "lit-078",
+          "lit-083"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 134.57010000000082
+      },
+      {
+        "id": "c02-enterprise",
+        "query": "机器学习 气候分区 沥青选型 养护措施 推荐",
+        "expectedDocIds": [
+          "lit-018",
+          "lit-032"
+        ],
+        "hitDocIds": [
+          "lit-018",
+          "lit-014",
+          "lit-032",
+          "lit-003",
+          "lit-103"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9197207891481876,
+        "retrievalMs": 122.03970000000118
+      },
+      {
+        "id": "c03-knowledge",
+        "query": "水损害 抗剥落剂 消石灰 纳米材料 TSR",
+        "expectedDocIds": [
+          "k-additive-001",
+          "k-additive-002",
+          "k-additive-003",
+          "k-additive-004",
+          "k-binder-005"
+        ],
+        "hitDocIds": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-additive-003",
+          "k-additive-002",
+          "k-gradation-005"
+        ],
+        "recallAt5": 0.8,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.8687949224876582,
+        "retrievalMs": 136.20690000000104
+      },
+      {
+        "id": "c03-standard",
+        "query": "浸水马歇尔 残留稳定度 冻融劈裂 水稳定性",
+        "expectedDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 133.26440000000002
+      },
+      {
+        "id": "c03-literature",
+        "query": "消石灰 抗剥落剂 水稳定性 纳米 TSR",
+        "expectedDocIds": [
+          "lit-004",
+          "lit-013"
+        ],
+        "hitDocIds": [
+          "lit-004",
+          "lit-082",
+          "lit-013"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9197207891481876,
+        "retrievalMs": 106.04910000000018
+      },
+      {
+        "id": "c03-enterprise",
+        "query": "道路运维文本 知识图谱 案例推理 检索",
+        "expectedDocIds": [
+          "lit-063",
+          "lit-070"
+        ],
+        "hitDocIds": [
+          "lit-063",
+          "lit-070",
+          "lit-032",
+          "lit-059",
+          "lit-125"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 143.35989999999947
+      },
+      {
+        "id": "c04-knowledge",
+        "query": "高RAP 再生 温拌剂 再生剂 成本 碳排",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-gradation-006",
+          "k-additive-009",
+          "k-additive-010",
+          "k-mixture-001"
+        ],
+        "hitDocIds": [
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-additive-010",
+          "k-gradation-006",
+          "k-additive-009"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 122.41960000000108
+      },
+      {
+        "id": "c04-standard",
+        "query": "再生利用 温拌 冷再生 绿色养护 破损基层 修复",
+        "expectedDocIds": [
+          "jtg-5142-2019",
+          "jtg-5421-2018"
+        ],
+        "hitDocIds": [
+          "jtg-5142-2019",
+          "jtg-5421-2018"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 131.42569999999978
+      },
+      {
+        "id": "c04-literature",
+        "query": "温拌剂 降低生产温度 再生混合料 RAP",
+        "expectedDocIds": [
+          "lit-085",
+          "lit-086"
+        ],
+        "hitDocIds": [
+          "lit-080",
+          "lit-086",
+          "lit-056",
+          "lit-076",
+          "lit-022"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 1,
+        "passed": false,
+        "reciprocalRankAt10": 0.5,
+        "ndcgAt10": 0.38685280723454163,
+        "retrievalMs": 106.03049999999712
+      },
+      {
+        "id": "c04-enterprise",
+        "query": "路网级 养护方案 多目标优化 碳排放 资金",
+        "expectedDocIds": [
+          "lit-003"
+        ],
+        "hitDocIds": [
+          "lit-003",
+          "lit-032"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 115.91409999999814
+      },
+      {
+        "id": "c05-knowledge",
+        "query": "低噪 排水 多孔沥青 降噪 抗滑 高粘",
+        "expectedDocIds": [
+          "k-binder-005",
+          "k-gradation-003",
+          "k-gradation-007",
+          "k-mixture-005",
+          "k-mixture-011"
+        ],
+        "hitDocIds": [
+          "k-binder-005",
+          "k-gradation-007",
+          "k-gradation-003",
+          "k-mixture-005",
+          "k-binder-004"
+        ],
+        "recallAt5": 0.8,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9896062251871525,
+        "retrievalMs": 125.42689999999857
+      },
+      {
+        "id": "c05-standard",
+        "query": "降噪沥青路面 排水沥青面层 开级配",
+        "expectedDocIds": [
+          "jtg-5142-2019",
+          "jtg-d50-2017",
+          "jtg-5421-2018",
+          "jtg-f40-2004"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-5142-2019"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.75,
+        "passed": false,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6366824387328317,
+        "retrievalMs": 142.03700000000026
+      },
+      {
+        "id": "c05-literature",
+        "query": "排水 多孔沥青 降噪 配合比 OGFC SBS",
+        "expectedDocIds": [
+          "lit-079",
+          "lit-077"
+        ],
+        "hitDocIds": [
+          "lit-079",
+          "lit-077",
+          "lit-008"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 126.98089999999866
+      },
+      {
+        "id": "c05-enterprise",
+        "query": "数据驱动 沥青混合料 材料组成 反向匹配",
+        "expectedDocIds": [
+          "lit-123"
+        ],
+        "hitDocIds": [
+          "lit-123",
+          "lit-120",
+          "lit-129",
+          "lit-098",
+          "lit-126"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 110.04740000000311
+      },
+      {
+        "id": "c06-knowledge",
+        "query": "低温开裂 抗裂 低温延度 PG 低温等级",
+        "expectedDocIds": [
+          "k-binder-004",
+          "k-binder-002",
+          "k-additive-009"
+        ],
+        "hitDocIds": [
+          "k-binder-009",
+          "k-binder-002",
+          "k-binder-004",
+          "k-binder-008",
+          "k-additive-005"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 0.5,
+        "ndcgAt10": 0.5307212739772434,
+        "retrievalMs": 109.47439999999915
+      },
+      {
+        "id": "c07-knowledge",
+        "query": "水损害 抗剥落 消石灰 TSR 浸水",
+        "expectedDocIds": [
+          "k-additive-001",
+          "k-additive-002",
+          "k-additive-003"
+        ],
+        "hitDocIds": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-additive-003"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.6,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.7920874914199381,
+        "retrievalMs": 120.03319999999803
+      },
+      {
+        "id": "c08-knowledge",
+        "query": "疲劳寿命 四点弯曲 应变 疲劳裂缝",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-binder-004",
+          "k-binder-002"
+        ],
+        "hitDocIds": [
+          "k-binder-004",
+          "k-additive-007",
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-binder-002"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.8854598815714874,
+        "retrievalMs": 117.13259999999718
+      },
+      {
+        "id": "c09-knowledge",
+        "query": "开级配 排水 降噪 OGFC 空隙率 高粘",
+        "expectedDocIds": [
+          "k-gradation-003",
+          "k-binder-005",
+          "k-gradation-007"
+        ],
+        "hitDocIds": [
+          "k-gradation-003",
+          "k-binder-005",
+          "k-modifier-001",
+          "k-gradation-001",
+          "k-binder-004"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.6,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9325210919548239,
+        "retrievalMs": 107.39280000000144
+      },
+      {
+        "id": "c10-knowledge",
+        "query": "RAP 再生 再生剂 掺量 老化 温拌",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-additive-010",
+          "k-mixture-001"
+        ],
+        "hitDocIds": [
+          "k-additive-010",
+          "k-mixture-001",
+          "k-gradation-005",
+          "k-gradation-006"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.6,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 128.63839999999982
+      },
+      {
+        "id": "c11-knowledge",
+        "query": "SMA 玛蹄脂 骨架嵌挤 木质素纤维 抗滑",
+        "expectedDocIds": [
+          "k-gradation-002",
+          "k-additive-002"
+        ],
+        "hitDocIds": [
+          "k-gradation-002",
+          "k-additive-006",
+          "k-mixture-009",
+          "k-additive-007",
+          "k-mixture-004"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 115.22739999999976
+      },
+      {
+        "id": "c12-knowledge",
+        "query": "动态模量 E* 主曲线 频率 温度",
+        "expectedDocIds": [
+          "k-mixture-003",
+          "k-modifier-002",
+          "k-binder-008"
+        ],
+        "hitDocIds": [
+          "k-mixture-006",
+          "k-modifier-002",
+          "k-modifier-003",
+          "k-mixture-003",
+          "k-binder-008"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 0.5,
+        "ndcgAt10": 0.6797310500037655,
+        "retrievalMs": 103.92790000000241
+      },
+      {
+        "id": "c13-knowledge",
+        "query": "碳排放 全生命周期 成本 低碳",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-binder-001"
+        ],
+        "hitDocIds": [
+          "k-gradation-005",
+          "k-gradation-006",
+          "k-additive-009",
+          "k-mixture-002"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 112.17659999999887
+      },
+      {
+        "id": "c06-standard",
+        "query": "低温弯曲破坏应变 冬寒区 要求",
+        "expectedDocIds": [
+          "jtg-d50-2017"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "jtg-5142-2019"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 130.311099999999
+      },
+      {
+        "id": "c07-standard",
+        "query": "密级配 沥青混合料 级配范围 油石比",
+        "expectedDocIds": [
+          "jtg-f40-2004"
+        ],
+        "hitDocIds": [
+          "jtg-5142-2019"
+        ],
+        "recallAt5": 0,
+        "minRecallAt5": 1,
+        "passed": false,
+        "reciprocalRankAt10": 0,
+        "ndcgAt10": 0,
+        "retrievalMs": 118.25660000000062
+      },
+      {
+        "id": "c08-standard",
+        "query": "沥青结合料 车辙因子 弹性恢复 试验",
+        "expectedDocIds": [
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "aashto-hm40-g3",
+          "jtg-3410-2025",
+          "jtg-d50-2017"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 0.5,
+        "ndcgAt10": 0.6309297535714575,
+        "retrievalMs": 103.19440000000031
+      },
+      {
+        "id": "c09-standard",
+        "query": "路面技术状况 PCI RDI SRI 评定",
+        "expectedDocIds": [
+          "jtg-5210-2018"
+        ],
+        "hitDocIds": [
+          "jtg-5210-2018"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 114.31819999999789
+      },
+      {
+        "id": "c10-standard",
+        "query": "预防性养护 微表处 碎石封层 雾封层",
+        "expectedDocIds": [
+          "jtg-5421-2018",
+          "jtg-5142-2019"
+        ],
+        "hitDocIds": [
+          "jtg-5421-2018",
+          "jtg-5142-2019"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 129.81980000000112
+      },
+      {
+        "id": "c06-literature",
+        "query": "迁移学习 小样本 沥青混合料 性能预测",
+        "expectedDocIds": [
+          "lit-098",
+          "lit-058"
+        ],
+        "hitDocIds": [
+          "lit-098",
+          "lit-018",
+          "lit-126",
+          "lit-129",
+          "lit-103"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 123.53879999999845
+      },
+      {
+        "id": "c07-literature",
+        "query": "XGBoost SHAP 可解释 车辙预测",
+        "expectedDocIds": [
+          "lit-102"
+        ],
+        "hitDocIds": [
+          "lit-102",
+          "lit-141",
+          "lit-139",
+          "lit-100",
+          "lit-091"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 113.0612000000001
+      },
+      {
+        "id": "c08-literature",
+        "query": "多目标贝叶斯优化 qEHVI 批量",
+        "expectedDocIds": [
+          "lit-118",
+          "lit-095"
+        ],
+        "hitDocIds": [
+          "lit-118",
+          "lit-095",
+          "lit-093",
+          "lit-094",
+          "lit-116"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 117.43700000000172
+      },
+      {
+        "id": "c09-literature",
+        "query": "知识图谱 RAG 检索增强 材料",
+        "expectedDocIds": [
+          "lit-063",
+          "lit-065",
+          "lit-075"
+        ],
+        "hitDocIds": [
+          "lit-065",
+          "lit-061",
+          "lit-075",
+          "lit-063",
+          "lit-059"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9060254355346823,
+        "retrievalMs": 132.615600000001
+      },
+      {
+        "id": "c10-literature",
+        "query": "LTPP 路面性能 长期 数据库",
+        "expectedDocIds": [
+          "lit-125"
+        ],
+        "hitDocIds": [
+          "lit-125",
+          "lit-017"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 117.87670000000071
+      }
+    ]
+  },
+  "hybrid": {
+    "overall": {
+      "total": 38,
+      "passed": 38,
+      "meanRecallAt5": 0.9187,
+      "mrrAt10": 0.9561,
+      "ndcgAt10": 0.9238,
+      "meanRetrievalMs": 565.5132
+    },
+    "dev": {
+      "total": 28,
+      "passed": 28,
+      "meanRecallAt5": 0.9264,
+      "mrrAt10": 0.9405,
+      "ndcgAt10": 0.9118,
+      "meanRetrievalMs": 560.9134
+    },
+    "heldOut": {
+      "total": 10,
+      "passed": 10,
+      "meanRecallAt5": 0.897,
+      "mrrAt10": 1,
+      "ndcgAt10": 0.9575,
+      "meanRetrievalMs": 578.3925
+    },
+    "cases": [
+      {
+        "id": "c01-knowledge",
+        "query": "高温 重载 抗车辙 高模量 模量 改性沥青",
+        "expectedDocIds": [
+          "k-binder-002",
+          "k-modifier-002",
+          "k-mixture-003",
+          "k-modifier-003",
+          "k-gradation-004"
+        ],
+        "hitDocIds": [
+          "k-modifier-002",
+          "k-mixture-003",
+          "k-binder-005",
+          "k-gradation-004",
+          "k-binder-002"
+        ],
+        "recallAt5": 0.8,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9512312000626861,
+        "retrievalMs": 552.1198000000004
+      },
+      {
+        "id": "c01-standard",
+        "query": "车辙试验 动稳定度 技术要求",
+        "expectedDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "jtg-3410-2025",
+          "jtg-d50-2017",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 573.3165000000008
+      },
+      {
+        "id": "c01-literature",
+        "query": "高模量 沥青混合料 抗车辙 中面层 动态模量",
+        "expectedDocIds": [
+          "lit-089",
+          "lit-005"
+        ],
+        "hitDocIds": [
+          "lit-089",
+          "lit-005",
+          "lit-008",
+          "lit-126",
+          "lit-123"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 541.2440999999999
+      },
+      {
+        "id": "c01-enterprise",
+        "query": "道路养护决策 沥青材料 智能推荐 系统 技术路线",
+        "expectedDocIds": [
+          "lit-052",
+          "lit-032"
+        ],
+        "hitDocIds": [
+          "lit-052",
+          "lit-018",
+          "lit-064",
+          "lit-046",
+          "lit-132"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.7903864795495061,
+        "retrievalMs": 598.1267000000007
+      },
+      {
+        "id": "c02-knowledge",
+        "query": "寒冷 低温 横向裂缝 抗裂 改性沥青 纤维",
+        "expectedDocIds": [
+          "k-binder-003",
+          "k-binder-004",
+          "k-additive-005",
+          "k-additive-007",
+          "k-binder-002"
+        ],
+        "hitDocIds": [
+          "k-binder-002",
+          "k-binder-004",
+          "k-binder-003",
+          "k-additive-005",
+          "k-binder-008"
+        ],
+        "recallAt5": 0.8,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9896062251871525,
+        "retrievalMs": 520.2309999999998
+      },
+      {
+        "id": "c02-standard",
+        "query": "低温弯曲试验 破坏应变 气候分区",
+        "expectedDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "jtg-f40-2004",
+          "aashto-hm40-g3"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 566.4435000000012
+      },
+      {
+        "id": "c02-literature",
+        "query": "橡胶改性沥青 PG76-28 弹性恢复 疲劳",
+        "expectedDocIds": [
+          "lit-087"
+        ],
+        "hitDocIds": [
+          "lit-087",
+          "lit-078",
+          "lit-083"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 564.5282000000007
+      },
+      {
+        "id": "c02-enterprise",
+        "query": "机器学习 气候分区 沥青选型 养护措施 推荐",
+        "expectedDocIds": [
+          "lit-018",
+          "lit-032"
+        ],
+        "hitDocIds": [
+          "lit-018",
+          "lit-032",
+          "lit-014",
+          "lit-098",
+          "lit-058"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 560.0309000000052
+      },
+      {
+        "id": "c03-knowledge",
+        "query": "水损害 抗剥落剂 消石灰 纳米材料 TSR",
+        "expectedDocIds": [
+          "k-additive-001",
+          "k-additive-002",
+          "k-additive-003",
+          "k-additive-004",
+          "k-binder-005"
+        ],
+        "hitDocIds": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-additive-003",
+          "k-additive-002",
+          "k-gradation-002"
+        ],
+        "recallAt5": 0.8,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9708923176105698,
+        "retrievalMs": 555.8185999999987
+      },
+      {
+        "id": "c03-standard",
+        "query": "浸水马歇尔 残留稳定度 冻融劈裂 水稳定性",
+        "expectedDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 574.0224000000017
+      },
+      {
+        "id": "c03-literature",
+        "query": "消石灰 抗剥落剂 水稳定性 纳米 TSR",
+        "expectedDocIds": [
+          "lit-004",
+          "lit-013"
+        ],
+        "hitDocIds": [
+          "lit-004",
+          "lit-013",
+          "lit-082",
+          "lit-099",
+          "lit-109"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 557.2431999999972
+      },
+      {
+        "id": "c03-enterprise",
+        "query": "道路运维文本 知识图谱 案例推理 检索",
+        "expectedDocIds": [
+          "lit-063",
+          "lit-070"
+        ],
+        "hitDocIds": [
+          "lit-063",
+          "lit-070",
+          "lit-059",
+          "lit-062",
+          "lit-068"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 515.5405000000028
+      },
+      {
+        "id": "c04-knowledge",
+        "query": "高RAP 再生 温拌剂 再生剂 成本 碳排",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-gradation-006",
+          "k-additive-009",
+          "k-additive-010",
+          "k-mixture-001"
+        ],
+        "hitDocIds": [
+          "k-additive-010",
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-additive-009",
+          "k-gradation-006"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 598.2286000000022
+      },
+      {
+        "id": "c04-standard",
+        "query": "再生利用 温拌 冷再生 绿色养护 破损基层 修复",
+        "expectedDocIds": [
+          "jtg-5142-2019",
+          "jtg-5421-2018"
+        ],
+        "hitDocIds": [
+          "jtg-5142-2019",
+          "jtg-5421-2018"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 560.1440999999977
+      },
+      {
+        "id": "c04-literature",
+        "query": "温拌剂 降低生产温度 再生混合料 RAP",
+        "expectedDocIds": [
+          "lit-085",
+          "lit-086"
+        ],
+        "hitDocIds": [
+          "lit-086",
+          "lit-080",
+          "lit-085",
+          "lit-056",
+          "lit-076"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9197207891481876,
+        "retrievalMs": 556.2523999999976
+      },
+      {
+        "id": "c04-enterprise",
+        "query": "路网级 养护方案 多目标优化 碳排放 资金",
+        "expectedDocIds": [
+          "lit-003"
+        ],
+        "hitDocIds": [
+          "lit-003",
+          "lit-110",
+          "lit-116",
+          "lit-097",
+          "lit-135"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 528.7504000000044
+      },
+      {
+        "id": "c05-knowledge",
+        "query": "低噪 排水 多孔沥青 降噪 抗滑 高粘",
+        "expectedDocIds": [
+          "k-binder-005",
+          "k-gradation-003",
+          "k-gradation-007",
+          "k-mixture-005",
+          "k-mixture-011"
+        ],
+        "hitDocIds": [
+          "k-gradation-007",
+          "k-binder-005",
+          "k-mixture-005",
+          "k-gradation-003",
+          "k-mixture-011"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.8,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 625.2976000000053
+      },
+      {
+        "id": "c05-standard",
+        "query": "降噪沥青路面 排水沥青面层 开级配",
+        "expectedDocIds": [
+          "jtg-5142-2019",
+          "jtg-d50-2017",
+          "jtg-5421-2018",
+          "jtg-f40-2004"
+        ],
+        "hitDocIds": [
+          "jtg-5142-2019",
+          "jtg-d50-2017",
+          "jtg-f40-2004",
+          "jtg-5421-2018"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.75,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 647.8088999999964
+      },
+      {
+        "id": "c05-literature",
+        "query": "排水 多孔沥青 降噪 配合比 OGFC SBS",
+        "expectedDocIds": [
+          "lit-079",
+          "lit-077"
+        ],
+        "hitDocIds": [
+          "lit-077",
+          "lit-079",
+          "lit-008"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 619.1549999999988
+      },
+      {
+        "id": "c05-enterprise",
+        "query": "数据驱动 沥青混合料 材料组成 反向匹配",
+        "expectedDocIds": [
+          "lit-123"
+        ],
+        "hitDocIds": [
+          "lit-123",
+          "lit-120",
+          "lit-110",
+          "lit-129",
+          "lit-098"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 638.0807000000059
+      },
+      {
+        "id": "c06-knowledge",
+        "query": "低温开裂 抗裂 低温延度 PG 低温等级",
+        "expectedDocIds": [
+          "k-binder-004",
+          "k-binder-002",
+          "k-additive-009"
+        ],
+        "hitDocIds": [
+          "k-binder-009",
+          "k-binder-002",
+          "k-binder-008",
+          "k-binder-004",
+          "k-binder-003"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 0.5,
+        "ndcgAt10": 0.49818925746641285,
+        "retrievalMs": 585.6125000000029
+      },
+      {
+        "id": "c07-knowledge",
+        "query": "水损害 抗剥落 消石灰 TSR 浸水",
+        "expectedDocIds": [
+          "k-additive-001",
+          "k-additive-002",
+          "k-additive-003"
+        ],
+        "hitDocIds": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-additive-003",
+          "k-additive-002",
+          "k-binder-005"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.6,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9060254355346823,
+        "retrievalMs": 522.4882999999973
+      },
+      {
+        "id": "c08-knowledge",
+        "query": "疲劳寿命 四点弯曲 应变 疲劳裂缝",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-binder-004",
+          "k-binder-002"
+        ],
+        "hitDocIds": [
+          "k-binder-004",
+          "k-gradation-005",
+          "k-additive-007",
+          "k-binder-002",
+          "k-mixture-001"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9674679834891693,
+        "retrievalMs": 595.4951999999976
+      },
+      {
+        "id": "c09-knowledge",
+        "query": "开级配 排水 降噪 OGFC 空隙率 高粘",
+        "expectedDocIds": [
+          "k-gradation-003",
+          "k-binder-005",
+          "k-gradation-007"
+        ],
+        "hitDocIds": [
+          "k-gradation-003",
+          "k-binder-005",
+          "k-modifier-001",
+          "k-gradation-001",
+          "k-additive-006"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.6,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9134015924715543,
+        "retrievalMs": 648.2874000000011
+      },
+      {
+        "id": "c10-knowledge",
+        "query": "RAP 再生 再生剂 掺量 老化 温拌",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-additive-010",
+          "k-mixture-001"
+        ],
+        "hitDocIds": [
+          "k-additive-010",
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-modifier-001",
+          "k-binder-005"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.6,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 560.3579000000027
+      },
+      {
+        "id": "c11-knowledge",
+        "query": "SMA 玛蹄脂 骨架嵌挤 木质素纤维 抗滑",
+        "expectedDocIds": [
+          "k-gradation-002",
+          "k-additive-002"
+        ],
+        "hitDocIds": [
+          "k-gradation-002",
+          "k-additive-006",
+          "k-additive-008",
+          "k-mixture-009",
+          "k-additive-007"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 560.6734999999971
+      },
+      {
+        "id": "c12-knowledge",
+        "query": "动态模量 E* 主曲线 频率 温度",
+        "expectedDocIds": [
+          "k-mixture-003",
+          "k-modifier-002",
+          "k-binder-008"
+        ],
+        "hitDocIds": [
+          "k-mixture-006",
+          "k-modifier-003",
+          "k-mixture-003",
+          "k-modifier-002",
+          "k-binder-004"
+        ],
+        "recallAt5": 0.67,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 0.3333333333333333,
+        "ndcgAt10": 0.6039071644781281,
+        "retrievalMs": 549.7306000000026
+      },
+      {
+        "id": "c13-knowledge",
+        "query": "碳排放 全生命周期 成本 低碳",
+        "expectedDocIds": [
+          "k-gradation-005",
+          "k-binder-001"
+        ],
+        "hitDocIds": [
+          "k-gradation-005",
+          "k-gradation-006",
+          "k-additive-009",
+          "k-mixture-002",
+          "k-binder-001"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.8503449055347546,
+        "retrievalMs": 616.090400000001
+      },
+      {
+        "id": "c06-standard",
+        "query": "低温弯曲破坏应变 冬寒区 要求",
+        "expectedDocIds": [
+          "jtg-d50-2017"
+        ],
+        "hitDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "jtg-5142-2019",
+          "jtg-f40-2004",
+          "aashto-hm40-g3"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 602.2738000000027
+      },
+      {
+        "id": "c07-standard",
+        "query": "密级配 沥青混合料 级配范围 油石比",
+        "expectedDocIds": [
+          "jtg-f40-2004"
+        ],
+        "hitDocIds": [
+          "jtg-f40-2004",
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "jtg-5142-2019"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 565.561099999999
+      },
+      {
+        "id": "c08-standard",
+        "query": "沥青结合料 车辙因子 弹性恢复 试验",
+        "expectedDocIds": [
+          "jtg-3410-2025"
+        ],
+        "hitDocIds": [
+          "aashto-hm40-g3",
+          "jtg-3410-2025",
+          "jtg-d50-2017",
+          "jtg-5142-2019",
+          "jtg-5421-2018"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 0.5,
+        "ndcgAt10": 0.6309297535714575,
+        "retrievalMs": 551.4493000000002
+      },
+      {
+        "id": "c09-standard",
+        "query": "路面技术状况 PCI RDI SRI 评定",
+        "expectedDocIds": [
+          "jtg-5210-2018"
+        ],
+        "hitDocIds": [
+          "jtg-5210-2018"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 520.8694000000032
+      },
+      {
+        "id": "c10-standard",
+        "query": "预防性养护 微表处 碎石封层 雾封层",
+        "expectedDocIds": [
+          "jtg-5421-2018",
+          "jtg-5142-2019"
+        ],
+        "hitDocIds": [
+          "jtg-5421-2018",
+          "jtg-5142-2019"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 475.41889999999694
+      },
+      {
+        "id": "c06-literature",
+        "query": "迁移学习 小样本 沥青混合料 性能预测",
+        "expectedDocIds": [
+          "lit-098",
+          "lit-058"
+        ],
+        "hitDocIds": [
+          "lit-098",
+          "lit-018",
+          "lit-126",
+          "lit-129",
+          "lit-103"
+        ],
+        "recallAt5": 0.5,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.6131471927654584,
+        "retrievalMs": 600.7930999999953
+      },
+      {
+        "id": "c07-literature",
+        "query": "XGBoost SHAP 可解释 车辙预测",
+        "expectedDocIds": [
+          "lit-102"
+        ],
+        "hitDocIds": [
+          "lit-102",
+          "lit-141",
+          "lit-139",
+          "lit-100",
+          "lit-091"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 540.2914000000019
+      },
+      {
+        "id": "c08-literature",
+        "query": "多目标贝叶斯优化 qEHVI 批量",
+        "expectedDocIds": [
+          "lit-118",
+          "lit-095"
+        ],
+        "hitDocIds": [
+          "lit-118",
+          "lit-093",
+          "lit-095",
+          "lit-094",
+          "lit-116"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9197207891481876,
+        "retrievalMs": 499.8410999999978
+      },
+      {
+        "id": "c09-literature",
+        "query": "知识图谱 RAG 检索增强 材料",
+        "expectedDocIds": [
+          "lit-063",
+          "lit-065",
+          "lit-075"
+        ],
+        "hitDocIds": [
+          "lit-065",
+          "lit-075",
+          "lit-061",
+          "lit-063",
+          "lit-059"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 0.5,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 0.9674679834891693,
+        "retrievalMs": 540.629200000003
+      },
+      {
+        "id": "c10-literature",
+        "query": "LTPP 路面性能 长期 数据库",
+        "expectedDocIds": [
+          "lit-125"
+        ],
+        "hitDocIds": [
+          "lit-125",
+          "lit-017",
+          "lit-034",
+          "lit-041",
+          "lit-045"
+        ],
+        "recallAt5": 1,
+        "minRecallAt5": 1,
+        "passed": true,
+        "reciprocalRankAt10": 1,
+        "ndcgAt10": 1,
+        "retrievalMs": 501.25479999999516
+      }
+    ]
+  },
+  "rerank": null
+}

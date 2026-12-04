@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadGoldenCases, renderReport, runGoldenEval } from '../golden-eval';
@@ -37,6 +37,46 @@ const CASES = [
   { id: 'c-a', query: '查询A', expectedDocIds: ['doc-1', 'doc-2'], minRecallAt5: 1.0 },
   { id: 'c-b', query: '查询B', expectedDocIds: ['doc-3'], minRecallAt5: 1.0 },
 ];
+
+describe('检索方案与排名指标', () => {
+  it.each([
+    ['bm25', '查询A', undefined],
+    ['vector', '', [1]],
+    ['hybrid', '查询A', [1]],
+  ] as const)('%s 只提交该方案所需的输入', async (mode, text, vector) => {
+    const store = fakeStore(['doc-1']);
+    const search = vi.spyOn(store, 'search');
+    const embed = vi.fn(async () => [[1]]);
+    await runGoldenEval(store, [CASES[0]], 5, { embed }, mode);
+    expect(search).toHaveBeenCalledWith(expect.objectContaining({ text, vector, topK: 30 }));
+    expect(embed).toHaveBeenCalledTimes(mode === 'bm25' ? 0 : 1);
+  });
+
+  it('混合重排只调整固定的前 20 个候选', async () => {
+    const store = fakeStore(Array.from({ length: 24 }, (_, i) => `doc-${i}`));
+    const reranker = vi.fn(async (_query, hits: SearchHit[]) => [...hits].reverse());
+    const result = await runGoldenEval(store, [CASES[0]], 5, { embed: async () => [[1]] }, 'hybrid+rerank', reranker);
+    expect(reranker.mock.calls[0][1]).toHaveLength(20);
+    expect(result.results[0].hitDocIds[0]).toBe('doc-19');
+  });
+
+  it('显式向量档缺少嵌入器时失败', async () => {
+    await expect(runGoldenEval(fakeStore([]), CASES, 5, null, 'vector')).rejects.toThrow('需要嵌入模型');
+  });
+
+  it('实验模式嵌入失败不记作混合结果', async () => {
+    const embed = async () => { throw new Error('model unavailable'); };
+    await expect(runGoldenEval(fakeStore([]), CASES, 5, { embed }, 'hybrid')).rejects.toThrow('model unavailable');
+  });
+
+  it('文档去重后按二元相关性计算 MRR 和 nDCG', async () => {
+    const store = fakeStore(['doc-x', 'doc-x', 'doc-1', 'doc-2']);
+    const { results: [row] } = await runGoldenEval(store, [CASES[0]], 5, null, 'bm25');
+    expect(row.reciprocalRankAt10).toBe(0.5);
+    expect(row.ndcgAt10).toBeCloseTo((1 / Math.log2(3) + 0.5) / (1 + 1 / Math.log2(3)));
+    expect(row.retrievalMs).toBeGreaterThanOrEqual(0);
+  });
+});
 
 describe('golden-eval 评估器判定逻辑（fake store）', () => {
   it('命中达标用例：recall=1 且 passed', async () => {

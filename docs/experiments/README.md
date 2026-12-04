@@ -25,3 +25,22 @@ pnpm exec tsx scripts/experiments/snapshot-baseline.ts --check
 第一条命令写入 `docs/experiments/baseline-<HEAD 的前 7 位>.json`，并在 JSON 内记录完整的 `gitCommit`。本份快照在上述基线提交上运行 T06 脚本生成。第二条命令在同一提交、环境和索引上重新运行测试与检索，断言除了 `generatedAt` 之外的字段与已保存快照一致。
 
 索引重建后，manifest 的哈希可能变化。复验本份快照时，使用快照记录的索引指纹。换用新索引、提交或机器时，运行生成命令记录该次实验。
+
+## [retrieval-compare-f56f6ad.json](retrieval-compare-f56f6ad.json)
+
+T25 在同一 LanceDB 索引上比较检索方案。先按 [复现指南](../复现指南.md#72-检索方案比较t25) 准备 384 维索引，再从仓库根目录运行：
+
+```sh
+pnpm exec tsx scripts/golden-eval.ts lancedb --compare --output=docs/experiments/retrieval-compare-local.json
+```
+
+文件名和 `gitCommit` 记录实验工作区的基线提交。JSON 另含索引、检索金标及划分文件的 SHA-256，可核对实验输入。历史 T06 的索引是另一次构建，T25 单独记录本次索引哈希。
+
+| 方案 | 全量达标 | 全量均值 Recall@5 | dev 达标 | dev 均值 | held-out 达标 | held-out 均值 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BM25 | 35/38 | 0.8574 | 25/28 | 0.8432 | 10/10 | 0.8970 |
+| 纯向量 | 34/38 | 0.8424 | 27/28 | 0.8907 | 7/10 | 0.7070 |
+| 混合 RRF | 38/38 | 0.9187 | 28/28 | 0.9264 | 10/10 | 0.8970 |
+| 混合 + 重排 | — | — | — | — | — | — |
+
+全量两档的均值与 T06 一致。held-out 的混合与 BM25 召回均值相同，混合的 nDCG@10 为 0.9575，BM25 为 0.9368。重排未配置，记为 `rerank: null`。时延含查询嵌入、检索和可用的重排，排除一次性的索引和模型初始化，仅用于比较本次环境内的方案。
