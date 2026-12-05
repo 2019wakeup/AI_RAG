@@ -44,3 +44,17 @@ pnpm exec tsx scripts/golden-eval.ts lancedb --compare --output=docs/experiments
 | 混合 + 重排 | — | — | — | — | — | — |
 
 全量两档的均值与 T06 一致。held-out 的混合与 BM25 召回均值相同，混合的 nDCG@10 为 0.9575，BM25 为 0.9368。重排未配置，记为 `rerank: null`。时延含查询嵌入、检索和可用的重排，排除一次性的索引和模型初始化，仅用于比较本次环境内的方案。
+
+## [chunk-quality.json](chunk-quality.json)
+
+T22 只读复用 `packages/retrieval/src/build.ts` 切块与 `contentHash` 逻辑，对冻结语料（**365 文档 / 8,890 块**，无需索引与 LLM）产出 6 类块长分布、重复哈希、OCR 噪声抽样、金标覆盖矩阵、5 条块质量问题与 T23 优质区间核验（详见 [chunk 质量报告](../data/chunk质量报告.md)）：
+
+```sh
+pnpm exec tsx scripts/chunk-quality-report.ts --out=docs/experiments/chunk-quality.json
+pnpm exec tsx scripts/chunk-quality-report.ts --out=docs/experiments/chunk-quality.json --check
+```
+
+| 语料规模 | `<30` 字块 | `contentHash` 重复 | 核心 OCR 噪声 | 表格 1,200 截断 | T23 优质区间达标 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8,890 块 / 365 文档 | 0 (0.00%，已滤 21) | 34 (0.38%，25 组) | 957 (10.76%) | 240 / 934 (25.70%) | 11 / 16 题 |
+
