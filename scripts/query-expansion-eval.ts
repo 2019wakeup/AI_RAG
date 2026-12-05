@@ -8,14 +8,14 @@
  * 口径：与 golden-eval 一致（topK×3 按 sourceDocId 去重截前 5）；纯 BM25（vector 省略），
  * 隔离词法检索增益，不依赖模型。
  *
- * 用法：tsx scripts/query-expansion-eval.ts [backend] [--json]
+ * 用法：tsx scripts/query-expansion-eval.ts [backend] [--json] [--out=文件]
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SqliteVectorStore } from '../packages/retrieval/src/sqlite';
 import type { VectorStore } from '../packages/retrieval/src/types';
-import type { GoldenCase } from './golden-eval';
+import { goldenPath, loadGoldenCases, openEvaluationIndex, type GoldenCase } from './golden-eval';
+import { delta, printDeltas, writeAblation } from './experiments/ablation-report';
+import { sha256OfFile } from './build-index';
 
 /** 中文串 2-gram 拆解：连续汉字串拆成重叠二元组（含单字头尾） */
 export function bigramExpand(query: string): string {
@@ -81,7 +81,7 @@ export interface ExpansionEvalResult {
 }
 
 export async function runExpansionEval(store: VectorStore, cases: GoldenCase[], k = 5): Promise<ExpansionEvalResult> {
-  const variants: Array<{ name: string; expand: (q: string) => string }> = [
+  const variants: Array<{ name: 'baseline' | 'bigram' | 'synonym'; expand: (q: string) => string }> = [
     { name: 'baseline', expand: (q) => q },
     { name: 'bigram', expand: bigramExpand },
     { name: 'synonym', expand: synonymExpand },
@@ -106,13 +106,13 @@ export async function runExpansionEval(store: VectorStore, cases: GoldenCase[], 
       }
       const matched = c.expectedDocIds.filter((e) => hitDocIds.includes(e)).length;
       const recall = c.expectedDocIds.length === 0 ? 1 : matched / c.expectedDocIds.length;
-      (row as Record<string, unknown>)[v.name] = Number(recall.toFixed(2));
-      (row as Record<string, unknown>)[`${v.name}Hit`] = hitDocIds;
+      row[v.name] = Number(recall.toFixed(2));
+      row[`${v.name}Hit`] = hitDocIds;
     }
     casesOut.push(row);
   }
   const summary = variants.map((v) => {
-    const recalls = casesOut.map((r) => (r as unknown as Record<string, number>)[v.name]);
+    const recalls = casesOut.map((r) => r[v.name]);
     const thresholdPassed = cases
       .map((c, i) => ({ recall: recalls[i], min: c.minRecallAt5 }))
       .filter((x) => x.recall >= x.min - 1e-9);
@@ -128,11 +128,11 @@ export async function runExpansionEval(store: VectorStore, cases: GoldenCase[], 
 
 export function renderExpansionReport(result: ExpansionEvalResult, cases: GoldenCase[]): string {
   const lines: string[] = [];
-  lines.push('查询扩展实验（golden 38 条，纯 BM25，recall@5 doc 级）');
+  lines.push(`查询扩展实验（golden ${cases.length} 条，纯 BM25，recall@5 doc 级）`);
   lines.push('─'.repeat(84));
   lines.push('变体         通过     平均recall');
   for (const s of result.summary) {
-    lines.push(`${s.variant.padEnd(12)} ${String(s.passed).padStart(3)}/38   ${s.avgRecall.toFixed(3)}`);
+    lines.push(`${s.variant.padEnd(12)} ${String(s.passed).padStart(3)}/${cases.length}   ${s.avgRecall.toFixed(3)}`);
   }
   lines.push('─'.repeat(84));
   // 失败案例（以 minRecallAt5 门槛计，任一变体低于门槛列出对比）
@@ -152,35 +152,43 @@ export function renderExpansionReport(result: ExpansionEvalResult, cases: Golden
   return lines.join('\n');
 }
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const backend = args[0] ?? 'lancedb';
+  const backend = args.find((arg) => !arg.startsWith('--')) ?? 'lancedb';
   const json = args.includes('--json');
-  const dbPathArg = args.find((a) => a.startsWith('--db-path='));
-  const indexDir = path.resolve(here, '../data/index');
-
-  let store: VectorStore;
-  if (backend === 'sqlite') {
-    store = new SqliteVectorStore(dbPathArg?.split('=')[1] ?? path.join(indexDir, 'app.db'));
-  } else if (backend === 'lancedb') {
-    const { LanceDBVectorStore } = await import('../packages/retrieval/src/lancedb');
-    store = new LanceDBVectorStore(dbPathArg?.split('=')[1] ?? path.join(indexDir, 'lancedb'));
-  } else {
-    throw new Error(`不支持的 backend: ${backend}`);
-  }
-
-  const cases = JSON.parse(fs.readFileSync(path.resolve(here, '../data/golden/golden.json'), 'utf-8')) as GoldenCase[];
-  const result = await runExpansionEval(store, cases);
+  const dbPath = args.find((arg) => arg.startsWith('--db-path='))?.slice(10);
+  const output = args.find((arg) => arg.startsWith('--out='))?.slice(6);
+  process.env.HYBRID_WEIGHTS = '1,1';
+  const index = await openEvaluationIndex(backend, dbPath, false);
+  const cases = loadGoldenCases(goldenPath);
+  const result = await runExpansionEval(index.store, cases);
+  const [baseline, bigram, synonym] = result.summary;
+  const changes = {
+    bigramPassed: delta(baseline.passed, bigram.passed),
+    bigramMeanRecallAt5: delta(baseline.avgRecall, bigram.avgRecall),
+    synonymPassed: delta(baseline.passed, synonym.passed),
+    synonymMeanRecallAt5: delta(baseline.avgRecall, synonym.avgRecall),
+  };
+  const improved = [bigram, synonym].some((row) => row.passed >= baseline.passed && row.avgRecall > baseline.avgRecall);
+  const conclusion = improved
+    ? '至少一种扩展提高了平均召回且维持达标数，建议分集复核后再决策。'
+    : '查询扩展未同时改善平均召回和达标表现，保留原始查询。';
+  const report = {
+    command: `pnpm exec tsx scripts/query-expansion-eval.ts ${backend} --out=<报告文件>`,
+    index: index.index, indexManifestHash: index.indexManifestHash, goldenHash: sha256OfFile(goldenPath),
+    ...result, delta: changes, conclusion,
+  };
+  writeAblation(output, 'queryExpansion', report);
   if (json) {
-    console.log(JSON.stringify(result, null, 2));
+    console.log(JSON.stringify(report, null, 2));
   } else {
     console.log(renderExpansionReport(result, cases));
+    printDeltas(changes);
+    console.log(conclusion);
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && path.resolve(fileURLToPath(import.meta.url)) === path.resolve(process.argv[1])) {
   main().catch((err) => {
     console.error('query-expansion-eval 失败:', err);
     process.exit(1);

@@ -1,0 +1,2819 @@
+{
+  "gitCommit": "f56f6ad1bdde7a0773f4382e58d112e8b88057fa",
+  "generatedAt": "2026-12-04T07:40:03.436Z",
+  "queryExpansion": {
+    "command": "pnpm exec tsx scripts/query-expansion-eval.ts lancedb --out=<报告文件>",
+    "index": {
+      "backend": "lancedb",
+      "count": 8890,
+      "model": "Xenova/multilingual-e5-small",
+      "dim": 384
+    },
+    "indexManifestHash": "e90b6cf8a3de817db537b4ec517d216b73d42fd2f0bffd9e5b4f0b47673b2ce0",
+    "goldenHash": "9760f4a00389ad2a9109faa6d8f3ecc20e7272dad79b03e585c2a41b0f2693fb",
+    "summary": [
+      {
+        "variant": "baseline",
+        "passed": 35,
+        "failed": 3,
+        "avgRecall": 0.857
+      },
+      {
+        "variant": "bigram",
+        "passed": 35,
+        "failed": 3,
+        "avgRecall": 0.863
+      },
+      {
+        "variant": "synonym",
+        "passed": 19,
+        "failed": 19,
+        "avgRecall": 0.529
+      }
+    ],
+    "cases": [
+      {
+        "id": "c01-knowledge",
+        "baseline": 0.8,
+        "bigram": 1,
+        "synonym": 0,
+        "baselineHit": [
+          "k-modifier-002",
+          "k-mixture-003",
+          "k-binder-002",
+          "k-gradation-004",
+          "k-binder-005"
+        ],
+        "bigramHit": [
+          "k-modifier-002",
+          "k-binder-002",
+          "k-modifier-003",
+          "k-mixture-003",
+          "k-gradation-004"
+        ],
+        "synonymHit": []
+      },
+      {
+        "id": "c01-standard",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "jtg-3410-2025",
+          "jtg-d50-2017",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "bigramHit": [
+          "jtg-3410-2025",
+          "jtg-d50-2017",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "synonymHit": [
+          "jtg-3410-2025",
+          "jtg-d50-2017"
+        ]
+      },
+      {
+        "id": "c01-literature",
+        "baseline": 0.5,
+        "bigram": 0.5,
+        "synonym": 0.5,
+        "baselineHit": [
+          "lit-089",
+          "lit-126",
+          "lit-123"
+        ],
+        "bigramHit": [
+          "lit-089"
+        ],
+        "synonymHit": [
+          "lit-089"
+        ]
+      },
+      {
+        "id": "c01-enterprise",
+        "baseline": 0.5,
+        "bigram": 0.5,
+        "synonym": 0,
+        "baselineHit": [
+          "lit-052",
+          "lit-046",
+          "lit-132",
+          "lit-044",
+          "lit-050"
+        ],
+        "bigramHit": [
+          "lit-052",
+          "lit-046",
+          "lit-044",
+          "lit-132",
+          "lit-050"
+        ],
+        "synonymHit": [
+          "lit-060"
+        ]
+      },
+      {
+        "id": "c02-knowledge",
+        "baseline": 0.8,
+        "bigram": 0.8,
+        "synonym": 0,
+        "baselineHit": [
+          "k-binder-002",
+          "k-binder-003",
+          "k-binder-004",
+          "k-additive-007",
+          "k-binder-008"
+        ],
+        "bigramHit": [
+          "k-binder-002",
+          "k-binder-003",
+          "k-binder-004",
+          "k-binder-008",
+          "k-additive-007"
+        ],
+        "synonymHit": []
+      },
+      {
+        "id": "c02-standard",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "jtg-3410-2025",
+          "jtg-d50-2017",
+          "jtg-f40-2004"
+        ],
+        "bigramHit": [
+          "jtg-3410-2025",
+          "jtg-d50-2017",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "synonymHit": [
+          "jtg-3410-2025",
+          "jtg-d50-2017"
+        ]
+      },
+      {
+        "id": "c02-literature",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "lit-087"
+        ],
+        "bigramHit": [
+          "lit-087"
+        ],
+        "synonymHit": [
+          "lit-087",
+          "lit-083",
+          "lit-007"
+        ]
+      },
+      {
+        "id": "c02-enterprise",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0,
+        "baselineHit": [
+          "lit-018",
+          "lit-032",
+          "lit-134",
+          "lit-058",
+          "lit-014"
+        ],
+        "bigramHit": [
+          "lit-018",
+          "lit-032",
+          "lit-043",
+          "lit-014",
+          "lit-058"
+        ],
+        "synonymHit": [
+          "lit-060"
+        ]
+      },
+      {
+        "id": "c03-knowledge",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0.2,
+        "baselineHit": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-additive-002",
+          "k-additive-003",
+          "k-binder-005"
+        ],
+        "bigramHit": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-additive-002",
+          "k-additive-003",
+          "k-binder-005"
+        ],
+        "synonymHit": [
+          "k-additive-001"
+        ]
+      },
+      {
+        "id": "c03-standard",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "bigramHit": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "synonymHit": [
+          "jtg-d50-2017",
+          "aashto-hm40-g3",
+          "jtg-3410-2025"
+        ]
+      },
+      {
+        "id": "c03-literature",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "lit-004",
+          "lit-013",
+          "lit-099",
+          "lit-109",
+          "lit-086"
+        ],
+        "bigramHit": [
+          "lit-004",
+          "lit-013",
+          "lit-086",
+          "lit-099",
+          "lit-109"
+        ],
+        "synonymHit": [
+          "lit-004",
+          "lit-099",
+          "lit-109",
+          "lit-013",
+          "lit-082"
+        ]
+      },
+      {
+        "id": "c03-enterprise",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "lit-063",
+          "lit-070",
+          "lit-062",
+          "lit-059",
+          "lit-065"
+        ],
+        "bigramHit": [
+          "lit-063",
+          "lit-070",
+          "lit-062",
+          "lit-059",
+          "lit-065"
+        ],
+        "synonymHit": [
+          "lit-063",
+          "lit-070",
+          "lit-062",
+          "lit-075",
+          "lit-059"
+        ]
+      },
+      {
+        "id": "c04-knowledge",
+        "baseline": 0.8,
+        "bigram": 0.8,
+        "synonym": 0,
+        "baselineHit": [
+          "k-additive-010",
+          "k-additive-009",
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-additive-011"
+        ],
+        "bigramHit": [
+          "k-additive-009",
+          "k-additive-011",
+          "k-additive-010",
+          "k-gradation-005",
+          "k-mixture-001"
+        ],
+        "synonymHit": []
+      },
+      {
+        "id": "c04-standard",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0,
+        "baselineHit": [
+          "jtg-5142-2019",
+          "jtg-5421-2018"
+        ],
+        "bigramHit": [
+          "jtg-5142-2019",
+          "jtg-5421-2018"
+        ],
+        "synonymHit": []
+      },
+      {
+        "id": "c04-literature",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0.5,
+        "baselineHit": [
+          "lit-085",
+          "lit-086",
+          "lit-080"
+        ],
+        "bigramHit": [
+          "lit-085",
+          "lit-086",
+          "lit-080"
+        ],
+        "synonymHit": [
+          "lit-080",
+          "lit-076",
+          "lit-086"
+        ]
+      },
+      {
+        "id": "c04-enterprise",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "lit-003",
+          "lit-110",
+          "lit-116",
+          "lit-097",
+          "lit-135"
+        ],
+        "bigramHit": [
+          "lit-003",
+          "lit-110",
+          "lit-135",
+          "lit-116",
+          "lit-097"
+        ],
+        "synonymHit": [
+          "lit-003",
+          "lit-064"
+        ]
+      },
+      {
+        "id": "c05-knowledge",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0.4,
+        "baselineHit": [
+          "k-gradation-007",
+          "k-mixture-005",
+          "k-binder-005",
+          "k-gradation-003",
+          "k-mixture-011"
+        ],
+        "bigramHit": [
+          "k-gradation-007",
+          "k-mixture-005",
+          "k-binder-005",
+          "k-mixture-011",
+          "k-gradation-003"
+        ],
+        "synonymHit": [
+          "k-mixture-005",
+          "k-gradation-007"
+        ]
+      },
+      {
+        "id": "c05-standard",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0.5,
+        "baselineHit": [
+          "jtg-5142-2019",
+          "jtg-d50-2017",
+          "jtg-f40-2004",
+          "jtg-5421-2018"
+        ],
+        "bigramHit": [
+          "jtg-5142-2019",
+          "jtg-d50-2017",
+          "jtg-f40-2004",
+          "jtg-5421-2018"
+        ],
+        "synonymHit": [
+          "jtg-5142-2019",
+          "jtg-f40-2004"
+        ]
+      },
+      {
+        "id": "c05-literature",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "lit-077",
+          "lit-079"
+        ],
+        "bigramHit": [
+          "lit-077",
+          "lit-079"
+        ],
+        "synonymHit": [
+          "lit-077",
+          "lit-079"
+        ]
+      },
+      {
+        "id": "c05-enterprise",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0,
+        "baselineHit": [
+          "lit-123",
+          "lit-120",
+          "lit-110"
+        ],
+        "bigramHit": [
+          "lit-123",
+          "lit-120"
+        ],
+        "synonymHit": [
+          "lit-120",
+          "lit-110"
+        ]
+      },
+      {
+        "id": "c06-knowledge",
+        "baseline": 0.67,
+        "bigram": 0.67,
+        "synonym": 0,
+        "baselineHit": [
+          "k-binder-009",
+          "k-binder-002",
+          "k-binder-008",
+          "k-binder-003",
+          "k-binder-004"
+        ],
+        "bigramHit": [
+          "k-binder-009",
+          "k-binder-002",
+          "k-binder-008",
+          "k-binder-003",
+          "k-binder-004"
+        ],
+        "synonymHit": [
+          "k-binder-009"
+        ]
+      },
+      {
+        "id": "c07-knowledge",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0.33,
+        "baselineHit": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-additive-003",
+          "k-additive-002",
+          "k-binder-005"
+        ],
+        "bigramHit": [
+          "k-additive-001",
+          "k-additive-004",
+          "k-additive-003",
+          "k-additive-002",
+          "k-binder-005"
+        ],
+        "synonymHit": [
+          "k-additive-001"
+        ]
+      },
+      {
+        "id": "c08-knowledge",
+        "baseline": 0.67,
+        "bigram": 0.67,
+        "synonym": 0,
+        "baselineHit": [
+          "k-modifier-001",
+          "k-gradation-002",
+          "k-binder-002",
+          "k-gradation-005",
+          "k-mixture-001"
+        ],
+        "bigramHit": [
+          "k-modifier-001",
+          "k-gradation-002",
+          "k-binder-002",
+          "k-gradation-005",
+          "k-mixture-001"
+        ],
+        "synonymHit": []
+      },
+      {
+        "id": "c09-knowledge",
+        "baseline": 0.67,
+        "bigram": 0.67,
+        "synonym": 0.67,
+        "baselineHit": [
+          "k-gradation-003",
+          "k-binder-005",
+          "k-modifier-001",
+          "k-additive-006",
+          "k-gradation-001"
+        ],
+        "bigramHit": [
+          "k-gradation-003",
+          "k-binder-005",
+          "k-gradation-001",
+          "k-modifier-001",
+          "k-additive-006"
+        ],
+        "synonymHit": [
+          "k-gradation-003",
+          "k-binder-005",
+          "k-modifier-001",
+          "k-mixture-011"
+        ]
+      },
+      {
+        "id": "c10-knowledge",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0,
+        "baselineHit": [
+          "k-additive-010",
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-modifier-001",
+          "k-binder-005"
+        ],
+        "bigramHit": [
+          "k-additive-010",
+          "k-gradation-005",
+          "k-mixture-001",
+          "k-modifier-001",
+          "k-binder-005"
+        ],
+        "synonymHit": []
+      },
+      {
+        "id": "c11-knowledge",
+        "baseline": 0.5,
+        "bigram": 0.5,
+        "synonym": 0.5,
+        "baselineHit": [
+          "k-gradation-002",
+          "k-additive-006",
+          "k-additive-008"
+        ],
+        "bigramHit": [
+          "k-gradation-002",
+          "k-additive-006",
+          "k-additive-008",
+          "k-additive-007"
+        ],
+        "synonymHit": [
+          "k-gradation-002",
+          "k-additive-006",
+          "k-additive-008"
+        ]
+      },
+      {
+        "id": "c12-knowledge",
+        "baseline": 0.67,
+        "bigram": 0.67,
+        "synonym": 0,
+        "baselineHit": [
+          "k-mixture-006",
+          "k-modifier-003",
+          "k-mixture-003",
+          "k-binder-004",
+          "k-binder-008"
+        ],
+        "bigramHit": [
+          "k-mixture-006",
+          "k-mixture-003",
+          "k-modifier-003",
+          "k-binder-004",
+          "k-binder-008"
+        ],
+        "synonymHit": [
+          "k-mixture-006"
+        ]
+      },
+      {
+        "id": "c13-knowledge",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "k-additive-009",
+          "k-gradation-005",
+          "k-gradation-006",
+          "k-mixture-002",
+          "k-binder-001"
+        ],
+        "bigramHit": [
+          "k-additive-009",
+          "k-gradation-005",
+          "k-gradation-006",
+          "k-mixture-002",
+          "k-binder-001"
+        ],
+        "synonymHit": [
+          "k-additive-009",
+          "k-gradation-005",
+          "k-gradation-006",
+          "k-mixture-002",
+          "k-binder-001"
+        ]
+      },
+      {
+        "id": "c06-standard",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "jtg-f40-2004",
+          "aashto-hm40-g3"
+        ],
+        "bigramHit": [
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "aashto-hm40-g3",
+          "jtg-f40-2004"
+        ],
+        "synonymHit": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ]
+      },
+      {
+        "id": "c07-standard",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 0,
+        "baselineHit": [
+          "jtg-f40-2004",
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "bigramHit": [
+          "jtg-f40-2004",
+          "jtg-d50-2017",
+          "jtg-3410-2025",
+          "aashto-hm40-g3"
+        ],
+        "synonymHit": []
+      },
+      {
+        "id": "c08-standard",
+        "baseline": 0,
+        "bigram": 0,
+        "synonym": 1,
+        "baselineHit": [
+          "aashto-hm40-g3",
+          "jtg-5142-2019",
+          "jtg-5421-2018",
+          "jtg-f40-2004"
+        ],
+        "bigramHit": [
+          "aashto-hm40-g3",
+          "jtg-5421-2018"
+        ],
+        "synonymHit": [
+          "aashto-hm40-g3",
+          "jtg-3410-2025"
+        ]
+      },
+      {
+        "id": "c09-standard",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "jtg-5210-2018"
+        ],
+        "bigramHit": [
+          "jtg-5210-2018"
+        ],
+        "synonymHit": [
+          "jtg-5210-2018"
+        ]
+      },
+      {
+        "id": "c10-standard",
+        "baseline": 0.5,
+        "bigram": 0.5,
+        "synonym": 0,
+        "baselineHit": [
+          "jtg-5421-2018"
+        ],
+        "bigramHit": [
+          "jtg-5421-2018"
+        ],
+        "synonymHit": []
+      },
+      {
+        "id": "c06-literature",
+        "baseline": 0.5,
+        "bigram": 0.5,
+        "synonym": 0.5,
+        "baselineHit": [
+          "lit-098"
+        ],
+        "bigramHit": [
+          "lit-098",
+          "lit-042"
+        ],
+        "synonymHit": [
+          "lit-098"
+        ]
+      },
+      {
+        "id": "c07-literature",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "lit-102",
+          "lit-141"
+        ],
+        "bigramHit": [
+          "lit-102",
+          "lit-139",
+          "lit-141"
+        ],
+        "synonymHit": [
+          "lit-102",
+          "lit-123"
+        ]
+      },
+      {
+        "id": "c08-literature",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "lit-118",
+          "lit-093",
+          "lit-094",
+          "lit-095",
+          "lit-116"
+        ],
+        "bigramHit": [
+          "lit-118",
+          "lit-093",
+          "lit-094",
+          "lit-095",
+          "lit-116"
+        ],
+        "synonymHit": [
+          "lit-118",
+          "lit-093",
+          "lit-094",
+          "lit-095",
+          "lit-116"
+        ]
+      },
+      {
+        "id": "c09-literature",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "lit-063",
+          "lit-065",
+          "lit-070",
+          "lit-075",
+          "lit-062"
+        ],
+        "bigramHit": [
+          "lit-063",
+          "lit-070",
+          "lit-065",
+          "lit-075",
+          "lit-062"
+        ],
+        "synonymHit": [
+          "lit-075",
+          "lit-062",
+          "lit-065",
+          "lit-059",
+          "lit-063"
+        ]
+      },
+      {
+        "id": "c10-literature",
+        "baseline": 1,
+        "bigram": 1,
+        "synonym": 1,
+        "baselineHit": [
+          "lit-125",
+          "lit-017",
+          "lit-034",
+          "lit-041",
+          "lit-045"
+        ],
+        "bigramHit": [
+          "lit-125",
+          "lit-017",
+          "lit-045",
+          "lit-042",
+          "lit-041"
+        ],
+        "synonymHit": [
+          "lit-125",
+          "lit-017",
+          "lit-041",
+          "lit-003",
+          "lit-034"
+        ]
+      }
+    ],
+    "delta": {
+      "bigramPassed": {
+        "baseline": 35,
+        "variant": 35,
+        "change": 0,
+        "relativeChange": 0
+      },
+      "bigramMeanRecallAt5": {
+        "baseline": 0.857,
+        "variant": 0.863,
+        "change": 0.006000000000000005,
+        "relativeChange": 0.00700116686114353
+      },
+      "synonymPassed": {
+        "baseline": 35,
+        "variant": 19,
+        "change": -16,
+        "relativeChange": -0.45714285714285713
+      },
+      "synonymMeanRecallAt5": {
+        "baseline": 0.857,
+        "variant": 0.529,
+        "change": -0.32799999999999996,
+        "relativeChange": -0.3827304550758459
+      }
+    },
+    "conclusion": "至少一种扩展提高了平均召回且维持达标数，建议分集复核后再决策。"
+  },
+  "mmr": {
+    "command": "pnpm exec tsx scripts/ablation-mmr.ts --out=<报告文件>",
+    "config": {
+      "llm": false,
+      "lambda": 0.7,
+      "pool": 6
+    },
+    "index": {
+      "backend": "lancedb",
+      "count": 8890,
+      "model": "Xenova/multilingual-e5-small",
+      "dim": 384
+    },
+    "indexManifestHash": "e90b6cf8a3de817db537b4ec517d216b73d42fd2f0bffd9e5b4f0b47673b2ce0",
+    "casesHash": "cacc1b022e65b22fd50ad437f411dc72116611ef042851cfd532e7d37e87a120",
+    "baseline": {
+      "cases": [
+        {
+          "id": "case-01",
+          "slots": 15,
+          "uniqueChunks": 12,
+          "uniqueDocIds": [
+            "lit-089",
+            "litfull-036",
+            "k-binder-002",
+            "lit-077",
+            "k-modifier-001",
+            "table-072",
+            "k-gradation-003",
+            "lit-081",
+            "k-modifier-002"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 5
+        },
+        {
+          "id": "case-02",
+          "slots": 15,
+          "uniqueChunks": 14,
+          "uniqueDocIds": [
+            "lit-077",
+            "k-binder-004",
+            "k-modifier-001",
+            "table-113",
+            "litfull-037",
+            "litfull-036",
+            "k-binder-002",
+            "k-gradation-005",
+            "jtg-f40-2004",
+            "k-additive-007",
+            "k-mixture-001",
+            "k-additive-006"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 5
+        },
+        {
+          "id": "case-03",
+          "slots": 15,
+          "uniqueChunks": 14,
+          "uniqueDocIds": [
+            "k-additive-002",
+            "litfull-017",
+            "ent-binder-002",
+            "lit-077",
+            "k-binder-002",
+            "k-modifier-001",
+            "litfull-036",
+            "k-additive-004",
+            "k-binder-005",
+            "k-additive-003",
+            "litfull-035",
+            "k-gradation-005",
+            "k-additive-010"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 5
+        },
+        {
+          "id": "case-04",
+          "slots": 15,
+          "uniqueChunks": 13,
+          "uniqueDocIds": [
+            "k-modifier-001",
+            "k-additive-011",
+            "litfull-037",
+            "k-binder-002",
+            "k-gradation-005",
+            "jtg-f40-2004",
+            "k-binder-008",
+            "lit-089",
+            "table-062",
+            "lit-081",
+            "k-additive-006"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 5
+        },
+        {
+          "id": "case-05",
+          "slots": 15,
+          "uniqueChunks": 14,
+          "uniqueDocIds": [
+            "k-binder-002",
+            "k-modifier-002",
+            "jtg-f40-2004",
+            "k-additive-002",
+            "k-gradation-005",
+            "litfull-nolit-106-machine-learning-driven-prediction-and-design-",
+            "lit-077",
+            "k-gradation-003",
+            "lit-089",
+            "k-additive-011",
+            "k-mixture-002",
+            "k-binder-005"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 5
+        }
+      ],
+      "slots": 75,
+      "uniqueChunks": 67,
+      "uniqueDocs": 57,
+      "candidates": 25,
+      "candidatesWithLiteratureOrStandard": 25
+    },
+    "variant": {
+      "cases": [
+        {
+          "id": "case-01",
+          "slots": 15,
+          "uniqueChunks": 8,
+          "uniqueDocIds": [
+            "k-gradation-004",
+            "table-045",
+            "k-binder-009",
+            "lit-089",
+            "lit-077",
+            "litfull-087",
+            "table-112",
+            "k-gradation-003"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 4
+        },
+        {
+          "id": "case-02",
+          "slots": 15,
+          "uniqueChunks": 7,
+          "uniqueDocIds": [
+            "table-116",
+            "litfull-017",
+            "litfull-037",
+            "k-binder-002",
+            "k-modifier-001",
+            "litfull-082",
+            "table-059"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 5
+        },
+        {
+          "id": "case-03",
+          "slots": 15,
+          "uniqueChunks": 7,
+          "uniqueDocIds": [
+            "litfull-017",
+            "litfull-035",
+            "k-binder-002",
+            "k-additive-002",
+            "k-gradation-005",
+            "litfull-082"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 5
+        },
+        {
+          "id": "case-04",
+          "slots": 15,
+          "uniqueChunks": 8,
+          "uniqueDocIds": [
+            "litfull-037",
+            "table-045",
+            "k-binder-002",
+            "k-gradation-005",
+            "k-binder-001",
+            "litfull-087",
+            "table-112"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 5
+        },
+        {
+          "id": "case-05",
+          "slots": 15,
+          "uniqueChunks": 7,
+          "uniqueDocIds": [
+            "litfull-nolit-106-machine-learning-driven-prediction-and-design-",
+            "k-binder-001",
+            "jtg-5142-2019",
+            "k-additive-002",
+            "k-binder-002",
+            "table-064",
+            "litfull-035"
+          ],
+          "candidates": 5,
+          "candidatesWithLiteratureOrStandard": 5
+        }
+      ],
+      "slots": 75,
+      "uniqueChunks": 37,
+      "uniqueDocs": 35,
+      "candidates": 25,
+      "candidatesWithLiteratureOrStandard": 24
+    },
+    "delta": {
+      "slots": {
+        "baseline": 75,
+        "variant": 75,
+        "change": 0,
+        "relativeChange": 0
+      },
+      "uniqueChunks": {
+        "baseline": 67,
+        "variant": 37,
+        "change": -30,
+        "relativeChange": -0.44776119402985076
+      },
+      "uniqueDocs": {
+        "baseline": 57,
+        "variant": 35,
+        "change": -22,
+        "relativeChange": -0.38596491228070173
+      },
+      "candidatesWithLiteratureOrStandard": {
+        "baseline": 25,
+        "variant": 24,
+        "change": -1,
+        "relativeChange": -0.04
+      }
+    },
+    "conclusion": "开启 MMR 损失证据多样性或文献/规范覆盖，保留默认关闭。"
+  },
+  "embedding": {
+    "command": "pnpm exec tsx scripts/ablation-embedding.ts --out=<报告文件>",
+    "node": "v24.23.0",
+    "buildMs": null,
+    "baseline": {
+      "index": {
+        "backend": "lancedb",
+        "count": 8890,
+        "model": "Xenova/multilingual-e5-small",
+        "dim": 384
+      },
+      "indexManifestHash": "e90b6cf8a3de817db537b4ec517d216b73d42fd2f0bffd9e5b4f0b47673b2ce0",
+      "overall": {
+        "total": 38,
+        "passed": 38,
+        "meanRecallAt5": 0.9187,
+        "mrrAt10": 0.9561,
+        "ndcgAt10": 0.9238,
+        "meanRetrievalMs": 376.8201
+      },
+      "dev": {
+        "total": 28,
+        "passed": 28,
+        "meanRecallAt5": 0.9264,
+        "mrrAt10": 0.9405,
+        "ndcgAt10": 0.9118,
+        "meanRetrievalMs": 373.0998
+      },
+      "heldOut": {
+        "total": 10,
+        "passed": 10,
+        "meanRecallAt5": 0.897,
+        "mrrAt10": 1,
+        "ndcgAt10": 0.9575,
+        "meanRetrievalMs": 387.2368
+      },
+      "cases": [
+        {
+          "id": "c01-knowledge",
+          "query": "高温 重载 抗车辙 高模量 模量 改性沥青",
+          "expectedDocIds": [
+            "k-binder-002",
+            "k-modifier-002",
+            "k-mixture-003",
+            "k-modifier-003",
+            "k-gradation-004"
+          ],
+          "hitDocIds": [
+            "k-modifier-002",
+            "k-mixture-003",
+            "k-binder-005",
+            "k-gradation-004",
+            "k-binder-002"
+          ],
+          "recallAt5": 0.8,
+          "minRecallAt5": 0.8,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9512312000626861,
+          "retrievalMs": 481.4823000000006
+        },
+        {
+          "id": "c01-standard",
+          "query": "车辙试验 动稳定度 技术要求",
+          "expectedDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025"
+          ],
+          "hitDocIds": [
+            "jtg-3410-2025",
+            "jtg-d50-2017",
+            "aashto-hm40-g3",
+            "jtg-f40-2004"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 444.59050000000025
+        },
+        {
+          "id": "c01-literature",
+          "query": "高模量 沥青混合料 抗车辙 中面层 动态模量",
+          "expectedDocIds": [
+            "lit-089",
+            "lit-005"
+          ],
+          "hitDocIds": [
+            "lit-089",
+            "lit-005",
+            "lit-008",
+            "lit-126",
+            "lit-123"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 486.7357999999995
+        },
+        {
+          "id": "c01-enterprise",
+          "query": "道路养护决策 沥青材料 智能推荐 系统 技术路线",
+          "expectedDocIds": [
+            "lit-052",
+            "lit-032"
+          ],
+          "hitDocIds": [
+            "lit-052",
+            "lit-018",
+            "lit-064",
+            "lit-046",
+            "lit-132"
+          ],
+          "recallAt5": 0.5,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.7903864795495061,
+          "retrievalMs": 522.1427000000003
+        },
+        {
+          "id": "c02-knowledge",
+          "query": "寒冷 低温 横向裂缝 抗裂 改性沥青 纤维",
+          "expectedDocIds": [
+            "k-binder-003",
+            "k-binder-004",
+            "k-additive-005",
+            "k-additive-007",
+            "k-binder-002"
+          ],
+          "hitDocIds": [
+            "k-binder-002",
+            "k-binder-004",
+            "k-binder-003",
+            "k-additive-005",
+            "k-binder-008"
+          ],
+          "recallAt5": 0.8,
+          "minRecallAt5": 0.8,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9896062251871525,
+          "retrievalMs": 437.60289999999986
+        },
+        {
+          "id": "c02-standard",
+          "query": "低温弯曲试验 破坏应变 气候分区",
+          "expectedDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025"
+          ],
+          "hitDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025",
+            "jtg-f40-2004",
+            "aashto-hm40-g3"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 392.6855999999998
+        },
+        {
+          "id": "c02-literature",
+          "query": "橡胶改性沥青 PG76-28 弹性恢复 疲劳",
+          "expectedDocIds": [
+            "lit-087"
+          ],
+          "hitDocIds": [
+            "lit-087",
+            "lit-078",
+            "lit-083"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 337.1255000000001
+        },
+        {
+          "id": "c02-enterprise",
+          "query": "机器学习 气候分区 沥青选型 养护措施 推荐",
+          "expectedDocIds": [
+            "lit-018",
+            "lit-032"
+          ],
+          "hitDocIds": [
+            "lit-018",
+            "lit-032",
+            "lit-014",
+            "lit-098",
+            "lit-058"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 789.942
+        },
+        {
+          "id": "c03-knowledge",
+          "query": "水损害 抗剥落剂 消石灰 纳米材料 TSR",
+          "expectedDocIds": [
+            "k-additive-001",
+            "k-additive-002",
+            "k-additive-003",
+            "k-additive-004",
+            "k-binder-005"
+          ],
+          "hitDocIds": [
+            "k-additive-001",
+            "k-additive-004",
+            "k-additive-003",
+            "k-additive-002",
+            "k-gradation-002"
+          ],
+          "recallAt5": 0.8,
+          "minRecallAt5": 0.8,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9708923176105698,
+          "retrievalMs": 825.4888000000001
+        },
+        {
+          "id": "c03-standard",
+          "query": "浸水马歇尔 残留稳定度 冻融劈裂 水稳定性",
+          "expectedDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025"
+          ],
+          "hitDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025",
+            "aashto-hm40-g3",
+            "jtg-f40-2004"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 315.5018999999993
+        },
+        {
+          "id": "c03-literature",
+          "query": "消石灰 抗剥落剂 水稳定性 纳米 TSR",
+          "expectedDocIds": [
+            "lit-004",
+            "lit-013"
+          ],
+          "hitDocIds": [
+            "lit-004",
+            "lit-013",
+            "lit-082",
+            "lit-099",
+            "lit-109"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 367.70330000000104
+        },
+        {
+          "id": "c03-enterprise",
+          "query": "道路运维文本 知识图谱 案例推理 检索",
+          "expectedDocIds": [
+            "lit-063",
+            "lit-070"
+          ],
+          "hitDocIds": [
+            "lit-063",
+            "lit-070",
+            "lit-059",
+            "lit-062",
+            "lit-068"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 318.5694999999996
+        },
+        {
+          "id": "c04-knowledge",
+          "query": "高RAP 再生 温拌剂 再生剂 成本 碳排",
+          "expectedDocIds": [
+            "k-gradation-005",
+            "k-gradation-006",
+            "k-additive-009",
+            "k-additive-010",
+            "k-mixture-001"
+          ],
+          "hitDocIds": [
+            "k-additive-010",
+            "k-gradation-005",
+            "k-mixture-001",
+            "k-additive-009",
+            "k-gradation-006"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.8,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 355.2048999999988
+        },
+        {
+          "id": "c04-standard",
+          "query": "再生利用 温拌 冷再生 绿色养护 破损基层 修复",
+          "expectedDocIds": [
+            "jtg-5142-2019",
+            "jtg-5421-2018"
+          ],
+          "hitDocIds": [
+            "jtg-5142-2019",
+            "jtg-5421-2018"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 331.5493000000006
+        },
+        {
+          "id": "c04-literature",
+          "query": "温拌剂 降低生产温度 再生混合料 RAP",
+          "expectedDocIds": [
+            "lit-085",
+            "lit-086"
+          ],
+          "hitDocIds": [
+            "lit-086",
+            "lit-080",
+            "lit-085",
+            "lit-056",
+            "lit-076"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9197207891481876,
+          "retrievalMs": 338.3029999999999
+        },
+        {
+          "id": "c04-enterprise",
+          "query": "路网级 养护方案 多目标优化 碳排放 资金",
+          "expectedDocIds": [
+            "lit-003"
+          ],
+          "hitDocIds": [
+            "lit-003",
+            "lit-110",
+            "lit-116",
+            "lit-097",
+            "lit-135"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 345.5720999999994
+        },
+        {
+          "id": "c05-knowledge",
+          "query": "低噪 排水 多孔沥青 降噪 抗滑 高粘",
+          "expectedDocIds": [
+            "k-binder-005",
+            "k-gradation-003",
+            "k-gradation-007",
+            "k-mixture-005",
+            "k-mixture-011"
+          ],
+          "hitDocIds": [
+            "k-gradation-007",
+            "k-binder-005",
+            "k-mixture-005",
+            "k-gradation-003",
+            "k-mixture-011"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.8,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 332.428100000001
+        },
+        {
+          "id": "c05-standard",
+          "query": "降噪沥青路面 排水沥青面层 开级配",
+          "expectedDocIds": [
+            "jtg-5142-2019",
+            "jtg-d50-2017",
+            "jtg-5421-2018",
+            "jtg-f40-2004"
+          ],
+          "hitDocIds": [
+            "jtg-5142-2019",
+            "jtg-d50-2017",
+            "jtg-f40-2004",
+            "jtg-5421-2018"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.75,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 371.90519999999924
+        },
+        {
+          "id": "c05-literature",
+          "query": "排水 多孔沥青 降噪 配合比 OGFC SBS",
+          "expectedDocIds": [
+            "lit-079",
+            "lit-077"
+          ],
+          "hitDocIds": [
+            "lit-077",
+            "lit-079",
+            "lit-008"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 335.89750000000095
+        },
+        {
+          "id": "c05-enterprise",
+          "query": "数据驱动 沥青混合料 材料组成 反向匹配",
+          "expectedDocIds": [
+            "lit-123"
+          ],
+          "hitDocIds": [
+            "lit-123",
+            "lit-120",
+            "lit-110",
+            "lit-129",
+            "lit-098"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 305.40500000000065
+        },
+        {
+          "id": "c06-knowledge",
+          "query": "低温开裂 抗裂 低温延度 PG 低温等级",
+          "expectedDocIds": [
+            "k-binder-004",
+            "k-binder-002",
+            "k-additive-009"
+          ],
+          "hitDocIds": [
+            "k-binder-009",
+            "k-binder-002",
+            "k-binder-008",
+            "k-binder-004",
+            "k-binder-003"
+          ],
+          "recallAt5": 0.67,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 0.5,
+          "ndcgAt10": 0.49818925746641285,
+          "retrievalMs": 314.39470000000074
+        },
+        {
+          "id": "c07-knowledge",
+          "query": "水损害 抗剥落 消石灰 TSR 浸水",
+          "expectedDocIds": [
+            "k-additive-001",
+            "k-additive-002",
+            "k-additive-003"
+          ],
+          "hitDocIds": [
+            "k-additive-001",
+            "k-additive-004",
+            "k-additive-003",
+            "k-additive-002",
+            "k-binder-005"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.6,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9060254355346823,
+          "retrievalMs": 334.39550000000054
+        },
+        {
+          "id": "c08-knowledge",
+          "query": "疲劳寿命 四点弯曲 应变 疲劳裂缝",
+          "expectedDocIds": [
+            "k-gradation-005",
+            "k-binder-004",
+            "k-binder-002"
+          ],
+          "hitDocIds": [
+            "k-binder-004",
+            "k-gradation-005",
+            "k-additive-007",
+            "k-binder-002",
+            "k-mixture-001"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9674679834891693,
+          "retrievalMs": 314.90490000000136
+        },
+        {
+          "id": "c09-knowledge",
+          "query": "开级配 排水 降噪 OGFC 空隙率 高粘",
+          "expectedDocIds": [
+            "k-gradation-003",
+            "k-binder-005",
+            "k-gradation-007"
+          ],
+          "hitDocIds": [
+            "k-gradation-003",
+            "k-binder-005",
+            "k-modifier-001",
+            "k-gradation-001",
+            "k-additive-006"
+          ],
+          "recallAt5": 0.67,
+          "minRecallAt5": 0.6,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9134015924715543,
+          "retrievalMs": 387.58879999999954
+        },
+        {
+          "id": "c10-knowledge",
+          "query": "RAP 再生 再生剂 掺量 老化 温拌",
+          "expectedDocIds": [
+            "k-gradation-005",
+            "k-additive-010",
+            "k-mixture-001"
+          ],
+          "hitDocIds": [
+            "k-additive-010",
+            "k-gradation-005",
+            "k-mixture-001",
+            "k-modifier-001",
+            "k-binder-005"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.6,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 336.3945999999996
+        },
+        {
+          "id": "c11-knowledge",
+          "query": "SMA 玛蹄脂 骨架嵌挤 木质素纤维 抗滑",
+          "expectedDocIds": [
+            "k-gradation-002",
+            "k-additive-002"
+          ],
+          "hitDocIds": [
+            "k-gradation-002",
+            "k-additive-006",
+            "k-additive-008",
+            "k-mixture-009",
+            "k-additive-007"
+          ],
+          "recallAt5": 0.5,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.6131471927654584,
+          "retrievalMs": 334.0756000000001
+        },
+        {
+          "id": "c12-knowledge",
+          "query": "动态模量 E* 主曲线 频率 温度",
+          "expectedDocIds": [
+            "k-mixture-003",
+            "k-modifier-002",
+            "k-binder-008"
+          ],
+          "hitDocIds": [
+            "k-mixture-006",
+            "k-modifier-003",
+            "k-mixture-003",
+            "k-modifier-002",
+            "k-binder-004"
+          ],
+          "recallAt5": 0.67,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 0.3333333333333333,
+          "ndcgAt10": 0.6039071644781281,
+          "retrievalMs": 310.16899999999987
+        },
+        {
+          "id": "c13-knowledge",
+          "query": "碳排放 全生命周期 成本 低碳",
+          "expectedDocIds": [
+            "k-gradation-005",
+            "k-binder-001"
+          ],
+          "hitDocIds": [
+            "k-gradation-005",
+            "k-gradation-006",
+            "k-additive-009",
+            "k-mixture-002",
+            "k-binder-001"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.8503449055347546,
+          "retrievalMs": 327.7998000000007
+        },
+        {
+          "id": "c06-standard",
+          "query": "低温弯曲破坏应变 冬寒区 要求",
+          "expectedDocIds": [
+            "jtg-d50-2017"
+          ],
+          "hitDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025",
+            "jtg-5142-2019",
+            "jtg-f40-2004",
+            "aashto-hm40-g3"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 320.7638999999999
+        },
+        {
+          "id": "c07-standard",
+          "query": "密级配 沥青混合料 级配范围 油石比",
+          "expectedDocIds": [
+            "jtg-f40-2004"
+          ],
+          "hitDocIds": [
+            "jtg-f40-2004",
+            "jtg-d50-2017",
+            "jtg-3410-2025",
+            "jtg-5142-2019"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 351.22539999999935
+        },
+        {
+          "id": "c08-standard",
+          "query": "沥青结合料 车辙因子 弹性恢复 试验",
+          "expectedDocIds": [
+            "jtg-3410-2025"
+          ],
+          "hitDocIds": [
+            "aashto-hm40-g3",
+            "jtg-3410-2025",
+            "jtg-d50-2017",
+            "jtg-5142-2019",
+            "jtg-5421-2018"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 0.5,
+          "ndcgAt10": 0.6309297535714575,
+          "retrievalMs": 321.47429999999986
+        },
+        {
+          "id": "c09-standard",
+          "query": "路面技术状况 PCI RDI SRI 评定",
+          "expectedDocIds": [
+            "jtg-5210-2018"
+          ],
+          "hitDocIds": [
+            "jtg-5210-2018"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 306.29379999999946
+        },
+        {
+          "id": "c10-standard",
+          "query": "预防性养护 微表处 碎石封层 雾封层",
+          "expectedDocIds": [
+            "jtg-5421-2018",
+            "jtg-5142-2019"
+          ],
+          "hitDocIds": [
+            "jtg-5421-2018",
+            "jtg-5142-2019"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 327.58390000000145
+        },
+        {
+          "id": "c06-literature",
+          "query": "迁移学习 小样本 沥青混合料 性能预测",
+          "expectedDocIds": [
+            "lit-098",
+            "lit-058"
+          ],
+          "hitDocIds": [
+            "lit-098",
+            "lit-018",
+            "lit-126",
+            "lit-129",
+            "lit-103"
+          ],
+          "recallAt5": 0.5,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.6131471927654584,
+          "retrievalMs": 327.1951000000008
+        },
+        {
+          "id": "c07-literature",
+          "query": "XGBoost SHAP 可解释 车辙预测",
+          "expectedDocIds": [
+            "lit-102"
+          ],
+          "hitDocIds": [
+            "lit-102",
+            "lit-141",
+            "lit-139",
+            "lit-100",
+            "lit-091"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 345.9327000000012
+        },
+        {
+          "id": "c08-literature",
+          "query": "多目标贝叶斯优化 qEHVI 批量",
+          "expectedDocIds": [
+            "lit-118",
+            "lit-095"
+          ],
+          "hitDocIds": [
+            "lit-118",
+            "lit-093",
+            "lit-095",
+            "lit-094",
+            "lit-116"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9197207891481876,
+          "retrievalMs": 324.26650000000154
+        },
+        {
+          "id": "c09-literature",
+          "query": "知识图谱 RAG 检索增强 材料",
+          "expectedDocIds": [
+            "lit-063",
+            "lit-065",
+            "lit-075"
+          ],
+          "hitDocIds": [
+            "lit-065",
+            "lit-075",
+            "lit-061",
+            "lit-063",
+            "lit-059"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9674679834891693,
+          "retrievalMs": 298.808100000002
+        },
+        {
+          "id": "c10-literature",
+          "query": "LTPP 路面性能 长期 数据库",
+          "expectedDocIds": [
+            "lit-125"
+          ],
+          "hitDocIds": [
+            "lit-125",
+            "lit-017",
+            "lit-034",
+            "lit-041",
+            "lit-045"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 300.0614999999998
+        }
+      ]
+    },
+    "variant": {
+      "index": {
+        "backend": "lancedb",
+        "count": 8890,
+        "model": "Xenova/multilingual-e5-base",
+        "dim": 768
+      },
+      "indexManifestHash": "165d4dc11f03f77ae8bc3e910e36cd9cc26f947e4f81c838d67b2b4fdcfac718",
+      "overall": {
+        "total": 38,
+        "passed": 37,
+        "meanRecallAt5": 0.9047,
+        "mrrAt10": 0.9254,
+        "ndcgAt10": 0.8962,
+        "meanRetrievalMs": 376.3804
+      },
+      "dev": {
+        "total": 28,
+        "passed": 28,
+        "meanRecallAt5": 0.9146,
+        "mrrAt10": 0.9167,
+        "ndcgAt10": 0.8932,
+        "meanRetrievalMs": 371.2749
+      },
+      "heldOut": {
+        "total": 10,
+        "passed": 9,
+        "meanRecallAt5": 0.877,
+        "mrrAt10": 0.95,
+        "ndcgAt10": 0.9045,
+        "meanRetrievalMs": 390.676
+      },
+      "cases": [
+        {
+          "id": "c01-knowledge",
+          "query": "高温 重载 抗车辙 高模量 模量 改性沥青",
+          "expectedDocIds": [
+            "k-binder-002",
+            "k-modifier-002",
+            "k-mixture-003",
+            "k-modifier-003",
+            "k-gradation-004"
+          ],
+          "hitDocIds": [
+            "k-modifier-002",
+            "k-binder-002",
+            "k-binder-007",
+            "k-binder-005",
+            "k-gradation-004"
+          ],
+          "recallAt5": 0.6,
+          "minRecallAt5": 0.8,
+          "passed": false,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.7974049492783576,
+          "retrievalMs": 385.84189999999944
+        },
+        {
+          "id": "c01-standard",
+          "query": "车辙试验 动稳定度 技术要求",
+          "expectedDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025"
+          ],
+          "hitDocIds": [
+            "jtg-3410-2025",
+            "jtg-d50-2017",
+            "aashto-hm40-g3",
+            "jtg-f40-2004"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 354.60369999999966
+        },
+        {
+          "id": "c01-literature",
+          "query": "高模量 沥青混合料 抗车辙 中面层 动态模量",
+          "expectedDocIds": [
+            "lit-089",
+            "lit-005"
+          ],
+          "hitDocIds": [
+            "lit-089",
+            "lit-005",
+            "lit-126",
+            "lit-123"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 353.45570000000225
+        },
+        {
+          "id": "c01-enterprise",
+          "query": "道路养护决策 沥青材料 智能推荐 系统 技术路线",
+          "expectedDocIds": [
+            "lit-052",
+            "lit-032"
+          ],
+          "hitDocIds": [
+            "lit-044",
+            "lit-052",
+            "lit-046",
+            "lit-132",
+            "lit-050"
+          ],
+          "recallAt5": 0.5,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 0.5,
+          "ndcgAt10": 0.38685280723454163,
+          "retrievalMs": 406.6980999999978
+        },
+        {
+          "id": "c02-knowledge",
+          "query": "寒冷 低温 横向裂缝 抗裂 改性沥青 纤维",
+          "expectedDocIds": [
+            "k-binder-003",
+            "k-binder-004",
+            "k-additive-005",
+            "k-additive-007",
+            "k-binder-002"
+          ],
+          "hitDocIds": [
+            "k-binder-002",
+            "k-binder-004",
+            "k-binder-003",
+            "k-binder-008",
+            "k-additive-005"
+          ],
+          "recallAt5": 0.8,
+          "minRecallAt5": 0.8,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9747429528567879,
+          "retrievalMs": 367.4029999999984
+        },
+        {
+          "id": "c02-standard",
+          "query": "低温弯曲试验 破坏应变 气候分区",
+          "expectedDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025"
+          ],
+          "hitDocIds": [
+            "jtg-3410-2025",
+            "jtg-d50-2017",
+            "aashto-hm40-g3",
+            "jtg-f40-2004"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 372.66179999999804
+        },
+        {
+          "id": "c02-literature",
+          "query": "橡胶改性沥青 PG76-28 弹性恢复 疲劳",
+          "expectedDocIds": [
+            "lit-087"
+          ],
+          "hitDocIds": [
+            "lit-087",
+            "lit-083"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 367.5089000000007
+        },
+        {
+          "id": "c02-enterprise",
+          "query": "机器学习 气候分区 沥青选型 养护措施 推荐",
+          "expectedDocIds": [
+            "lit-018",
+            "lit-032"
+          ],
+          "hitDocIds": [
+            "lit-018",
+            "lit-032",
+            "lit-098",
+            "lit-058",
+            "lit-090"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 400.2913000000008
+        },
+        {
+          "id": "c03-knowledge",
+          "query": "水损害 抗剥落剂 消石灰 纳米材料 TSR",
+          "expectedDocIds": [
+            "k-additive-001",
+            "k-additive-002",
+            "k-additive-003",
+            "k-additive-004",
+            "k-binder-005"
+          ],
+          "hitDocIds": [
+            "k-additive-001",
+            "k-additive-004",
+            "k-additive-003",
+            "k-additive-002",
+            "k-gradation-002"
+          ],
+          "recallAt5": 0.8,
+          "minRecallAt5": 0.8,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9896062251871525,
+          "retrievalMs": 382.9631999999983
+        },
+        {
+          "id": "c03-standard",
+          "query": "浸水马歇尔 残留稳定度 冻融劈裂 水稳定性",
+          "expectedDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025"
+          ],
+          "hitDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025",
+            "aashto-hm40-g3",
+            "jtg-f40-2004"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 367.15550000000076
+        },
+        {
+          "id": "c03-literature",
+          "query": "消石灰 抗剥落剂 水稳定性 纳米 TSR",
+          "expectedDocIds": [
+            "lit-004",
+            "lit-013"
+          ],
+          "hitDocIds": [
+            "lit-004",
+            "lit-082",
+            "lit-099",
+            "lit-013",
+            "lit-109"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.8772153153380493,
+          "retrievalMs": 355.8657999999996
+        },
+        {
+          "id": "c03-enterprise",
+          "query": "道路运维文本 知识图谱 案例推理 检索",
+          "expectedDocIds": [
+            "lit-063",
+            "lit-070"
+          ],
+          "hitDocIds": [
+            "lit-063",
+            "lit-070",
+            "lit-062",
+            "lit-059",
+            "lit-065"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 366.369999999999
+        },
+        {
+          "id": "c04-knowledge",
+          "query": "高RAP 再生 温拌剂 再生剂 成本 碳排",
+          "expectedDocIds": [
+            "k-gradation-005",
+            "k-gradation-006",
+            "k-additive-009",
+            "k-additive-010",
+            "k-mixture-001"
+          ],
+          "hitDocIds": [
+            "k-gradation-005",
+            "k-additive-010",
+            "k-mixture-001",
+            "k-additive-009",
+            "k-gradation-006"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.8,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 357.6360999999997
+        },
+        {
+          "id": "c04-standard",
+          "query": "再生利用 温拌 冷再生 绿色养护 破损基层 修复",
+          "expectedDocIds": [
+            "jtg-5142-2019",
+            "jtg-5421-2018"
+          ],
+          "hitDocIds": [
+            "jtg-5142-2019",
+            "jtg-5421-2018"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 397.71450000000186
+        },
+        {
+          "id": "c04-literature",
+          "query": "温拌剂 降低生产温度 再生混合料 RAP",
+          "expectedDocIds": [
+            "lit-085",
+            "lit-086"
+          ],
+          "hitDocIds": [
+            "lit-085",
+            "lit-086",
+            "lit-080",
+            "lit-056",
+            "lit-006"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 357.11019999999917
+        },
+        {
+          "id": "c04-enterprise",
+          "query": "路网级 养护方案 多目标优化 碳排放 资金",
+          "expectedDocIds": [
+            "lit-003"
+          ],
+          "hitDocIds": [
+            "lit-003",
+            "lit-032",
+            "lit-110",
+            "lit-116",
+            "lit-097"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 397.58560000000216
+        },
+        {
+          "id": "c05-knowledge",
+          "query": "低噪 排水 多孔沥青 降噪 抗滑 高粘",
+          "expectedDocIds": [
+            "k-binder-005",
+            "k-gradation-003",
+            "k-gradation-007",
+            "k-mixture-005",
+            "k-mixture-011"
+          ],
+          "hitDocIds": [
+            "k-gradation-007",
+            "k-binder-005",
+            "k-mixture-005",
+            "k-gradation-003",
+            "k-mixture-011"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.8,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 419.60029999999824
+        },
+        {
+          "id": "c05-standard",
+          "query": "降噪沥青路面 排水沥青面层 开级配",
+          "expectedDocIds": [
+            "jtg-5142-2019",
+            "jtg-d50-2017",
+            "jtg-5421-2018",
+            "jtg-f40-2004"
+          ],
+          "hitDocIds": [
+            "jtg-5142-2019",
+            "jtg-d50-2017",
+            "jtg-f40-2004",
+            "jtg-5421-2018"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.75,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 353.5580999999984
+        },
+        {
+          "id": "c05-literature",
+          "query": "排水 多孔沥青 降噪 配合比 OGFC SBS",
+          "expectedDocIds": [
+            "lit-079",
+            "lit-077"
+          ],
+          "hitDocIds": [
+            "lit-077",
+            "lit-079",
+            "lit-083"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 409.1239999999998
+        },
+        {
+          "id": "c05-enterprise",
+          "query": "数据驱动 沥青混合料 材料组成 反向匹配",
+          "expectedDocIds": [
+            "lit-123"
+          ],
+          "hitDocIds": [
+            "lit-123",
+            "lit-120",
+            "lit-110",
+            "lit-126",
+            "lit-129"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 370.0381000000016
+        },
+        {
+          "id": "c06-knowledge",
+          "query": "低温开裂 抗裂 低温延度 PG 低温等级",
+          "expectedDocIds": [
+            "k-binder-004",
+            "k-binder-002",
+            "k-additive-009"
+          ],
+          "hitDocIds": [
+            "k-binder-002",
+            "k-binder-009",
+            "k-binder-008",
+            "k-binder-004",
+            "k-binder-003"
+          ],
+          "recallAt5": 0.67,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.6713860725233041,
+          "retrievalMs": 363.5616000000009
+        },
+        {
+          "id": "c07-knowledge",
+          "query": "水损害 抗剥落 消石灰 TSR 浸水",
+          "expectedDocIds": [
+            "k-additive-001",
+            "k-additive-002",
+            "k-additive-003"
+          ],
+          "hitDocIds": [
+            "k-additive-001",
+            "k-additive-004",
+            "k-additive-003",
+            "k-additive-002",
+            "k-binder-005"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.6,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.9060254355346823,
+          "retrievalMs": 356.32670000000144
+        },
+        {
+          "id": "c08-knowledge",
+          "query": "疲劳寿命 四点弯曲 应变 疲劳裂缝",
+          "expectedDocIds": [
+            "k-gradation-005",
+            "k-binder-004",
+            "k-binder-002"
+          ],
+          "hitDocIds": [
+            "k-modifier-001",
+            "k-gradation-005",
+            "k-binder-002",
+            "k-mixture-001",
+            "k-binder-003"
+          ],
+          "recallAt5": 0.67,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 0.5,
+          "ndcgAt10": 0.6978817289434457,
+          "retrievalMs": 369.16969999999856
+        },
+        {
+          "id": "c09-knowledge",
+          "query": "开级配 排水 降噪 OGFC 空隙率 高粘",
+          "expectedDocIds": [
+            "k-gradation-003",
+            "k-binder-005",
+            "k-gradation-007"
+          ],
+          "hitDocIds": [
+            "k-gradation-003",
+            "k-modifier-001",
+            "k-binder-005",
+            "k-gradation-001",
+            "k-additive-006"
+          ],
+          "recallAt5": 0.67,
+          "minRecallAt5": 0.6,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.86034433104172,
+          "retrievalMs": 498.79379999999946
+        },
+        {
+          "id": "c10-knowledge",
+          "query": "RAP 再生 再生剂 掺量 老化 温拌",
+          "expectedDocIds": [
+            "k-gradation-005",
+            "k-additive-010",
+            "k-mixture-001"
+          ],
+          "hitDocIds": [
+            "k-additive-010",
+            "k-gradation-005",
+            "k-mixture-001",
+            "k-modifier-001",
+            "k-binder-005"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.6,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 361.1864999999998
+        },
+        {
+          "id": "c11-knowledge",
+          "query": "SMA 玛蹄脂 骨架嵌挤 木质素纤维 抗滑",
+          "expectedDocIds": [
+            "k-gradation-002",
+            "k-additive-002"
+          ],
+          "hitDocIds": [
+            "k-gradation-002",
+            "k-additive-006",
+            "k-additive-008",
+            "k-additive-005",
+            "k-mixture-004"
+          ],
+          "recallAt5": 0.5,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.6131471927654584,
+          "retrievalMs": 371.29169999999795
+        },
+        {
+          "id": "c12-knowledge",
+          "query": "动态模量 E* 主曲线 频率 温度",
+          "expectedDocIds": [
+            "k-mixture-003",
+            "k-modifier-002",
+            "k-binder-008"
+          ],
+          "hitDocIds": [
+            "k-mixture-006",
+            "k-modifier-003",
+            "k-mixture-003",
+            "k-modifier-002",
+            "k-binder-004"
+          ],
+          "recallAt5": 0.67,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 0.3333333333333333,
+          "ndcgAt10": 0.6039071644781281,
+          "retrievalMs": 354.86339999999836
+        },
+        {
+          "id": "c13-knowledge",
+          "query": "碳排放 全生命周期 成本 低碳",
+          "expectedDocIds": [
+            "k-gradation-005",
+            "k-binder-001"
+          ],
+          "hitDocIds": [
+            "k-gradation-005",
+            "k-additive-009",
+            "k-mixture-002",
+            "k-gradation-006",
+            "k-binder-001"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.8503449055347546,
+          "retrievalMs": 356.196899999999
+        },
+        {
+          "id": "c06-standard",
+          "query": "低温弯曲破坏应变 冬寒区 要求",
+          "expectedDocIds": [
+            "jtg-d50-2017"
+          ],
+          "hitDocIds": [
+            "jtg-d50-2017",
+            "jtg-3410-2025",
+            "aashto-hm40-g3",
+            "jtg-f40-2004"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 356.84939999999915
+        },
+        {
+          "id": "c07-standard",
+          "query": "密级配 沥青混合料 级配范围 油石比",
+          "expectedDocIds": [
+            "jtg-f40-2004"
+          ],
+          "hitDocIds": [
+            "jtg-f40-2004",
+            "jtg-d50-2017",
+            "jtg-3410-2025",
+            "jtg-5142-2019"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 354.5261999999966
+        },
+        {
+          "id": "c08-standard",
+          "query": "沥青结合料 车辙因子 弹性恢复 试验",
+          "expectedDocIds": [
+            "jtg-3410-2025"
+          ],
+          "hitDocIds": [
+            "aashto-hm40-g3",
+            "jtg-d50-2017",
+            "jtg-3410-2025",
+            "jtg-f40-2004",
+            "jtg-5142-2019"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 0.3333333333333333,
+          "ndcgAt10": 0.5,
+          "retrievalMs": 364.50900000000183
+        },
+        {
+          "id": "c09-standard",
+          "query": "路面技术状况 PCI RDI SRI 评定",
+          "expectedDocIds": [
+            "jtg-5210-2018"
+          ],
+          "hitDocIds": [
+            "jtg-5210-2018"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 394.10329999999885
+        },
+        {
+          "id": "c10-standard",
+          "query": "预防性养护 微表处 碎石封层 雾封层",
+          "expectedDocIds": [
+            "jtg-5421-2018",
+            "jtg-5142-2019"
+          ],
+          "hitDocIds": [
+            "jtg-5421-2018",
+            "jtg-5142-2019"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 359.9416999999994
+        },
+        {
+          "id": "c06-literature",
+          "query": "迁移学习 小样本 沥青混合料 性能预测",
+          "expectedDocIds": [
+            "lit-098",
+            "lit-058"
+          ],
+          "hitDocIds": [
+            "lit-098",
+            "lit-126",
+            "lit-120",
+            "lit-090",
+            "lit-110"
+          ],
+          "recallAt5": 0.5,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 0.6131471927654584,
+          "retrievalMs": 385.359800000002
+        },
+        {
+          "id": "c07-literature",
+          "query": "XGBoost SHAP 可解释 车辙预测",
+          "expectedDocIds": [
+            "lit-102"
+          ],
+          "hitDocIds": [
+            "lit-102",
+            "lit-141",
+            "lit-090",
+            "lit-139",
+            "lit-100"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 364.3626000000004
+        },
+        {
+          "id": "c08-literature",
+          "query": "多目标贝叶斯优化 qEHVI 批量",
+          "expectedDocIds": [
+            "lit-118",
+            "lit-095"
+          ],
+          "hitDocIds": [
+            "lit-118",
+            "lit-095",
+            "lit-093",
+            "lit-116",
+            "lit-094"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 384.3135999999977
+        },
+        {
+          "id": "c09-literature",
+          "query": "知识图谱 RAG 检索增强 材料",
+          "expectedDocIds": [
+            "lit-063",
+            "lit-065",
+            "lit-075"
+          ],
+          "hitDocIds": [
+            "lit-061",
+            "lit-063",
+            "lit-065",
+            "lit-070",
+            "lit-075"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 0.5,
+          "passed": true,
+          "reciprocalRankAt10": 0.5,
+          "ndcgAt10": 0.7122630665145961,
+          "retrievalMs": 394.33910000000105
+        },
+        {
+          "id": "c10-literature",
+          "query": "LTPP 路面性能 长期 数据库",
+          "expectedDocIds": [
+            "lit-125"
+          ],
+          "hitDocIds": [
+            "lit-125",
+            "lit-017",
+            "lit-041",
+            "lit-034",
+            "lit-045"
+          ],
+          "recallAt5": 1,
+          "minRecallAt5": 1,
+          "passed": true,
+          "reciprocalRankAt10": 1,
+          "ndcgAt10": 1,
+          "retrievalMs": 369.57600000000093
+        }
+      ]
+    },
+    "delta": {
+      "passed": {
+        "baseline": 38,
+        "variant": 37,
+        "change": -1,
+        "relativeChange": -0.02631578947368421
+      },
+      "meanRecallAt5": {
+        "baseline": 0.9187,
+        "variant": 0.9047,
+        "change": -0.014000000000000012,
+        "relativeChange": -0.015238924567323406
+      },
+      "mrrAt10": {
+        "baseline": 0.9561,
+        "variant": 0.9254,
+        "change": -0.03069999999999995,
+        "relativeChange": -0.03210961196527555
+      },
+      "ndcgAt10": {
+        "baseline": 0.9238,
+        "variant": 0.8962,
+        "change": -0.027599999999999958,
+        "relativeChange": -0.029876596665944964
+      },
+      "meanRetrievalMs": {
+        "baseline": 376.8201,
+        "variant": 376.3804,
+        "change": -0.4397000000000162,
+        "relativeChange": -0.001166869814004126
+      }
+    },
+    "conclusion": "768 维存在召回退化，保留 384 维默认配置。"
+  }
+}
