@@ -71,3 +71,19 @@ BM25 与混合 RRF 的全量召回均值和 T06 一致。held-out 的混合与 B
 | e5-small → e5-base | 达标 38/38 → 37/38，平均 Recall@5 为 0.9187 → 0.9047，held-out 达标 10/10 → 9/10 | `c01-knowledge` 退化，保留 384 维 |
 
 两份嵌入索引的逐块内容哈希一致。在线查询均值在本轮接近，376.8 ms 与 376.4 ms，耗时差不足以支撑速度结论。本次变体索引预先在独立工作区用 `pnpm exec tsx scripts/build-index.ts --rebuild --backend=lancedb --model=multilingual-e5-base` 构建，输出 `added=8890 skipped=0 total=8890`，耗时 2,546,733 ms。比较 JSON 的 `buildMs` 留空。若由消融脚本首次构建，该字段会记录建库耗时。
+
+## [refusal-cf116b8.json](refusal-cf116b8.json)
+
+T20 在同一 8,890 块 LanceDB 索引与 `LLM_OFF=1` 降级服务上，只读调用 `/api/v1/qa` 评测 24 条 QA 金标（指标定义见 [实验口径](../实验口径.md)）。先在 3011 端口启动后端（`PORT=3011 LLM_OFF=1 EMBEDDING_MODEL=multilingual-e5-small pnpm -C apps/server run dev`），再从仓库根目录运行：
+
+```sh
+pnpm exec tsx scripts/refusal-eval.ts --out=json --output=docs/experiments/refusal-cf116b8.json
+```
+
+| 划分 | 有效/总计 | 应拒(TP) | 误拒(FP) | 漏拒(FN) | 正常(TN) | 拒答准确率 | 误拒率 | 追问成功率 | 无 LLM 跳过 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 全量（24） | 21/24 | 3 | 1 | 0 | 17 | 1.0000 | 0.0556 | 0.5000（样本不足 2/3） | 3（`llm_insufficient: n/a`） |
+| `qa-dev`（16） | 14/16 | 2 | 0 | 0 | 12 | 1.0000 | 0.0000 | 0.0000（样本不足 1/3） | 2 |
+| `qa-test`（8） | 7/8 | 1 | 1 | 0 | 5 | 1.0000 | 0.1667 | 1.0000（样本不足 1/3） | 1 |
+
+无 LLM 时 `llm: null`、`criteria.llm_insufficient: "n/a"`，3 条 `no_coverage`（`qa-020/021/022`）在有效混淆矩阵中单列跳过并在 `rawConfusion` 留痕；唯一误拒为 `qa-007`（灌缝密封胶未命中当前 `isOutOfDomain` 领域词表），追问未命中为 `qa-024`（未命中 `clarify.ts` 选型词）。分项平均时延：retrieval `485 ms`、generate `0.4167 ms`、total `488.8713 ms`（降级模式）。
