@@ -1,0 +1,1079 @@
+{
+  "schemaVersion": "1",
+  "gitCommit": "cf116b885b501e3738f16f20209a0ea9ee5f8657",
+  "generatedAt": "2026-12-05T07:38:45.339Z",
+  "command": "pnpm exec tsx scripts/chunk-quality-report.ts --out=docs/experiments/chunk-quality.json",
+  "corpusPath": "data/corpus",
+  "quantileMethod": "nearest-rank (ceil(p * n) - 1)",
+  "summary": {
+    "totalDocs": 365,
+    "totalChunks": 8890,
+    "uniqueHashes": 8856,
+    "duplicateChunks": 34,
+    "duplicateRate": 0.0038,
+    "lt30Count": 0,
+    "lt30Rate": 0,
+    "litFullPreFilterLt30Dropped": 21,
+    "truncatedTablesCount": 240,
+    "truncatedTablesRate": 0.257,
+    "maxRawTableChars": 12479
+  },
+  "byDocType": [
+    {
+      "docType": "knowledge",
+      "docCount": 42,
+      "count": 94,
+      "min": 84,
+      "p50": 135,
+      "p95": 173,
+      "max": 186,
+      "mean": 137.3617,
+      "lt30Count": 0,
+      "lt30Rate": 0,
+      "lt50Count": 0,
+      "lt100Count": 2,
+      "uniqueHashes": 94,
+      "duplicateChunks": 0,
+      "duplicateRate": 0,
+      "duplicateGroups": 0,
+      "ocrNoiseCount": 0,
+      "ocrNoiseRate": 0
+    },
+    {
+      "docType": "standard",
+      "docCount": 8,
+      "count": 57,
+      "min": 132,
+      "p50": 257,
+      "p95": 389,
+      "max": 398,
+      "mean": 260.5614,
+      "lt30Count": 0,
+      "lt30Rate": 0,
+      "lt50Count": 0,
+      "lt100Count": 0,
+      "uniqueHashes": 57,
+      "duplicateChunks": 0,
+      "duplicateRate": 0,
+      "duplicateGroups": 0,
+      "ocrNoiseCount": 0,
+      "ocrNoiseRate": 0
+    },
+    {
+      "docType": "literature",
+      "docCount": 142,
+      "count": 142,
+      "min": 99,
+      "p50": 267,
+      "p95": 373,
+      "max": 422,
+      "mean": 263.9577,
+      "lt30Count": 0,
+      "lt30Rate": 0,
+      "lt50Count": 0,
+      "lt100Count": 1,
+      "uniqueHashes": 142,
+      "duplicateChunks": 0,
+      "duplicateRate": 0,
+      "duplicateGroups": 0,
+      "ocrNoiseCount": 0,
+      "ocrNoiseRate": 0
+    },
+    {
+      "docType": "literature-full",
+      "docCount": 34,
+      "count": 7607,
+      "min": 30,
+      "p50": 424,
+      "p95": 651,
+      "max": 774,
+      "mean": 415.4095,
+      "lt30Count": 0,
+      "lt30Rate": 0,
+      "lt50Count": 89,
+      "lt100Count": 424,
+      "uniqueHashes": 7586,
+      "duplicateChunks": 21,
+      "duplicateRate": 0.0028,
+      "duplicateGroups": 12,
+      "ocrNoiseCount": 771,
+      "ocrNoiseRate": 0.1014
+    },
+    {
+      "docType": "table",
+      "docCount": 83,
+      "count": 934,
+      "min": 88,
+      "p50": 742,
+      "p95": 1421,
+      "max": 1547,
+      "mean": 799.2066,
+      "lt30Count": 0,
+      "lt30Rate": 0,
+      "lt50Count": 0,
+      "lt100Count": 1,
+      "uniqueHashes": 921,
+      "duplicateChunks": 13,
+      "duplicateRate": 0.0139,
+      "duplicateGroups": 13,
+      "ocrNoiseCount": 186,
+      "ocrNoiseRate": 0.1991
+    },
+    {
+      "docType": "enterprise",
+      "docCount": 56,
+      "count": 56,
+      "min": 35,
+      "p50": 37,
+      "p95": 212,
+      "max": 243,
+      "mean": 59.0714,
+      "lt30Count": 0,
+      "lt30Rate": 0,
+      "lt50Count": 44,
+      "lt100Count": 45,
+      "uniqueHashes": 56,
+      "duplicateChunks": 0,
+      "duplicateRate": 0,
+      "duplicateGroups": 0,
+      "ocrNoiseCount": 0,
+      "ocrNoiseRate": 0
+    }
+  ],
+  "duplicates": {
+    "totalDuplicateChunks": 34,
+    "groupCount": 25,
+    "groups": [
+      {
+        "hashPrefix": "e41c9e69fcdd",
+        "count": 6,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-005:157",
+          "litfull-064:166",
+          "litfull-087:103",
+          "litfull-091:224",
+          "litfull-096:123",
+          "litfull-nolit-106-machine-learning-driven-prediction-and-design-:237"
+        ],
+        "preview": "## References **Disclaimer/Publisher’s Note:** The statements, opinions and data contained in all publications are solel"
+      },
+      {
+        "hashPrefix": "7d894d5063b1",
+        "count": 4,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-026:118",
+          "litfull-026:125",
+          "litfull-026:131",
+          "litfull-026:138"
+        ],
+        "preview": "## 4.5.2. Long-Term Performances Table 3. Cont."
+      },
+      {
+        "hashPrefix": "b94cd7932586",
+        "count": 4,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-008:135",
+          "litfull-010:468",
+          "litfull-011:257",
+          "litfull-129:68"
+        ],
+        "preview": "## Declaration of Competing Interest The authors declare that they have no known competing financial interests or person"
+      },
+      {
+        "hashPrefix": "2919ac4f9ee8",
+        "count": 3,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-030:237",
+          "litfull-032:141",
+          "litfull-033:173"
+        ],
+        "preview": "## Disclosure statement No potential conflict of interest was reported by the author(s)."
+      },
+      {
+        "hashPrefix": "01c6206382b8",
+        "count": 2,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-003:4",
+          "litfull-089:5"
+        ],
+        "preview": "**Copyright:** © 2023 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access article distribu"
+      },
+      {
+        "hashPrefix": "06dea215a864",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-005-0",
+          "table-038-0"
+        ],
+        "preview": "Dataset used to develop soft computing models that predict the stiffness modulus of bituminous mixtures 表 1｜来源：Dataset u"
+      },
+      {
+        "hashPrefix": "1442c7d34186",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-001-1",
+          "table-069-1"
+        ],
+        "preview": "Table 2. Characteristics of high-modulus modifiers.｜来源：Design of High-Modulus Asphalt Concrete for the Middle Layer of A"
+      },
+      {
+        "hashPrefix": "1f275167a0fb",
+        "count": 2,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-021:124",
+          "litfull-090:130"
+        ],
+        "preview": "## Data availability Data will be made available on request."
+      },
+      {
+        "hashPrefix": "217f2dd1d616",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-005-7",
+          "table-038-7"
+        ],
+        "preview": "Table 7｜来源：Dataset used to develop soft computing models that predict the stiffness modulus of bituminous mixtures｜| Vol"
+      },
+      {
+        "hashPrefix": "335eb98d433f",
+        "count": 2,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-030:250",
+          "litfull-033:185"
+        ],
+        "preview": "## References Blankendaal, T., Schuur, P., & Voordijk, H. (2014). Reducing the environmental impact of concrete and asph"
+      },
+      {
+        "hashPrefix": "48488cc3e250",
+        "count": 2,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-004:21",
+          "litfull-082:18"
+        ],
+        "preview": "## 1. Introduction Table 1. Cont."
+      },
+      {
+        "hashPrefix": "61c4091e3425",
+        "count": 2,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-010:11",
+          "litfull-022:10"
+        ],
+        "preview": "## 1. Introduction <small><span class=\"docvortex-page-footnote\" data-block-type=\"page_footnote\" style=\"color:#6b7280\">\\*"
+      },
+      {
+        "hashPrefix": "62d41824b918",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-005-3",
+          "table-038-3"
+        ],
+        "preview": "Table 3｜来源：Dataset used to develop soft computing models that predict the stiffness modulus of bituminous mixtures｜<tabl"
+      },
+      {
+        "hashPrefix": "771d7b078238",
+        "count": 2,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-021:123",
+          "litfull-090:128"
+        ],
+        "preview": "## Declaration of competing interest The authors declare that they have no known competing financial interests or person"
+      },
+      {
+        "hashPrefix": "7b456dc60845",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-001-2",
+          "table-069-2"
+        ],
+        "preview": "Table 3. Requirements for rotary compaction equipment.｜来源：Design of High-Modulus Asphalt Concrete for the Middle Layer o"
+      },
+      {
+        "hashPrefix": "a8d95da1c67f",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-005-2",
+          "table-038-2"
+        ],
+        "preview": "Table 2｜来源：Dataset used to develop soft computing models that predict the stiffness modulus of bituminous mixtures｜<tabl"
+      },
+      {
+        "hashPrefix": "c0d2f2a7e9b8",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-001-3",
+          "table-069-3"
+        ],
+        "preview": "Table 4. Bending test results of asphalt mixture.｜来源：Design of High-Modulus Asphalt Concrete for the Middle Layer of Asp"
+      },
+      {
+        "hashPrefix": "c1a6cba08f91",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-005-6",
+          "table-038-6"
+        ],
+        "preview": "Table 6｜来源：Dataset used to develop soft computing models that predict the stiffness modulus of bituminous mixtures｜| Vol"
+      },
+      {
+        "hashPrefix": "c3a3b7a12397",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-001-0",
+          "table-069-0"
+        ],
+        "preview": "Table 1. Summary of asphalt test results.｜来源：Design of High-Modulus Asphalt Concrete for the Middle Layer of Asphalt Pav"
+      },
+      {
+        "hashPrefix": "c6d91fe920b4",
+        "count": 2,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-082:3",
+          "litfull-087:4"
+        ],
+        "preview": "**Copyright:** © 2024 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access article distribu"
+      },
+      {
+        "hashPrefix": "d3edc9e784e5",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-005-1",
+          "table-038-1"
+        ],
+        "preview": "Table 1｜来源：Dataset used to develop soft computing models that predict the stiffness modulus of bituminous mixtures｜<tabl"
+      },
+      {
+        "hashPrefix": "e0507cd3cb99",
+        "count": 2,
+        "docTypes": [
+          "literature-full"
+        ],
+        "chunkIds": [
+          "litfull-011:258",
+          "litfull-022:391"
+        ],
+        "preview": "## Data availability No data was used for the research described in the article."
+      },
+      {
+        "hashPrefix": "ea9bde5db450",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-005-4",
+          "table-038-4"
+        ],
+        "preview": "Table 4｜来源：Dataset used to develop soft computing models that predict the stiffness modulus of bituminous mixtures｜<tabl"
+      },
+      {
+        "hashPrefix": "eb4860f54d3a",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-005-5",
+          "table-038-5"
+        ],
+        "preview": "Table 5｜来源：Dataset used to develop soft computing models that predict the stiffness modulus of bituminous mixtures｜| Pro"
+      },
+      {
+        "hashPrefix": "fa5350f16235",
+        "count": 2,
+        "docTypes": [
+          "table"
+        ],
+        "chunkIds": [
+          "table-005-8",
+          "table-038-8"
+        ],
+        "preview": "Table 8｜来源：Dataset used to develop soft computing models that predict the stiffness modulus of bituminous mixtures｜| Vol"
+      }
+    ]
+  },
+  "ocrNoise": {
+    "coreNoiseChunks": 957,
+    "coreNoiseRate": 0.1076,
+    "ruleCounts": {
+      "replacement_char": 1,
+      "control_char": 18,
+      "docvortex_tag": 27,
+      "spaced_letters": 182,
+      "broken_latex": 413,
+      "broken_hyphen": 110,
+      "empty_table_cells": 284
+    },
+    "structuralCounts": {
+      "midWordCut": 1143,
+      "referenceBoilerplate": 1889,
+      "short30to49": 133,
+      "tableTruncated1200": 240
+    },
+    "samples": [
+      {
+        "chunkId": "litfull-008:3",
+        "docId": "litfull-008",
+        "docType": "literature-full",
+        "length": 514,
+        "score": 9,
+        "flags": [
+          "control_char",
+          "spaced_letters",
+          "broken_hyphen"
+        ],
+        "preview": "## h i g h l i g h t s \u0001 Two types of high-viscosity modified asphalt mixtures with different air voids are designed for"
+      },
+      {
+        "chunkId": "litfull-008:6",
+        "docId": "litfull-008",
+        "docType": "literature-full",
+        "length": 619,
+        "score": 7,
+        "flags": [
+          "control_char",
+          "spaced_letters"
+        ],
+        "preview": "## a b s t r a c t nufactured by incorporating high-viscosity modifier into the base asphalt by 12% and 15% (Base-12, Ba"
+      },
+      {
+        "chunkId": "litfull-035:46",
+        "docId": "litfull-035",
+        "docType": "literature-full",
+        "length": 506,
+        "score": 7,
+        "flags": [
+          "replacement_char",
+          "broken_latex"
+        ],
+        "preview": "## 7.4 路面技术状况（PQI）评定 7.4.1沥青路面技术状况评定应包括路面损坏、路面平整度、路面车辙、路面跳车、路面磨耗、路面抗滑性能和路面结构强度七项内容。 7.4.2 水泥混凝土路面技术状况评定应包括路面损坏、路面平整度、路面跳"
+      },
+      {
+        "chunkId": "table-067-8",
+        "docId": "table-067",
+        "docType": "table",
+        "length": 1398,
+        "score": 7,
+        "flags": [
+          "spaced_letters",
+          "broken_hyphen",
+          "empty_table_cells"
+        ],
+        "preview": "Ta ble 9. S u m m a ry of As p h a-m i n effects o n th e pe rfo rm a n ce of WMA m ixtu res.｜来源：A comprehensive review "
+      },
+      {
+        "chunkId": "litfull-129:12",
+        "docId": "litfull-129",
+        "docType": "literature-full",
+        "length": 156,
+        "score": 6,
+        "flags": [
+          "docvortex_tag",
+          "spaced_letters"
+        ],
+        "preview": "## a b s t r a c t <small><span class=\"docvortex-page-footnote\" data-block-type=\"page_footnote\" style=\"color:#6b7280\">∗ "
+      },
+      {
+        "chunkId": "litfull-129:13",
+        "docId": "litfull-129",
+        "docType": "literature-full",
+        "length": 434,
+        "score": 6,
+        "flags": [
+          "docvortex_tag",
+          "spaced_letters"
+        ],
+        "preview": "## a b s t r a c t <small><span class=\"docvortex-page-footnote\" data-block-type=\"page_footnote\" style=\"color:#6b7280\">[h"
+      },
+      {
+        "chunkId": "litfull-003:83",
+        "docId": "litfull-003",
+        "docType": "literature-full",
+        "length": 637,
+        "score": 5,
+        "flags": [
+          "spaced_letters",
+          "broken_latex"
+        ],
+        "preview": "## 3 Model weight calculation results <table><tr><td>Hierarchical Structure</td><td>Criterion Layer</td><td>Indicator La"
+      },
+      {
+        "chunkId": "litfull-003:95",
+        "docId": "litfull-003",
+        "docType": "literature-full",
+        "length": 340,
+        "score": 5,
+        "flags": [
+          "spaced_letters",
+          "broken_latex"
+        ],
+        "preview": "## 4 Determination of the optimal solution problem $$ \\Delta T _ { i , k , j } ^ { \\mathrm { ~ \\bar { ~ } ~ } } , \\Delta"
+      },
+      {
+        "chunkId": "litfull-010:296",
+        "docId": "litfull-010",
+        "docType": "literature-full",
+        "length": 638,
+        "score": 5,
+        "flags": [
+          "spaced_letters",
+          "broken_latex"
+        ],
+        "preview": "## 3.3.3. Linear amplitude sweep test The modifications proposed by Hintz et al. were adopted when the LAS test was acce"
+      },
+      {
+        "chunkId": "litfull-010:414",
+        "docId": "litfull-010",
+        "docType": "literature-full",
+        "length": 334,
+        "score": 5,
+        "flags": [
+          "spaced_letters",
+          "broken_latex"
+        ],
+        "preview": "## 3.4.4. Indirect measurement of ductility: Glover-Rowe parameter $$ \\mathrm { D a m a g e O n s e t : } \\frac { | G ^ "
+      },
+      {
+        "chunkId": "litfull-011:49",
+        "docId": "litfull-011",
+        "docType": "literature-full",
+        "length": 210,
+        "score": 5,
+        "flags": [
+          "spaced_letters",
+          "broken_latex"
+        ],
+        "preview": "## 4.1. Bitumen chemistry $$ I c = \\frac{\\%Arn a t i c s + \\%R e s i n s}{\\%S a t u r a t e s + \\%A s p h a l t e n e s}"
+      },
+      {
+        "chunkId": "litfull-015:106",
+        "docId": "litfull-015",
+        "docType": "literature-full",
+        "length": 538,
+        "score": 5,
+        "flags": [
+          "spaced_letters",
+          "broken_latex"
+        ],
+        "preview": "## Friction prediction model development Multivariate linear regression friction model is developed using the two years "
+      },
+      {
+        "chunkId": "litfull-022:120",
+        "docId": "litfull-022",
+        "docType": "literature-full",
+        "length": 494,
+        "score": 5,
+        "flags": [
+          "spaced_letters",
+          "broken_latex"
+        ],
+        "preview": "## 2.4.1. RA dosage selection $B _ { B R } =$ binder ratio of virgin binder as given by Equation (11), and $P G H _ { B "
+      },
+      {
+        "chunkId": "litfull-022:121",
+        "docId": "litfull-022",
+        "docType": "literature-full",
+        "length": 466,
+        "score": 5,
+        "flags": [
+          "spaced_letters",
+          "broken_latex"
+        ],
+        "preview": "## 2.4.1. RA dosage selection $$ P b _ { R A P } = { \\mathrm { b i n d e r ~ c o n t e n t ~ o f ~ t h e ~ R A P } } , $"
+      },
+      {
+        "chunkId": "litfull-029:69",
+        "docId": "litfull-029",
+        "docType": "literature-full",
+        "length": 379,
+        "score": 5,
+        "flags": [
+          "spaced_letters",
+          "broken_latex"
+        ],
+        "preview": "## 2.3.5. Evaluation Index Furthermore, the calibration error index (ECE) [47] was selected to demonstrate the improved "
+      }
+    ]
+  },
+  "goldenCoverage": {
+    "retrievalQueries": 38,
+    "qaPositiveQueries": 16,
+    "byDocType": [
+      {
+        "docType": "knowledge",
+        "corpusDocs": 42,
+        "corpusChunks": 94,
+        "retrievalGoldenDocs": 26,
+        "retrievalGoldenQueries": 13,
+        "retrievalDocCoverage": 0.619,
+        "qaGoldenDocs": 0,
+        "qaGoldenQueries": 0,
+        "qaDocCoverage": 0
+      },
+      {
+        "docType": "standard",
+        "corpusDocs": 8,
+        "corpusChunks": 57,
+        "retrievalGoldenDocs": 6,
+        "retrievalGoldenQueries": 10,
+        "retrievalDocCoverage": 0.75,
+        "qaGoldenDocs": 6,
+        "qaGoldenQueries": 9,
+        "qaDocCoverage": 0.75
+      },
+      {
+        "docType": "literature",
+        "corpusDocs": 142,
+        "corpusChunks": 142,
+        "retrievalGoldenDocs": 24,
+        "retrievalGoldenQueries": 15,
+        "retrievalDocCoverage": 0.169,
+        "qaGoldenDocs": 0,
+        "qaGoldenQueries": 0,
+        "qaDocCoverage": 0
+      },
+      {
+        "docType": "literature-full",
+        "corpusDocs": 34,
+        "corpusChunks": 7607,
+        "retrievalGoldenDocs": 0,
+        "retrievalGoldenQueries": 0,
+        "retrievalDocCoverage": 0,
+        "qaGoldenDocs": 3,
+        "qaGoldenQueries": 3,
+        "qaDocCoverage": 0.0882
+      },
+      {
+        "docType": "table",
+        "corpusDocs": 83,
+        "corpusChunks": 934,
+        "retrievalGoldenDocs": 0,
+        "retrievalGoldenQueries": 0,
+        "retrievalDocCoverage": 0,
+        "qaGoldenDocs": 4,
+        "qaGoldenQueries": 4,
+        "qaDocCoverage": 0.0482
+      },
+      {
+        "docType": "enterprise",
+        "corpusDocs": 56,
+        "corpusChunks": 56,
+        "retrievalGoldenDocs": 0,
+        "retrievalGoldenQueries": 0,
+        "retrievalDocCoverage": 0,
+        "qaGoldenDocs": 0,
+        "qaGoldenQueries": 0,
+        "qaDocCoverage": 0
+      }
+    ]
+  },
+  "optimalInterval": {
+    "criteria": {
+      "docTypes": [
+        "standard",
+        "literature-full",
+        "table"
+      ],
+      "minChars": 150,
+      "maxChars": 1200,
+      "uniqueHash": true,
+      "coreOcrScore": 0,
+      "excludeStructuralNoise": true
+    },
+    "corpusOptimalChunks": 3941,
+    "corpusOptimalRate": 0.4433,
+    "originalOptimalRate": 0.4584,
+    "t23PositiveChecked": 16,
+    "t23QualifiedCount": 11,
+    "t23QualifiedIds": [
+      "qa-001",
+      "qa-002",
+      "qa-003",
+      "qa-004",
+      "qa-005",
+      "qa-006",
+      "qa-007",
+      "qa-008",
+      "qa-009",
+      "qa-010",
+      "qa-012"
+    ],
+    "t23Samples": [
+      {
+        "id": "qa-001",
+        "goldDocIds": [
+          "jtg-d50-2017"
+        ],
+        "docTypes": [
+          "standard"
+        ],
+        "totalChunks": 9,
+        "optimalChunks": 8,
+        "optimalRate": 0.8889,
+        "medianChars": 257,
+        "qualified": true
+      },
+      {
+        "id": "qa-002",
+        "goldDocIds": [
+          "jtg-d50-2017"
+        ],
+        "docTypes": [
+          "standard"
+        ],
+        "totalChunks": 9,
+        "optimalChunks": 8,
+        "optimalRate": 0.8889,
+        "medianChars": 257,
+        "qualified": true
+      },
+      {
+        "id": "qa-003",
+        "goldDocIds": [
+          "jtg-d50-2017",
+          "jtg-3410-2025"
+        ],
+        "docTypes": [
+          "standard"
+        ],
+        "totalChunks": 14,
+        "optimalChunks": 13,
+        "optimalRate": 0.9286,
+        "medianChars": 257,
+        "qualified": true
+      },
+      {
+        "id": "qa-004",
+        "goldDocIds": [
+          "jtg-f40-2004"
+        ],
+        "docTypes": [
+          "standard"
+        ],
+        "totalChunks": 7,
+        "optimalChunks": 7,
+        "optimalRate": 1,
+        "medianChars": 274,
+        "qualified": true
+      },
+      {
+        "id": "qa-005",
+        "goldDocIds": [
+          "jtg-f40-2004"
+        ],
+        "docTypes": [
+          "standard"
+        ],
+        "totalChunks": 7,
+        "optimalChunks": 7,
+        "optimalRate": 1,
+        "medianChars": 274,
+        "qualified": true
+      },
+      {
+        "id": "qa-006",
+        "goldDocIds": [
+          "jtg-5142-2019"
+        ],
+        "docTypes": [
+          "standard"
+        ],
+        "totalChunks": 7,
+        "optimalChunks": 7,
+        "optimalRate": 1,
+        "medianChars": 306,
+        "qualified": true
+      },
+      {
+        "id": "qa-007",
+        "goldDocIds": [
+          "jtg-5142-2019"
+        ],
+        "docTypes": [
+          "standard"
+        ],
+        "totalChunks": 7,
+        "optimalChunks": 7,
+        "optimalRate": 1,
+        "medianChars": 306,
+        "qualified": true
+      },
+      {
+        "id": "qa-008",
+        "goldDocIds": [
+          "jtg-5210-2018"
+        ],
+        "docTypes": [
+          "standard"
+        ],
+        "totalChunks": 5,
+        "optimalChunks": 5,
+        "optimalRate": 1,
+        "medianChars": 317,
+        "qualified": true
+      },
+      {
+        "id": "qa-009",
+        "goldDocIds": [
+          "jtg-5421-2018"
+        ],
+        "docTypes": [
+          "standard"
+        ],
+        "totalChunks": 5,
+        "optimalChunks": 5,
+        "optimalRate": 1,
+        "medianChars": 288,
+        "qualified": true
+      },
+      {
+        "id": "qa-010",
+        "goldDocIds": [
+          "table-042"
+        ],
+        "docTypes": [
+          "table"
+        ],
+        "totalChunks": 1,
+        "optimalChunks": 1,
+        "optimalRate": 1,
+        "medianChars": 406,
+        "qualified": true
+      },
+      {
+        "id": "qa-011",
+        "goldDocIds": [
+          "table-043"
+        ],
+        "docTypes": [
+          "table"
+        ],
+        "totalChunks": 11,
+        "optimalChunks": 8,
+        "optimalRate": 0.7273,
+        "medianChars": 667,
+        "qualified": false
+      },
+      {
+        "id": "qa-012",
+        "goldDocIds": [
+          "table-044"
+        ],
+        "docTypes": [
+          "table"
+        ],
+        "totalChunks": 10,
+        "optimalChunks": 9,
+        "optimalRate": 0.9,
+        "medianChars": 546,
+        "qualified": true
+      },
+      {
+        "id": "qa-013",
+        "goldDocIds": [
+          "table-024"
+        ],
+        "docTypes": [
+          "table"
+        ],
+        "totalChunks": 17,
+        "optimalChunks": 10,
+        "optimalRate": 0.5882,
+        "medianChars": 621,
+        "qualified": false
+      },
+      {
+        "id": "qa-014",
+        "goldDocIds": [
+          "litfull-030"
+        ],
+        "docTypes": [
+          "literature-full"
+        ],
+        "totalChunks": 375,
+        "optimalChunks": 107,
+        "optimalRate": 0.2853,
+        "medianChars": 442,
+        "qualified": false
+      },
+      {
+        "id": "qa-015",
+        "goldDocIds": [
+          "litfull-026"
+        ],
+        "docTypes": [
+          "literature-full"
+        ],
+        "totalChunks": 220,
+        "optimalChunks": 108,
+        "optimalRate": 0.4909,
+        "medianChars": 502,
+        "qualified": false
+      },
+      {
+        "id": "qa-016",
+        "goldDocIds": [
+          "litfull-086"
+        ],
+        "docTypes": [
+          "literature-full"
+        ],
+        "totalChunks": 123,
+        "optimalChunks": 82,
+        "optimalRate": 0.6667,
+        "medianChars": 473,
+        "qualified": false
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "Q1-hard-cut-mid-word",
+      "severity": "high",
+      "title": "literature-full 600 字无重叠硬切导致断词起头",
+      "metric": "midWordCut / literature-full",
+      "affectedCount": 1143,
+      "affectedRate": 0.1503,
+      "sampleChunkIds": [
+        "litfull-003:100",
+        "litfull-003:105",
+        "litfull-003:11",
+        "litfull-003:126",
+        "litfull-003:14"
+      ],
+      "recommendation": "在 packages/retrieval/src/build.ts 的 packParagraphs 超长分段处改为按句号/空格边界回退切分并增加 50–80 字 overlap（需按冻结窗由 A 重建索引）。"
+    },
+    {
+      "id": "Q2-reference-boilerplate",
+      "severity": "high",
+      "title": "参考文献与声明章节占比高，稀释正文信号",
+      "metric": "referenceBoilerplate / literature-full",
+      "affectedCount": 1889,
+      "affectedRate": 0.2483,
+      "sampleChunkIds": [
+        "litfull-003:143",
+        "litfull-003:144",
+        "litfull-003:145",
+        "litfull-003:146",
+        "litfull-003:147"
+      ],
+      "recommendation": "全文切块前过滤 References / Acknowledgements / Declaration of Competing Interest 等非证据尾注章节，减少 ~21% 无效索引块并稳定 BM25 IDF。"
+    },
+    {
+      "id": "Q3-ocr-parser-noise",
+      "severity": "high",
+      "title": "MinerU OCR 拆字乱码、控制符与解析器脚注残留",
+      "metric": "coreNoiseChunks / totalChunks",
+      "affectedCount": 957,
+      "affectedRate": 0.1076,
+      "sampleChunkIds": [
+        "litfull-008:3",
+        "litfull-008:6",
+        "litfull-035:46",
+        "table-067-8",
+        "litfull-129:12"
+      ],
+      "recommendation": "清洗控制符/替换符、剥离 docvortex-page-footnote HTML 脚注标签、合并 PDF 断行连字符，并对公式块按 $$ 边界保持完整。"
+    },
+    {
+      "id": "Q4-table-truncation-1200",
+      "severity": "medium",
+      "title": "定量表格 1,200 字硬截断导致大表数据缺失与标签未闭合",
+      "metric": "truncatedTables / table",
+      "affectedCount": 240,
+      "affectedRate": 0.257,
+      "sampleChunkIds": [
+        "table-000-1",
+        "table-002-3",
+        "table-003-1",
+        "table-003-2",
+        "table-003-3"
+      ],
+      "recommendation": "超过 1,200 字的大表改为按行组拆分为多块（每块保留表头与表题），避免截断尾行与 HTML <tr>/<td> 未闭合。"
+    },
+    {
+      "id": "Q5-duplicate-content-hash",
+      "severity": "medium",
+      "title": "跨文档 contentHash 重复（期刊免责模板与重复入库表格）",
+      "metric": "duplicateChunks / totalChunks",
+      "affectedCount": 34,
+      "affectedRate": 0.0038,
+      "sampleChunkIds": [
+        "litfull-005:157",
+        "litfull-064:166",
+        "litfull-026:118",
+        "litfull-026:125",
+        "litfull-008:135",
+        "litfull-010:468",
+        "litfull-030:237",
+        "litfull-032:141",
+        "litfull-003:4",
+        "litfull-089:5"
+      ],
+      "recommendation": "对 tables.json 按 contentHash/表题去重（剔除重复收录的同论文表格如 table-001 与 table-069），并在入库前剔除 MDPI/Elsevier 固定声明模板。"
+    }
+  ]
+}
