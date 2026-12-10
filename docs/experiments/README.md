@@ -87,3 +87,16 @@ pnpm exec tsx scripts/refusal-eval.ts --out=json --output=docs/experiments/refus
 | `qa-test`（8） | 7/8 | 1 | 1 | 0 | 5 | 1.0000 | 0.1667 | 1.0000（样本不足 1/3） | 1 |
 
 无 LLM 时 `llm: null`、`criteria.llm_insufficient: "n/a"`，3 条 `no_coverage`（`qa-020/021/022`）在有效混淆矩阵中单列跳过并在 `rawConfusion` 留痕；唯一误拒为 `qa-007`（灌缝密封胶未命中当前 `isOutOfDomain` 领域词表），追问未命中为 `qa-024`（未命中 `clarify.ts` 选型词）。分项平均时延：retrieval `485 ms`、generate `0.4167 ms`、total `488.8713 ms`（降级模式）。
+
+## [chunk-quality.json](chunk-quality.json)
+
+T22 只读复用 `packages/retrieval/src/build.ts` 切块与 `contentHash` 逻辑，对冻结语料（**365 文档 / 8,890 块**，无需索引与 LLM）产出 6 类块长分布、重复哈希、OCR 噪声抽样、金标覆盖矩阵、5 条块质量问题与 T23 优质区间核验（详见 [chunk 质量报告](../data/chunk质量报告.md)）：
+
+```sh
+pnpm exec tsx scripts/chunk-quality-report.ts --out=docs/experiments/chunk-quality.json
+pnpm exec tsx scripts/chunk-quality-report.ts --out=docs/experiments/chunk-quality.json --check
+```
+
+| 语料规模 | `<30` 字块 | `contentHash` 重复 | 核心 OCR 噪声 | 表格 1,200 截断 | T23 优质区间达标 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8,890 块 / 365 文档 | 0 (0.00%，已滤 21) | 34 (0.38%，25 组) | 957 (10.76%) | 240 / 934 (25.70%) | 11 / 16 题 |
