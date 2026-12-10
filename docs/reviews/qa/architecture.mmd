@@ -1,0 +1,16 @@
+flowchart TD
+    DATA["沥青路面养护资料"] --> INDEX["文档分段与索引构建"]
+    WEB["问答页面"] --> API["问答接口"]
+    API --> BM["关键词检索（BM25）"]
+    API --> VEC["语义检索（向量）"]
+    INDEX --> BM
+    INDEX --> VEC
+    BM --> PICK["排序融合与证据筛选"]
+    VEC --> PICK
+    PICK --> GATE["领域、证据与追问条件判断"]
+    GATE -->|"触发拒答条件"| RESP["响应组装"]
+    GATE -->|"进入作答流程"| GEN["答案生成或原文抽取"]
+    GEN -->|"生成答案"| REF["引用校验与原文关联"]
+    GEN -->|"模型判定证据不足"| RESP
+    REF --> RESP
+    RESP --> PAGE["答案、追问或拒答展示"]
