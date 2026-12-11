@@ -143,7 +143,7 @@ PORT=3011 EMBEDDING_MODEL=multilingual-e5-small \
 pnpm -C apps/server run dev
 #    → 沥知问答 RAG 服务已启动：http://localhost:3011（OpenAPI 文档 /openapi）
 curl -s http://127.0.0.1:3011/api/v1/health
-#    → {"vectorStore":{"backend":"lancedb","count":11143,"ok":true},...}
+#    → {"vectorStore":{"backend":"lancedb","count":8890,"ok":true},...}
 
 # 5) 启动前端（另开终端）
 API_PROXY_TARGET=http://localhost:3011 \
